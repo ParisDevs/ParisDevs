@@ -65,7 +65,7 @@ export function mapOperacao(dto, contasById = {}) {
 }
 
 export function origemProtegida(origem) {
-  return origem === 'ITAU' || origem === 'XP' || origem === 'PLUGGY'
+  return origem === 'ITAU' || origem === 'XP' || origem === 'PLUGGY' || origem === 'IMPORTACAO'
 }
 
 export function mapConciliacao(dto, contasById = {}) {
