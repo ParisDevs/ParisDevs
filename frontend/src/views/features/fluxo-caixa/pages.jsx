@@ -26,6 +26,7 @@ export function FluxoPage() {
         title="Fluxo de caixa"
         subtitle="O realizado usa o saldo das contas conectadas. O projetado usa títulos em aberto. Transferências internas não entram como receita."
       />
+      <Banner tone="info" className="mb-4">Demonstração: estes dados não vêm da API e não são gravados no servidor.</Banner>
       <Tabs value={aba} onChange={(v) => setParams({ aba: v })} items={[{ id: 'realizado', label: 'Realizado' }, { id: 'projetado', label: 'Projetado' }]} />
       <div className="mt-4 flex gap-3">
         <Link className="t-label" to="/calendario">Calendário</Link>
@@ -66,6 +67,7 @@ export function CalendarioPage() {
   return (
     <div>
       <PageHeader kicker="Operação" title="Calendário financeiro" subtitle="Vencimentos no recorte selecionado." />
+      <Banner tone="info" className="mb-4">Demonstração: estes dados não vêm da API e não são gravados no servidor.</Banner>
       <div className="grid grid-cols-7 gap-2">
         {days.map((d) => (
           <button key={d} type="button" className="rounded-[8px] border border-borda bg-superficie p-2 text-left t-apoio" onClick={() => setDay(d)}>

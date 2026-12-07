@@ -115,7 +115,16 @@ export function loadToken() {
   return sessionToken || null
 }
 
+/**
+ * JWT fica em localStorage/sessionStorage (Bearer no header).
+ * Follow-up: migrar para cookie HttpOnly+Secure+SameSite no backend.
+ * Nunca colocar o token em query string.
+ */
 export function saveToken(token, remember = true) {
+  if (typeof token !== 'string' || !token) {
+    clearSession()
+    return
+  }
   if (remember) {
     write('token', token)
     try {

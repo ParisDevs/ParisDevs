@@ -1,14 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
+import { LanguageSelect } from '@/views/components/LanguageSelect'
+import { useI18n } from '@/lib/i18n'
 import './landing.css'
-
-const NAV = [
-  { href: '#inicio', id: 'inicio', label: 'Início' },
-  { href: '#funcionalidades', id: 'funcionalidades', label: 'Funcionalidades' },
-  { href: '#beneficios', id: 'beneficios', label: 'Benefícios' },
-  { href: '#sobre', id: 'sobre', label: 'Sobre nós' },
-]
 
 function Arrow() {
   return (
@@ -19,6 +14,14 @@ function Arrow() {
 }
 
 export function LandingPage() {
+  const { t, lang } = useI18n()
+  const L = t.landing
+  const NAV = [
+    { href: '#inicio', id: 'inicio', label: L.home },
+    { href: '#funcionalidades', id: 'funcionalidades', label: L.features },
+    { href: '#beneficios', id: 'beneficios', label: L.benefits },
+    { href: '#sobre', id: 'sobre', label: L.about },
+  ]
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('inicio')
   const enterTo = '/login'
@@ -31,14 +34,14 @@ export function LandingPage() {
     root.classList.add('scroll-smooth')
     root.style.scrollPaddingTop = '90px'
     delete root.dataset.theme
-    document.title = 'Paris Devs | Sistema de gestão financeira'
+    document.title = L.title
     return () => {
       root.classList.remove('scroll-smooth')
       root.style.scrollPaddingTop = prevPad
       if (prevTheme) root.dataset.theme = prevTheme
       document.title = prevTitle
     }
-  }, [])
+  }, [lang, L.title])
 
   function go(id) {
     setActive(id)
@@ -52,7 +55,7 @@ export function LandingPage() {
           <a className="logo" href="#inicio" aria-label="Paris Devs" onClick={() => go('inicio')}>
             PARIS DEVS
           </a>
-          <nav aria-label="Principal">
+          <nav aria-label={L.nav}>
             <ul className="desk">
               {NAV.map((item) => (
                 <li key={item.id}>
@@ -63,10 +66,13 @@ export function LandingPage() {
               ))}
             </ul>
           </nav>
-          <Link className="btn btn-o" to={enterTo}>
-            Acessar sistema <Arrow />
-          </Link>
-          <button type="button" className="burger" aria-label={open ? 'Fechar menu' : 'Abrir menu'} onClick={() => setOpen((v) => !v)}>
+          <div className="flex items-center gap-2">
+            <LanguageSelect variant="icon" className="text-white/80 hover:bg-white/10 hover:text-white" />
+            <Link className="btn btn-o" to={enterTo}>
+              {L.access} <Arrow />
+            </Link>
+          </div>
+          <button type="button" className="burger" aria-label={open ? L.closeMenu : L.openMenu} onClick={() => setOpen((v) => !v)}>
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
@@ -77,7 +83,7 @@ export function LandingPage() {
             </a>
           ))}
           <Link className="btn btn-o" to={enterTo} onClick={() => setOpen(false)}>
-            Acessar sistema <Arrow />
+            {L.access} <Arrow />
           </Link>
         </div>
       </header>
@@ -94,19 +100,19 @@ export function LandingPage() {
           <div className="arc" aria-hidden />
           <div className="wrap">
             <div>
-              <p className="kicker">Sistema de gestão financeira</p>
+              <p className="kicker">{L.kicker}</p>
               <h1>
-                Mais controle, melhores decisões para o seu <em>negócio.</em>
+                {L.heroTitleBefore}<em>{L.heroEm}</em>
               </h1>
               <p className="lead">
-                O Paris Devs é uma solução completa para gestão financeira empresarial, que integra suas contas, concilia seus dados e gera informações estratégicas em tempo real.
+                {L.lead}
               </p>
               <div className="cta">
                 <Link className="btn btn-g" to={enterTo}>
-                  Começar agora <Arrow />
+                  {L.startNow} <Arrow />
                 </Link>
                 <a className="play" href="#funcionalidades" onClick={() => go('funcionalidades')}>
-                  Conheça o sistema
+                  {L.knowSystem}
                   <span>
                     <svg viewBox="0 0 10 10" aria-hidden>
                       <path d="M1 0l9 5-9 5z" />
@@ -122,42 +128,42 @@ export function LandingPage() {
         <section className="feat" id="funcionalidades">
           <div className="wrap">
             <div>
-              <p className="eyebrow">Funcionalidades</p>
-              <h2>Tudo o que você precisa em um só lugar.</h2>
-              <p className="sub">Simplifique sua rotina financeira com ferramentas intuitivas, seguras e pensadas para o seu dia a dia.</p>
+              <p className="eyebrow">{L.featEyebrow}</p>
+              <h2>{L.featTitle}</h2>
+              <p className="sub">{L.featSub}</p>
               <Link className="btn btn-l" to={enterTo}>
-                Ver todas as funcionalidades <Arrow />
+                {L.seeAllFeat} <Arrow />
               </Link>
             </div>
             <div className="grid">
               <Feature
-                title="Conciliação bancária"
-                text="Integração automática com seus bancos e conciliação em tempo real."
+                title={L.f1t}
+                text={L.f1d}
                 path="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"
               />
               <Feature
-                title="Contas a pagar e receber"
-                text="Organize seus compromissos e evite atrasos com alertas inteligentes."
+                title={L.f2t}
+                text={L.f2d}
                 path="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"
               />
               <Feature
-                title="Relatórios gerenciais"
-                text="Tenha visibilidade total do seu fluxo de caixa e DRE com relatórios completos."
+                title={L.f3t}
+                text={L.f3d}
                 path="M4 20V14h3v6zM10.5 20V8h3v12zM17 20V4h3v16z"
               />
               <Feature
-                title="Segurança de dados"
-                text="Seus dados protegidos com tecnologia de ponta e acesso por múltiplos níveis."
+                title={L.f4t}
+                text={L.f4d}
                 path="M12 3l8 3v6c0 4.5-3.3 7.8-8 9-4.7-1.2-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5"
               />
               <Feature
-                title="Acesso de qualquer lugar"
-                text="Use o sistema de onde estiver, no computador ou no celular."
+                title={L.f5t}
+                text={L.f5d}
                 path="M7 18a4.5 4.5 0 01-.5-9A6 6 0 0118 10a4 4 0 01-.5 8z"
               />
               <Feature
-                title="Integrações e automações"
-                text="Conecte com seus sistemas favoritos e ganhe mais produtividade."
+                title={L.f6t}
+                text={L.f6d}
                 path="M13 2L5 14h6l-1 8 8-12h-6z"
               />
             </div>
@@ -167,9 +173,9 @@ export function LandingPage() {
         <section className="why" id="beneficios">
           <div className="wrap">
             <div>
-              <p className="eyebrow">Por que escolher o Paris Devs?</p>
+              <p className="eyebrow">{L.why}</p>
               <h2>
-                Tecnologia, segurança e um suporte <em>próximo.</em>
+                {L.whyTitleBefore}<em>{L.whyEm}</em>
               </h2>
             </div>
             <div className="stats">
@@ -179,9 +185,9 @@ export function LandingPage() {
                 </svg>
                 <strong>100%</strong>
                 <span>
-                  Confiabilidade
+                  {L.stat1}
                   <br />
-                  nos seus dados
+                  {L.stat1b}
                 </span>
               </div>
               <div className="st">
@@ -191,30 +197,27 @@ export function LandingPage() {
                 </svg>
                 <strong>+80%</strong>
                 <span>
-                  de agilidade
+                  {L.stat2}
                   <br />
-                  nos processos
+                  {L.stat2b}
                 </span>
               </div>
               <div className="st">
                 <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" aria-hidden>
                   <path d="M6 20v-4a10 10 0 0120 0v4M5 18h3v7H5zM24 18h3v7h-3zM24 25c0 2-3 3-7 3" />
                 </svg>
-                <strong>Suporte</strong>
-                <span>
-                  especializado
-                  <br />e humanizado
-                </span>
+                <strong>{L.stat3}</strong>
+                <span style={{ whiteSpace: 'pre-line' }}>{L.stat3b}</span>
               </div>
             </div>
             <blockquote id="sobre">
-              “Mais do que um sistema, somos o seu parceiro na jornada de crescimento.”
+              {L.quote}
               <cite>PARIS DEVS</cite>
             </blockquote>
           </div>
         </section>
       </main>
-      <footer>© 2026 Paris Devs. Todos os direitos reservados.</footer>
+      <footer>{L.footer}</footer>
     </div>
   )
 }

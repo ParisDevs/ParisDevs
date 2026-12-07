@@ -1,12 +1,14 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { Button, Card, Drawer, Empty, Field, Kpi, Modal, PageHeader, Select, Table, Td, Textarea, Kv } from '@/views/ui'
+import { Banner, Button, Card, Drawer, Empty, Field, Kpi, Modal, PageHeader, Select, Table, Td, Textarea, Kv } from '@/views/ui'
+import { useI18n } from '@/lib/i18n'
 import { chartOfAccounts, costCenters, mechanismLabels } from '@/models/fixtures'
 import { buildInsights, categoryLabel, classStatus } from '@/models/domain/finance'
 import { money } from '@/lib/format'
 import { useAppViewModel, useScopedTx } from '@/viewmodels/AppViewModel'
 
 export function IaHomePage() {
+  const { t } = useI18n()
   const tx = useScopedTx()
   const { config } = useAppViewModel()
   const cards = [
@@ -18,6 +20,7 @@ export function IaHomePage() {
   return (
     <div>
       <PageHeader kicker="Operação" title="Classificação" subtitle="Revisão humana das categorias sugeridas pelas regras e pelo histórico." />
+      <Banner tone="info" className="mb-4">{t.pages.demoFixture}</Banner>
       <div className="grid gap-3 md:grid-cols-4">
         {cards.map((c) => <Kpi key={c.label} label={c.label} value={String(c.n)} to={c.to} />)}
       </div>

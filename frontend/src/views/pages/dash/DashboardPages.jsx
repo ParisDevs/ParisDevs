@@ -21,19 +21,25 @@ import {
   useDashboardViewModel,
   usePendenciasViewModel,
 } from '@/viewmodels/dashboard/useDashboardViewModel'
+import { interpolate, useI18n } from '@/lib/i18n'
+import { useAccess } from '@/viewmodels/useAccess'
 
 function SectionHead({ title, to }) {
+  const { t } = useI18n()
   return (
     <div className="mb-4 flex items-center justify-between gap-3">
       <h2 className="t-h2">{title}</h2>
       <Link to={to} className="t-label">
-        Ver todos
+        {t.shell.seeAll}
       </Link>
     </div>
   )
 }
 
 export function DashboardPage() {
+  const { t } = useI18n()
+  const { can } = useAccess()
+  const p = t.pages
   const {
     TODAY,
     usuario,
@@ -83,13 +89,13 @@ export function DashboardPage() {
     return (
       <div>
         <PageHeader
-          kicker="Visão financeira"
+          kicker={p.dashKicker}
           title={
             firstName
-              ? `Olá, ${usuario?.nome}!`
-              : 'Visão financeira'
+              ? interpolate(p.dashHello, { name: usuario?.nome })
+              : p.dashKicker
           }
-          subtitle="Conecte uma instituição ou importe um extrato para ver os indicadores."
+          subtitle={p.dashEmptySub}
           meta={
             lastSync ? (
               <div className="flex items-start justify-end gap-2">
@@ -108,16 +114,18 @@ export function DashboardPage() {
         <Empty
           action={
             <>
-              <Link to="/conexoes">
-                <Button>Conectar instituição</Button>
-              </Link>
+              {can('conexoes', 'edit') ? (
+                <Link to="/conexoes">
+                  <Button>{p.connectInst}</Button>
+                </Link>
+              ) : null}
               <Link to="/extratos/importar">
-                <Button variant="secondary">Importar extrato</Button>
+                <Button variant="secondary">{p.importStmt}</Button>
               </Link>
             </>
           }
         >
-          Nenhuma conta bancária neste recorte.
+          {p.noAccountsScope}
         </Empty>
       </div>
     )
@@ -126,9 +134,9 @@ export function DashboardPage() {
   return (
     <div>
       <PageHeader
-        kicker="Visão financeira"
-        title={`Olá, ${usuario?.nome}!`}
-        subtitle="Saldos e movimentações bancárias do período. O resultado da DRE usa só lançamentos classificados e exclui transferências."
+        kicker={p.dashKicker}
+        title={interpolate(p.dashHello, { name: usuario?.nome })}
+        subtitle={p.dashSub}
         meta={
           lastSync ? (
             <div className="flex items-start justify-end gap-2">
@@ -156,9 +164,9 @@ export function DashboardPage() {
               setBank(e.target.value)
               setAccountId('')
             }}
-            aria-label="Instituição"
+            aria-label={p.institution}
           >
-            <option value="">Todas as instituições</option>
+            <option value="">{p.allInstitutions}</option>
             {banks.map((b) => (
               <option key={b}>{b}</option>
             ))}
@@ -168,9 +176,9 @@ export function DashboardPage() {
             icon={FileText}
             value={accountId}
             onChange={(e) => setAccountId(e.target.value)}
-            aria-label="Conta"
+            aria-label={p.account}
           >
-            <option value="">Todas as contas</option>
+            <option value="">{p.allAccounts}</option>
             {allScoped
               .filter((a) => !bank || a.bank === bank)
               .map((a) => (
@@ -186,14 +194,14 @@ export function DashboardPage() {
       <div className="grid grid-cols-1 gap-3 overflow-visible sm:grid-cols-2 xl:grid-cols-4">
         <Kpi
           icon={Wallet}
-          label="Saldo bancário consolidado"
+          label={p.kpiBalance}
           value={valorKpi(kpisApi?.saldoConsolidado)}
           hint={
             erroKpis
-              ? 'Não foi possível consultar a API'
+              ? p.apiFail
               : cons.missing.length
-                ? `${cons.missing.length} conta(s) sem saldo disponível`
-                : `${cons.connected} conta(s) conectada(s)`
+                ? interpolate(p.accountsNoBalance, { n: cons.missing.length })
+                : interpolate(p.accountsConnected, { n: cons.connected })
           }
           hintTone={cons.missing.length ? 'ok' : undefined}
           to="/conexoes"
@@ -202,11 +210,11 @@ export function DashboardPage() {
 
         <Kpi
           icon={TrendingUp}
-          label="Entradas do período"
+          label={p.kpiIn}
           value={valorKpi(kpisApi?.entradas)}
           hint={
             erroKpis
-              ? 'Não foi possível consultar a API'
+              ? p.apiFail
               : vsHint(recChange, month(prevPeriod))
           }
           hintTone={toneFor(recChange)}
@@ -216,11 +224,11 @@ export function DashboardPage() {
 
         <Kpi
           icon={TrendingDown}
-          label="Saídas do período"
+          label={p.kpiOut}
           value={valorKpi(kpisApi?.saidas)}
           hint={
             erroKpis
-              ? 'Não foi possível consultar a API'
+              ? p.apiFail
               : vsHint(expChange, month(prevPeriod))
           }
           hintTone={toneFor(expChange, true)}
@@ -230,12 +238,12 @@ export function DashboardPage() {
 
         <Kpi
           icon={BarChart3}
-          label="Resultado do período"
+          label={p.kpiResult}
           value={valorKpi(kpisApi?.resultado)}
           hint={
             erroKpis
-              ? 'Não foi possível consultar a API'
-              : `Receitas menos despesas · ${periodLabel}`
+              ? p.apiFail
+              : `${p.kpiResult} · ${periodLabel}`
           }
           to="/dre"
           tip="Diferença entre as receitas e despesas retornadas pelo backend para o período."

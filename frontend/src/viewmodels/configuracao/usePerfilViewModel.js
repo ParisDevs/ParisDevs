@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { atualizarUsuario, buscarUsuarioPorId } from '@/models/api/usuarioService'
 import { podeGestaoOrganizacao } from '@/models/domain/configuracao'
-import { cargoLabel, lerFotoArquivo } from '@/models/domain/usuario'
+import { lerFotoArquivo } from '@/models/domain/usuario'
+import { cargoI18n, useI18n } from '@/lib/i18n'
 import { useAppViewModel } from '@/viewmodels/AppViewModel'
 
 function filialIdOf(usuario) {
@@ -18,6 +19,7 @@ function validatePerfil(form) {
 }
 
 export function usePerfilViewModel() {
+  const { t } = useI18n()
   const { usuario, session, atualizarSessaoUsuario } = useAppViewModel()
   const gestao = podeGestaoOrganizacao({ cargo: usuario?.cargo, role: session?.role })
   const [form, setForm] = useState({
@@ -122,7 +124,7 @@ export function usePerfilViewModel() {
   return {
     gestao,
     form,
-    cargoNome: cargoLabel(cargo),
+    cargoNome: cargoI18n(t, cargo),
     filialNome: filialNome || '—',
     nomeExibido,
     emailExibido,

@@ -14,7 +14,8 @@ export function mapConta(dto) {
     number: dto?.numeroConta || '',
     balance: hasSaldo ? Number(saldo) : 0,
     balanceUnavailable: !hasSaldo,
-    connected: ativo,
+    // Ligação ao banco vem de /conexoes; ativo só diz se a conta cadastral está habilitada.
+    connected: false,
     status: ativo ? 'ok' : 'erro',
     companyId: dto?.filial?.idFilial ?? null,
     filialNome: String(dto?.filial?.razaoSocial ?? '').trim(),
@@ -94,6 +95,27 @@ export function payloadClassificacao(op, categoria) {
   }
 }
 
+export function applyConexoes(contas, conexoes) {
+  const porConta = new Map()
+  for (const cx of conexoes || []) {
+    const id = cx?.idContaBancaria != null ? String(cx.idContaBancaria) : ''
+    if (id) porConta.set(id, cx)
+  }
+  return (contas || []).map((conta) => {
+    const cx = porConta.get(conta.id)
+    const status = String(cx?.status || '')
+    const temConexao = Boolean(cx)
+    const ligada = temConexao && status === 'CONECTADA' && conta.ativo
+    return {
+      ...conta,
+      temConexao,
+      connected: ligada,
+      conexaoStatus: status || null,
+      conexaoProvedor: cx?.provedor || null,
+    }
+  })
+}
+
 export function inScope(companyId, scope) {
   if (scope === 'grupo' || scope == null || scope === '') return true
   return Number(companyId) === Number(scope)
@@ -110,7 +132,8 @@ export function filterAccounts(list, bank, accountId) {
 export function consolidatedBalance(list) {
   const connected = list.filter((a) => a.connected && a.status === 'ok')
   const withSaldo = connected.filter((a) => !a.balanceUnavailable)
-  const missing = list.filter((a) => !a.connected || a.balanceUnavailable)
+  // Contas ativas ainda sem ligação CONECTADA (ou sem saldo do provedor).
+  const missing = list.filter((a) => a.ativo && (!a.connected || a.balanceUnavailable))
   return {
     available: round(withSaldo.reduce((s, a) => s + Number(a.balance || 0), 0)),
     connected: connected.length,

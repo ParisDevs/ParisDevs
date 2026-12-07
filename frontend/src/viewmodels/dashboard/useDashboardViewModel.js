@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { buscarKpisDashboard } from '@/models/api/dashboardService'
 import { listarContasBancarias } from '@/models/api/contaBancariaService'
+import { listarConexoes } from '@/models/api/conexaoService'
 import { listarOperacoes } from '@/models/api/operacaoService'
 import {
+  applyConexoes,
   balanceHistory,
   categoryPie,
   consolidatedBalance,
@@ -17,6 +19,7 @@ import {
 import { deriveRecon } from '@/models/domain/finance'
 import { currentMonth, isoDateTimeNow, isoDateToday, periodRange, previousMonth } from '@/lib/period'
 import { date, dateTimeMark, month, money, percent, signedPercent, weekdayLong } from '@/lib/format'
+import { useI18n } from '@/lib/i18n'
 import { useAppViewModel } from '@/viewmodels/AppViewModel'
 
 function delta(current, previous) {
@@ -52,6 +55,7 @@ function insightTo(item) {
 }
 
 export function useDashboardViewModel() {
+  const { t } = useI18n()
   const { scope, usuario, period, periodMonths } = useAppViewModel()
   const TODAY = isoDateToday()
   const months = periodMonths?.length ? periodMonths : [currentMonth()]
@@ -80,14 +84,16 @@ export function useDashboardViewModel() {
         if (scope !== 'grupo' && (!Number.isInteger(idFilial) || idFilial <= 0)) {
           throw new Error('O identificador da filial é inválido.')
         }
-        const [dadosKpi, contasDto, operacoesDto] = await Promise.all([
+        const [dadosKpi, contasDto, conexoesDto, operacoesDto] = await Promise.all([
           buscarKpisDashboard(inicio, fim, idFilial),
           listarContasBancarias(),
+          listarConexoes(),
           listarOperacoes(),
         ])
         if (!ativo) return
         setKpisApi(dadosKpi)
-        setContas((contasDto || []).map(mapConta).filter((a) => a.id))
+        const contasMapeadas = (contasDto || []).map(mapConta).filter((a) => a.id)
+        setContas(applyConexoes(contasMapeadas, conexoesDto))
         setOperacoes((operacoesDto || []).map(mapOperacao).filter((t) => t.id))
       } catch {
         if (ativo) {
@@ -139,7 +145,8 @@ export function useDashboardViewModel() {
     count: pendingSaidas.length,
     amount: pendingSaidas.reduce((s, t) => s + t.amount, 0),
   }
-  const disconnected = allScoped.filter((a) => a.connected === false)
+  // Só alerta "desconectada" quando já existe conexão, mas não está CONECTADA.
+  const disconnected = allScoped.filter((a) => a.temConexao && !a.connected)
   const prevPeriod = previousMonth(period, months)
   const prevRange = (() => {
     try {
@@ -226,14 +233,14 @@ export function useDashboardViewModel() {
     : kpisApi
 
   function valorKpi(valor) {
-    if (carregandoKpis) return 'Carregando...'
-    if (erroKpis || valor === undefined || valor === null) return 'Indisponível'
+    if (carregandoKpis) return t.shell.loading
+    if (erroKpis || valor === undefined || valor === null) return t.shell.unavailable
     return money(valor)
   }
 
   function valorLocal(valor) {
-    if (carregandoKpis) return 'Carregando...'
-    if (erroKpis) return 'Indisponível'
+    if (carregandoKpis) return t.shell.loading
+    if (erroKpis) return t.shell.unavailable
     return money(valor)
   }
 

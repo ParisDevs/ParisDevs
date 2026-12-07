@@ -19,8 +19,9 @@ import {
 } from 'lucide-react'
 import { Button, Empty, Field, Input, Modal, Textarea, Toast } from '@/views/ui'
 import { UserAvatar } from '@/views/components/UserAvatar'
-import { cargoLabel, fotoSrc } from '@/models/domain/usuario'
+import { fotoSrc } from '@/models/domain/usuario'
 import { cn } from '@/lib/cn'
+import { cargoI18n, interpolate, useI18n } from '@/lib/i18n'
 import { useEquipeViewModel } from '@/viewmodels/equipe/useEquipeViewModel'
 import {
   agruparMensagens,
@@ -37,10 +38,11 @@ function podePublicar(usuario) {
 }
 
 function TipoBadge({ tipo }) {
+  const { t } = useI18n()
   if (tipo !== 'RECADO' && tipo !== 'GRUPO') return null
   return (
     <span className="inline-flex h-[18px] items-center rounded-full bg-secundaria px-1.5 text-[10px] font-medium text-primaria">
-      {tipo === 'RECADO' ? 'Recado' : 'Grupo'}
+      {tipo === 'RECADO' ? t.pages.recado : t.pages.group}
     </span>
   )
 }
@@ -101,6 +103,7 @@ function AcoesEditarApagar({ onEditar, onApagar }) {
 }
 
 export function EquipePage() {
+  const { t } = useI18n()
   const { id } = useParams()
   const navigate = useNavigate()
   const vm = useEquipeViewModel(id)
@@ -261,10 +264,10 @@ export function EquipePage() {
           <Search size={14} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-faint" />
           <input
             className="h-9 w-full rounded-full border border-borda bg-superficie py-0 pr-3 pl-9 text-[13px] text-texto outline-none placeholder:text-faint focus:border-borda-forte"
-            placeholder="Buscar conversa..."
+            placeholder={t.pages.equipeSearch}
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
-            aria-label="Buscar conversa"
+            aria-label={t.pages.equipeSearch}
           />
         </label>
         <div className="flex items-center gap-2">
@@ -274,7 +277,7 @@ export function EquipePage() {
             onClick={() => setDmAberto(true)}
           >
             <MessageSquarePlus size={13} strokeWidth={2} />
-            Nova conversa
+            {t.pages.newChat}
           </button>
           <button
             type="button"
@@ -342,7 +345,7 @@ export function EquipePage() {
               type="button"
               className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] text-texto-secundario hover:bg-superficie-2 xl:hidden"
               onClick={() => navigate('/equipe')}
-              aria-label="Voltar às conversas"
+              aria-label={t.pages.backChats}
             >
               <ChevronLeft size={16} />
             </button>
@@ -351,22 +354,22 @@ export function EquipePage() {
               <p className="truncate text-[15px] font-semibold text-texto">{vm.ativa.tituloExibicao}</p>
               <p className="truncate text-[12px] text-texto-secundario">
                 {vm.ativa.tipo === 'RECADO'
-                  ? 'Avisos da empresa. Só gestão publica.'
+                  ? t.pages.companyNotices
                   : vm.ativa.tipo === 'GRUPO'
-                    ? `${vm.ativa.membros} pessoas`
-                    : [cargoLabel(vm.ativa.cargo), vm.ativa.filial].filter(Boolean).join(' · ') || 'Conversa direta'}
+                    ? interpolate(t.pages.peopleCount, { n: vm.ativa.membros })
+                    : [cargoI18n(t, vm.ativa.cargo), vm.ativa.filial].filter(Boolean).join(' · ') || t.pages.directChat}
               </p>
             </div>
             <Button type="button" variant="ghost" className="h-8 px-2 text-[12px] xl:hidden" onClick={() => setPainel('dia')}>
-              Meu dia
+              {t.pages.myDay}
             </Button>
-            <IconButton className="max-xl:hidden" aria-label="Mais opções" title="Mais opções">
+            <IconButton className="max-xl:hidden" aria-label={t.pages.moreOptions} title={t.pages.moreOptions}>
               <MoreVertical size={16} />
             </IconButton>
           </div>
           <div ref={threadRef} className="min-h-0 flex-1 overflow-y-auto px-4 pt-1 pb-36">
             {!vm.mensagens.length ? (
-              <p className="t-body py-8 text-center text-texto-secundario">Ainda não há mensagens neste espaço.</p>
+              <p className="t-body py-8 text-center text-texto-secundario">{t.pages.noMessages}</p>
             ) : (
               grupos.map((grupo) => (
                 <div key={grupo.dia} className="mb-4">
@@ -643,9 +646,9 @@ export function EquipePage() {
             <div className="flex h-full min-h-0 w-full flex-col">
               <div className="mb-2 flex shrink-0 items-center gap-2 xl:hidden">
                 <Button type="button" variant="ghost" className="h-8 px-2" onClick={() => setPainel('conversa')}>
-                  Voltar
+                  {t.pages.back}
                 </Button>
-                <span className="text-[13px] font-semibold">Meu dia</span>
+                <span className="text-[13px] font-semibold">{t.pages.myDay}</span>
               </div>
               <div className="min-h-0 flex-1">{trilho}</div>
             </div>
@@ -656,13 +659,13 @@ export function EquipePage() {
       </div>
 
       <Modal
-        title="Nova conversa"
+        title={t.pages.newChat}
         open={dmAberto}
         onClose={() => setDmAberto(false)}
-        subtitle="Escolha um colega cadastrado."
+        subtitle={t.pages.pickColleague}
       >
         {!vm.colegas.length ? (
-          <Empty>Não há outros usuários cadastrados.</Empty>
+          <Empty>{t.pages.noOtherUsers}</Empty>
         ) : (
           <ul className="max-h-72 space-y-1 overflow-y-auto">
             {vm.colegas.map((u) => (
@@ -675,7 +678,7 @@ export function EquipePage() {
                   <UserAvatar src={fotoSrc(u.foto)} name={u.nome} size={32} />
                   <span>
                     <span className="block text-[13px] font-medium text-texto">{u.nome}</span>
-                    <span className="text-[12px] text-texto-secundario">{cargoLabel(u.cargo)}</span>
+                    <span className="text-[12px] text-texto-secundario">{cargoI18n(t, u.cargo)}</span>
                   </span>
                 </button>
               </li>

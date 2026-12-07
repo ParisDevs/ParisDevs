@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, Card, Field, Input, Modal, PageHeader, Select, Table, Td, Toast } from '@/views/ui'
+import { Banner, Button, Card, Field, Input, Modal, PageHeader, Select, Table, Td, Toast } from '@/views/ui'
 import { chartOfAccounts, classificationRules, companies, costCenters } from '@/models/fixtures'
 import { categoryLabel } from '@/models/domain/finance'
 
@@ -48,6 +48,7 @@ export function CentrosPage() {
   return (
     <div>
       <PageHeader kicker="Configuração" title="Centros de custo" actions={<Button onClick={() => setOpen(true)}>Novo centro de custo</Button>} />
+      <Banner tone="info" className="mb-4">Demonstração: estes dados não vêm da API e não são gravados no servidor.</Banner>
       <Table columns={['Nome', 'Tipo', 'Empresa']}>
         {costCenters.map((c) => <tr key={c.id}><Td>{c.name}</Td><Td>{c.type}</Td><Td>{companies.find((x) => x.id === c.companyId)?.fantasy ?? 'Grupo'}</Td></tr>)}
       </Table>

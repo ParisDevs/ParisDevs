@@ -17,11 +17,11 @@ export function CredenciaisPage() {
       <PageHeader
         kicker="Configuração"
         title="Credenciais Open Finance"
-        subtitle="Parâmetros técnicos do provedor. O segredo é mostrado uma vez e gravado só de forma mascarada neste dispositivo."
+        subtitle="A credencial real do Itaú, XP e Pluggy é enviada em Conexões e fica só na memória deste processo no servidor."
       />
       <ConfigCrumbs current="Credenciais" />
       <Banner tone="info" className="mb-4">
-        A conexão com Itaú, XP e Open Finance fica em Conexões. A credencial vai para o servidor e não é gravada neste dispositivo.
+        Esta tela guarda só um lembrete local (client ID mascarado). Segredo e client secret não ficam neste dispositivo — use Conexões para enviar ao servidor.
       </Banner>
       <Card className="max-w-xl space-y-4">
         <div className="flex flex-wrap items-center gap-2">

@@ -5,14 +5,15 @@ const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || '',
 })
 
-function isLoginRequest(config) {
+function isPublicAuthRequest(config) {
   const url = String(config?.url ?? '')
   const method = String(config?.method ?? 'get').toLowerCase()
-  return method === 'post' && url.includes('/usuarios/login')
+  if (method !== 'post') return false
+  return url.includes('/usuarios/login') || url.includes('/usuarios/recuperar-senha')
 }
 
 api.interceptors.request.use((config) => {
-  if (isLoginRequest(config)) {
+  if (isPublicAuthRequest(config)) {
     return config
   }
   const token = loadToken()
@@ -27,7 +28,7 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     const status = error?.response?.status
-    if (status === 401 && !isLoginRequest(error.config)) {
+    if (status === 401 && !isPublicAuthRequest(error.config)) {
       clearSession()
       if (typeof window !== 'undefined') {
         const path = window.location.pathname

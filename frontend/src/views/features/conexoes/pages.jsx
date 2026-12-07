@@ -6,6 +6,8 @@ import { Badge, Banner, Button, Empty, Field, Input, Modal, PageHeader, Select, 
 import { listarContasBancarias } from '@/models/api/contaBancariaService'
 import { conectarPluggy, criarConexao, listarConexoes, removerConexao, salvarCredencialProvedor, sincronizarConexao } from '@/models/api/conexaoService'
 import { dateTime, money } from '@/lib/format'
+import { interpolate, useI18n } from '@/lib/i18n'
+import { useAccess } from '@/viewmodels/useAccess'
 
 function mesAtual() {
   const agora = new Date()
@@ -22,20 +24,20 @@ function nomeBanco(conta) {
     .toLowerCase()
 }
 
-function rotuloOrigem(provedor) {
-  if (provedor === 'ITAU') return 'Itaú'
-  if (provedor === 'XP') return 'XP'
-  if (provedor === 'PLUGGY') return 'Open Finance'
-  return 'Manual'
+function rotuloOrigem(provedor, p) {
+  if (provedor === 'ITAU') return p.itau
+  if (provedor === 'XP') return p.xp
+  if (provedor === 'PLUGGY') return p.originOf
+  return p.originManual
 }
 
-function selo(status, temConexao) {
-  if (!temConexao) return <Badge tone="neutral">Lançamento manual</Badge>
-  if (status === 'CONECTADA') return <Badge tone="success">Conectada</Badge>
-  if (status === 'ERRO') return <Badge tone="danger">Erro</Badge>
-  if (status === 'AGUARDANDO_AUTORIZACAO') return <Badge tone="warning">Aguardando autorização</Badge>
-  if (status === 'SINCRONIZANDO') return <Badge tone="warning">Sincronizando</Badge>
-  return <Badge tone="neutral">Pronta para sincronizar</Badge>
+function selo(status, temConexao, p) {
+  if (!temConexao) return <Badge tone="neutral">{p.badgeManual}</Badge>
+  if (status === 'CONECTADA') return <Badge tone="success">{p.badgeConnected}</Badge>
+  if (status === 'ERRO') return <Badge tone="danger">{p.badgeError}</Badge>
+  if (status === 'AGUARDANDO_AUTORIZACAO') return <Badge tone="warning">{p.badgeWaiting}</Badge>
+  if (status === 'SINCRONIZANDO') return <Badge tone="warning">{p.badgeSyncing}</Badge>
+  return <Badge tone="neutral">{p.badgeReady}</Badge>
 }
 
 function recorteErro(texto) {
@@ -50,6 +52,11 @@ function totalPassos(provedor) {
 }
 
 export function ConexoesPage() {
+  const { t } = useI18n()
+  const { can } = useAccess()
+  const p = t.pages
+  const podeLigar = can('conexoes', 'edit')
+  const podeConta = can('contas', 'edit')
   const periodo = useMemo(mesAtual, [])
   const [contas, setContas] = useState([])
   const [conexoes, setConexoes] = useState([])
@@ -93,7 +100,7 @@ export function ConexoesPage() {
       setContas(listaContas)
       setConexoes(listaConexoes)
     } catch (err) {
-      setErroPagina(err.message || 'Não foi possível consultar a API')
+      setErroPagina(err.message || p.apiFail)
     } finally {
       setCarregando(false)
     }
@@ -159,7 +166,7 @@ export function ConexoesPage() {
   async function guardarCredencial() {
     if (credencialAtiva && !clientId && !clientSecret) return true
     if (provedor !== 'XP' && (!clientId.trim() || !clientSecret.trim())) {
-      setErroFluxo('Informe a credencial desta sessão.')
+      setErroFluxo(p.credRequired)
       return false
     }
     setOcupado(true)
@@ -181,7 +188,7 @@ export function ConexoesPage() {
 
   async function ligarConta() {
     if (!contaId) {
-      setErroFluxo('Escolha a conta.')
+      setErroFluxo(p.chooseAccount)
       return null
     }
     setOcupado(true)
@@ -222,9 +229,7 @@ export function ConexoesPage() {
         return
       }
       setFluxoAberto(false)
-      setToast(provedor === 'XP'
-        ? 'Conta XP registrada. A autorização ainda não libera o extrato.'
-        : 'Conta ligada. Sincronize o período na lista.')
+      setToast(provedor === 'XP' ? p.xpRegistered : p.accountLinked)
       return
     }
     if (passo === 3) {
@@ -234,7 +239,7 @@ export function ConexoesPage() {
 
   async function entrarSandbox(id) {
     if (!id) {
-      setErroFluxo('Ligue a conta no passo anterior.')
+      setErroFluxo(p.linkPrev)
       return
     }
     setOcupado(true)
@@ -243,7 +248,7 @@ export function ConexoesPage() {
       await conectarPluggy(id, { usuario, senha, mfa, cpf })
       setSenha('')
       setFluxoAberto(false)
-      setToast('Sandbox conectado. Sincronize o período na lista.')
+      setToast(p.sandboxConnected)
       await carregar()
     } catch (err) {
       setErroFluxo(err.message)
@@ -261,9 +266,9 @@ export function ConexoesPage() {
       const resposta = await sincronizarConexao(id, { inicio, fim })
       setSincronizarAlvo(null)
       if (resposta.status === 'AGUARDANDO_AUTORIZACAO') {
-        setToast('A XP ainda aguarda autorização. Nenhum lançamento foi gerado.')
+        setToast(p.xpWait)
       } else {
-        setToast(`Extrato atualizado. Novas: ${resposta.novas}. Atualizadas: ${resposta.atualizadas}.`)
+        setToast(interpolate(p.stmtUpdated, { n: resposta.novas, m: resposta.atualizadas }))
       }
       await carregar()
     } catch (err) {
@@ -279,7 +284,7 @@ export function ConexoesPage() {
     setOcupado(true)
     try {
       await removerConexao(desconectar.idConexao)
-      setToast('Conexão removida. Os lançamentos já gravados permanecem.')
+      setToast(p.connRemoved)
       setDesconectar(null)
       await carregar()
     } catch (err) {
@@ -298,24 +303,24 @@ export function ConexoesPage() {
   }
 
   const passos = totalPassos(provedor)
-  const tituloPasso = passo === 1 ? 'Credencial' : passo === 2 ? 'Conta' : 'Sandbox'
+  const tituloPasso = passo === 1 ? p.stepCredential : passo === 2 ? p.stepAccount : p.stepSandbox
 
   return (
     <div>
       <PageHeader
-        kicker="Operação"
-        title="Conexões bancárias"
-        subtitle="Veja quais contas já estão ligadas. Para ligar um banco, use o botão à direita."
-        actions={<Button onClick={abrirFluxo} disabled={!contas.length}>Ligar banco</Button>}
+        kicker={p.kickerOp}
+        title={p.conexoesTitle}
+        subtitle={p.conexoesSub}
+        actions={podeLigar ? <Button onClick={abrirFluxo} disabled={!contas.length}>{p.linkBank}</Button> : null}
       />
 
       {erroPagina ? <Banner tone="error" className="mb-4">{erroPagina}</Banner> : null}
 
-      {carregando ? <p className="t-body text-texto-secundario">Carregando...</p> : null}
+      {carregando ? <p className="t-body text-texto-secundario">{t.shell.loading}</p> : null}
 
       {!carregando && contas.length === 0 ? (
-        <Empty action={<Link to="/configuracoes/contas"><Button>Cadastrar conta</Button></Link>}>
-          Nenhuma conta cadastrada. Inclua a conta em Configurações → Contas antes de ligar o banco.
+        <Empty action={podeConta ? <Link to="/configuracoes/contas"><Button>{p.registerAccount}</Button></Link> : undefined}>
+          {p.noAccountsLink}
         </Empty>
       ) : null}
 
@@ -323,12 +328,12 @@ export function ConexoesPage() {
         <>
           {ligadas === 0 ? (
             <Banner tone="info" className="mb-4">
-              Nenhuma conta está ligada a um banco. O extrato entra depois de Ligar banco.
+              {p.noneLinked}
             </Banner>
           ) : null}
           <Table
-            columns={['Conta', 'Origem', 'Saldo', 'Status', '']}
-            footer={<span>{ligadas} ligada{ligadas === 1 ? '' : 's'} ao banco · {contas.length - ligadas} manual{contas.length - ligadas === 1 ? '' : 'is'}</span>}
+            columns={[p.colAccount, p.colOrigin, p.colBalance, p.colStatus, '']}
+            footer={<span>{interpolate(p.footerLinked, { n: ligadas, s: ligadas === 1 ? '' : 's', m: contas.length - ligadas, ms: contas.length - ligadas === 1 ? '' : 'is' })}</span>}
           >
             {contas.map((conta) => {
               const conexao = porConta.get(String(conta.idContaBancaria))
@@ -346,17 +351,17 @@ export function ConexoesPage() {
                     </div>
                   </Td>
                   <Td>
-                    {rotuloOrigem(conexao?.provedor)}
-                    {xpPendente ? <span className="mt-0.5 block t-apoio text-faint">A autorização da XP ainda não libera o extrato.</span> : null}
+                    {rotuloOrigem(conexao?.provedor, p)}
+                    {xpPendente ? <span className="mt-0.5 block t-apoio text-faint">{p.xpPending}</span> : null}
                     {erro ? <span className="mt-1 block t-apoio text-erro">{erro}</span> : null}
                   </Td>
                   <Td className="num">{conta.saldo == null ? '—' : money(conta.saldo)}</Td>
                   <Td>
-                    {selo(conexao?.status, Boolean(conexao))}
+                    {selo(conexao?.status, Boolean(conexao), p)}
                     {conexao?.ultimaSincronizacao ? (
                       <span className="mt-1 block t-apoio text-faint">{dateTime(conexao.ultimaSincronizacao)}</span>
                     ) : (
-                      <span className="mt-1 block t-apoio text-faint">{conexao ? 'Ainda sem sincronização' : 'Lançamento manual'}</span>
+                      <span className="mt-1 block t-apoio text-faint">{conexao ? p.stillNoSync : p.badgeManual}</span>
                     )}
                   </Td>
                   <Td>
@@ -366,28 +371,30 @@ export function ConexoesPage() {
                           <Button
                             variant="ghost"
                             className="h-8 px-2"
-                            title="Sincronizar"
-                            aria-label="Sincronizar"
+                            title={p.sync}
+                            aria-label={p.sync}
                             disabled={ocupado}
                             onClick={() => setSincronizarAlvo(conexao)}
                           >
                             <RefreshCw size={14} />
                           </Button>
                         ) : null}
-                        {conexao.provedor === 'PLUGGY' && conexao.status !== 'CONECTADA' ? (
+                        {podeLigar && conexao.provedor === 'PLUGGY' && conexao.status !== 'CONECTADA' ? (
                           <Button variant="ghost" className="h-8 px-2" disabled={ocupado} onClick={() => abrirSandboxExistente(conexao)}>
-                            Sandbox
+                            {p.sandbox}
                           </Button>
                         ) : null}
+                        {podeLigar ? (
                         <Button
                           variant="ghost"
                           className="h-8 px-2"
-                          title="Desconectar"
-                          aria-label="Desconectar"
+                          title={p.disconnect}
+                          aria-label={p.disconnect}
                           onClick={() => setDesconectar(conexao)}
                         >
                           <Unplug size={14} />
                         </Button>
+                        ) : null}
                       </div>
                     ) : null}
                   </Td>
@@ -402,15 +409,15 @@ export function ConexoesPage() {
         wide
         open={fluxoAberto}
         onClose={fecharFluxo}
-        title="Ligar banco"
-        subtitle={`Passo ${passo} de ${passos} · ${tituloPasso}`}
+        title={p.linkBankTitle}
+        subtitle={interpolate(p.stepOf, { n: passo, total: passos, title: tituloPasso })}
         footer={
           <>
-            {passo > 1 ? <Button variant="secondary" onClick={() => { setErroFluxo(''); setPasso(passo - 1) }} disabled={ocupado}>Voltar</Button> : (
-              <Button variant="secondary" onClick={fecharFluxo}>Cancelar</Button>
+            {passo > 1 ? <Button variant="secondary" onClick={() => { setErroFluxo(''); setPasso(passo - 1) }} disabled={ocupado}>{p.back}</Button> : (
+              <Button variant="secondary" onClick={fecharFluxo}>{t.shell.cancel}</Button>
             )}
             <Button onClick={avancar} disabled={ocupado}>
-              {passo === passos ? (provedor === 'PLUGGY' ? 'Conectar sandbox' : 'Ligar conta') : 'Continuar'}
+              {passo === passos ? (provedor === 'PLUGGY' ? p.connectSandbox : p.linkAccount) : p.continue}
             </Button>
           </>
         }
@@ -419,9 +426,9 @@ export function ConexoesPage() {
           value={provedor}
           onChange={trocarProvedor}
           items={[
-            { id: 'ITAU', label: 'Itaú' },
-            { id: 'XP', label: 'XP' },
-            { id: 'PLUGGY', label: 'Open Finance' },
+            { id: 'ITAU', label: p.itau },
+            { id: 'XP', label: p.xp },
+            { id: 'PLUGGY', label: p.openFinance },
           ]}
         />
 
@@ -430,30 +437,30 @@ export function ConexoesPage() {
         {passo === 1 ? (
           <div className="mt-5 space-y-3">
             <p className="t-body text-texto-secundario">
-              {provedor === 'ITAU' && 'Cole a credencial do sandbox do Itaú. Ela vai para o servidor e não volta para esta tela.'}
-              {provedor === 'XP' && 'Guarde o que a XP já enviou. O extrato só entra depois da autorização.'}
-              {provedor === 'PLUGGY' && 'Cole a credencial do aplicativo na Pluggy. Ela vai para o servidor e não volta para esta tela.'}
+              {provedor === 'ITAU' && p.itauHint}
+              {provedor === 'XP' && p.xpHint}
+              {provedor === 'PLUGGY' && p.pluggyHint}
             </p>
-            {credencialAtiva ? <Badge tone="success">Credencial guardada nesta sessão</Badge> : null}
-            <Field label="Client ID">
+            {credencialAtiva ? <Badge tone="success">{p.credSaved}</Badge> : null}
+            <Field label={p.clientId}>
               <Input value={clientId} onChange={(e) => setClientId(e.target.value)} autoComplete="off" />
             </Field>
-            <Field label={provedor === 'XP' ? 'Caminho do certificado no servidor' : 'Client secret'}>
+            <Field label={provedor === 'XP' ? p.certPath : p.clientSecret}>
               <Input value={clientSecret} onChange={(e) => setClientSecret(e.target.value)} type={provedor === 'XP' ? 'text' : 'password'} autoComplete="off" />
             </Field>
             {provedor === 'XP' ? (
-              <Field label="Chave de assinatura">
+              <Field label={p.signKey}>
                 <Input value={extra} onChange={(e) => setExtra(e.target.value)} type="password" autoComplete="off" />
               </Field>
             ) : null}
             <button type="button" className="t-label" onClick={() => setComoObter((v) => !v)}>
-              {comoObter ? 'Ocultar como obter' : 'Como obter'}
+              {comoObter ? p.hideHowTo : p.howTo}
             </button>
             {comoObter ? (
               <p className="t-apoio text-texto-secundario">
-                {provedor === 'ITAU' && 'No portal Itaú for Developers, abra o sandbox do extrato e use Criar credenciais. Cole o identificador e o segredo aqui.'}
-                {provedor === 'XP' && 'A XP pede certificado digital, nome comum do certificado, IPs dos servidores e um chamado de segurança. A chave de assinatura chega por e-mail depois da aprovação.'}
-                {provedor === 'PLUGGY' && 'No painel da Pluggy, abra o aplicativo e copie o identificador e o segredo. No sandbox use user-ok, senha password-ok e MFA 123456.'}
+                {provedor === 'ITAU' && p.howItau}
+                {provedor === 'XP' && p.howXp}
+                {provedor === 'PLUGGY' && p.howPluggy}
               </p>
             ) : null}
           </div>
@@ -462,11 +469,12 @@ export function ConexoesPage() {
         {passo === 2 ? (
           <div className="mt-5 space-y-3">
             <p className="t-body text-texto-secundario">
-              A agência e o número vêm de <Link className="t-label" to="/configuracoes/contas">Configurações → Contas</Link>.
+              {p.agencyFrom}{' '}
+              <Link className="t-label" to="/configuracoes/contas">{p.configAccounts}</Link>.
             </p>
-            <Field label="Conta">
+            <Field label={p.account}>
               <Select value={contaId} onChange={(e) => setContaId(e.target.value)}>
-                <option value="">Selecionar</option>
+                <option value="">{p.select}</option>
                 {contasDoProvedor.map((conta) => (
                   <option key={conta.idContaBancaria} value={conta.idContaBancaria}>
                     {conta.nomeInstituicao} · {conta.agencia} / {conta.numeroConta}
@@ -476,28 +484,28 @@ export function ConexoesPage() {
             </Field>
             {provedor === 'ITAU' ? (
               <>
-                <Field label="Tipo">
+                <Field label={p.type}>
                   <Select value={tipoConta} onChange={(e) => setTipoConta(e.target.value)}>
-                    <option value="current_account">Conta corrente</option>
-                    <option value="savings_account">Poupança</option>
+                    <option value="current_account">{p.checking}</option>
+                    <option value="savings_account">{p.savings}</option>
                   </Select>
                 </Field>
-                <Field label="Dígito, só se o número da conta ainda não o traz">
+                <Field label={p.digitHint}>
                   <Input value={digito} onChange={(e) => setDigito(e.target.value)} inputMode="numeric" />
                 </Field>
               </>
             ) : null}
             {provedor === 'XP' ? (
               <>
-                <Field label="Nome comum do certificado">
+                <Field label={p.certCname}>
                   <Input value={cname} onChange={(e) => setCname(e.target.value)} />
                 </Field>
-                <Field label="IPs dos servidores">
+                <Field label={p.serverIps}>
                   <Input value={ips} onChange={(e) => setIps(e.target.value)} />
                 </Field>
                 <label className="t-body flex items-center gap-2">
                   <input type="checkbox" checked={avaliacao} onChange={(e) => setAvaliacao(e.target.checked)} />
-                  Avaliação de segurança já enviada
+                  {p.securityEval}
                 </label>
               </>
             ) : null}
@@ -507,18 +515,18 @@ export function ConexoesPage() {
         {passo === 3 ? (
           <div className="mt-5 space-y-3">
             <p className="t-body text-texto-secundario">
-              Entre no banco simulado. Estes usuários valem só no sandbox.
+              {p.sandboxLogin}
             </p>
-            <Field label="Usuário">
+            <Field label={t.user}>
               <Input value={usuario} onChange={(e) => setUsuario(e.target.value)} />
             </Field>
-            <Field label="Senha">
+            <Field label={t.password}>
               <Input value={senha} onChange={(e) => setSenha(e.target.value)} type="password" placeholder="password-ok" />
             </Field>
-            <Field label="Código de confirmação">
+            <Field label={p.confirmCode}>
               <Input value={mfa} onChange={(e) => setMfa(e.target.value)} />
             </Field>
-            <Field label="CPF, só no fluxo Open Finance do sandbox">
+            <Field label={p.cpfSandbox}>
               <Input value={cpf} onChange={(e) => setCpf(e.target.value)} placeholder="761.092.776-73" />
             </Field>
           </div>
@@ -528,37 +536,37 @@ export function ConexoesPage() {
       <Modal
         open={!!sincronizarAlvo}
         onClose={() => setSincronizarAlvo(null)}
-        title="Sincronizar extrato"
-        subtitle={sincronizarAlvo ? `${rotuloOrigem(sincronizarAlvo.provedor)} · ${sincronizarAlvo.agencia} / ${sincronizarAlvo.numeroConta}` : ''}
+        title={p.sync}
+        subtitle={sincronizarAlvo ? `${rotuloOrigem(sincronizarAlvo.provedor, p)} · ${sincronizarAlvo.agencia} / ${sincronizarAlvo.numeroConta}` : ''}
         footer={
           <>
-            <Button variant="secondary" onClick={() => setSincronizarAlvo(null)}>Cancelar</Button>
-            <Button onClick={confirmarSincronizar} disabled={ocupado}>Sincronizar</Button>
+            <Button variant="secondary" onClick={() => setSincronizarAlvo(null)}>{t.shell.cancel}</Button>
+            <Button onClick={confirmarSincronizar} disabled={ocupado}>{p.sync}</Button>
           </>
         }
       >
         <div className="grid gap-3 sm:grid-cols-2">
-          <Field label="De">
+          <Field label={p.from}>
             <Input type="date" value={inicio} onChange={(e) => setInicio(e.target.value)} />
           </Field>
-          <Field label="Até">
+          <Field label={p.until}>
             <Input type="date" value={fim} onChange={(e) => setFim(e.target.value)} />
           </Field>
         </div>
       </Modal>
 
       <Modal
-        title="Desconectar"
+        title={p.disconnect}
         open={!!desconectar}
         onClose={() => setDesconectar(null)}
         footer={
           <>
-            <Button variant="secondary" onClick={() => setDesconectar(null)}>Cancelar</Button>
-            <Button onClick={confirmarDesconectar} disabled={ocupado}>Desconectar</Button>
+            <Button variant="secondary" onClick={() => setDesconectar(null)}>{t.shell.cancel}</Button>
+            <Button onClick={confirmarDesconectar} disabled={ocupado}>{p.disconnect}</Button>
           </>
         }
       >
-        <p className="t-body text-texto-secundario">A origem ativa sai desta conta. Os lançamentos já gravados permanecem.</p>
+        <p className="t-body text-texto-secundario">{p.disconnectBody}</p>
       </Modal>
       <Toast message={toast} />
     </div>

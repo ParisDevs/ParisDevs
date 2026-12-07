@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import axios from 'axios'
-import { useAuthCopy } from '@/views/layouts/AuthLayout'
+import { useAuthCopy } from '@/lib/i18n'
 import { useAppViewModel } from '@/viewmodels/AppViewModel'
 import api from '@/models/api/client'
 

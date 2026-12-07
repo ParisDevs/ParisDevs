@@ -14,6 +14,11 @@ async function chamada(promise, fallback) {
   }
 }
 
+export async function listarPessoasEquipe() {
+  const resposta = await chamada(api.get('/equipe/pessoas'), 'Não foi possível carregar os colegas.')
+  return Array.isArray(resposta.data) ? resposta.data : []
+}
+
 export async function listarConversasEquipe() {
   const resposta = await chamada(api.get('/equipe/conversas'), 'Não foi possível carregar as conversas.')
   return Array.isArray(resposta.data) ? resposta.data : []
