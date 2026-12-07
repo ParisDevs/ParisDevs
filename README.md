@@ -2,7 +2,7 @@
 
 Sistema interno de gestão financeira do **Grupo Paris 6**.
 
-Integra Open Finance (ou extrato importado), conciliação bancária, classificação assistida por IA, fluxo de caixa e **DRE gerencial** no mesmo recorte — uma empresa ou o grupo.
+Integra extrato bancário (Itaú, Pluggy/Open Finance ou lançamento manual), conciliação, classificação assistida, fluxo de caixa e **DRE gerencial** no mesmo recorte — uma empresa ou o grupo.
 
 A meta é reduzir o fechamento de cerca de **45 dias em planilha** para uma **visão diária** de caixa e resultado, sem tratar transferência interna como receita ou despesa.
 
@@ -12,9 +12,9 @@ A meta é reduzir o fechamento de cerca de **45 dias em planilha** para uma **vi
 | Tipo | Website interno (sem cadastro público) |
 | Turma | ADS A · 3º semestre · Grupo 9 |
 | Frontend | React 19 (JSX, MVVM) + Vite 8 |
-| API | Spring Boot 4.1.1 · Java 21 · PostgreSQL · JWT |
+| API | Spring Boot 4.1.1 · Java 21 · PostgreSQL · JWT · BCrypt |
 
-Documentação complementar: [wiki](wiki/Home.md) · [especificação](docs/especificacao-plataforma-conciliacao-financeira.md) · [design brief](docs/design-brief-paris-devs.md)
+Documentação complementar: [wiki](wiki/Home.md) · [especificação](docs/especificacao-plataforma-conciliacao-financeira.md) · [design brief](docs/design-brief-paris-devs.md) · [integrações bancárias](docs/manual-integracoes-bancarias.md) · [checklist de segurança](docs/checklist-seguranca.md)
 
 ---
 
@@ -41,32 +41,37 @@ Documentação complementar: [wiki](wiki/Home.md) · [especificação](docs/espe
 Não é um leitor de extrato. É a operação financeira do grupo:
 
 ```
-banco / extrato → normalização → conciliação → classificação (IA + analista) →
+banco / extrato → normalização → conciliação → classificação (analista) →
 plano de contas → consolidação por CNPJ ou grupo → caixa e DRE → alertas
 ```
 
-1. O titular autoriza o banco (Open Finance) **ou** o analista importa o extrato.
-2. O sistema normaliza o lançamento e tenta conciliar com documento.
-3. Regras, histórico e IA sugerem a conta do plano.
-4. O analista confirma, altera ou rejeita (**human-in-the-loop**).
-5. Fluxo de caixa e DRE gerencial atualizam no recorte escolhido.
+1. O administrador liga uma conta ao Itaú ou à Pluggy **ou** o analista lança / importa o movimento.
+2. A sincronização grava operações em `operacao` (origem `ITAU`, `PLUGGY`, `IMPORTACAO` ou `MANUAL`). A XP ainda não tem GET de extrato.
+3. O analista concilia e classifica sobre essas operações.
+4. Fluxo de caixa e DRE gerencial leem o que já está no PostgreSQL.
+
+Sandbox é o padrão. Produção do Itaú e da Pluggy só liga com flag explícita no servidor. Campo a campo: [manual de integrações](docs/manual-integracoes-bancarias.md).
 
 ### Papéis
 
 | Papel | Uso |
 |---|---|
 | Gestor / sócio | Saldo, caixa e DRE do dia, no CNPJ ou no grupo |
-| Analista / contador | Concilia, classifica e revisa a fila da IA |
-| Administrador | Convite, permissão, CNPJ, banco, Open Finance e auditoria |
-| Auditor | Lê a trilha e os recortes; não altera classificação |
+| Analista / contador | Concilia, classifica e revisa a fila |
+| Administrador | Usuários, CNPJ, contas, credenciais de banco e de IA |
+| Auditor | Lê a trilha e os recortes |
 
 Cargos no banco: `ADMINISTRADOR`, `CONTADOR`, `FINANCEIRO`, `GERENTE`.
 
-### O que o sistema não faz
+Credencial de provedor e chave de IA: só `ADMINISTRADOR`. Sincronizar extrato: administrador, financeiro, gerente ou contador.
 
-- Não substitui a DRE **contábil/fiscal**. A visão é gerencial.
-- Não trata **transferência interna** como receita ou despesa.
-- Open Finance, SSO e MFA são **simulados**. Não há Spring Security nem BCrypt.
+### Limites deste slice
+
+- A DRE é **gerencial**. Ela não substitui a DRE contábil/fiscal.
+- Transferência interna (texto com `transfer`) fica fora de receita e despesa.
+- SSO (`/sso`) e MFA (`/verificacao`) são telas de demonstração e **não** emitem JWT.
+- A fila de classificação por IA, a DRE comparativa, o fluxo de caixa, analytics e alertas ainda usam fixture local.
+- Documentos, contas a pagar, contas a receber e plano de contas estão **comentados** no menu e nas rotas.
 
 ### Empresas de demonstração (seed)
 
@@ -88,21 +93,19 @@ Contas de seed: Itaú, XP, BTG Pactual, Bradesco e Santander (uma inativa). Oper
 | Pasta | Papel |
 |---|---|
 | [`frontend/`](frontend/) | Website React (JSX MVVM). Consome a API nas telas listadas abaixo. |
-| [`backend/`](backend/) | API Spring Boot + PostgreSQL + JWT + Swagger. |
+| [`backend/`](backend/) | API Spring Boot + PostgreSQL + JWT + BCrypt + Swagger. |
 | [`wiki/`](wiki/) | Wiki: produto, uso, rotas, frontend, backend, domínio. |
-| [`docs/`](docs/) | Especificação de produto e design brief. |
+| [`docs/`](docs/) | Especificação, design brief, integrações bancárias e checklist de segurança. |
 
 ### Ligado à API
 
-Login, dashboard, operações, conciliação, usuários, perfil (foto), organização (filiais), contas bancárias (cadastro e agrupamento em Bancos) e **DRE diária (D-1) + histórico**.
+Login, dashboard, operações, extratos (sobre `operacao`), conciliação, usuários, perfil (foto), organização (filiais), contas bancárias, **DRE diária (D-1) + histórico**, conexões bancárias (Itaú, Pluggy, XP), assistente e equipe (conversas, eventos, checklist).
 
 ### Ainda local (fixtures / `localStorage`)
 
-Extratos, documentos, DRE comparativa, fluxo de caixa, alertas, conexões (Open Finance simulado), IA e parâmetros locais de configuração (tema, notificações).
+Classificação (`/ia`), DRE comparativa, fluxo de caixa, analytics, alertas e parâmetros locais de configuração (tema, notificações). A tela de auditoria do menu também é local; a API só registra eventos de segurança no log.
 
-Contas a pagar, contas a receber e plano de contas estão **comentados** no menu e nas rotas (código permanece no repositório).
-
-Onde a especificação fala de AWS, mensageria ou Open Finance real, trate como **destino**, não como código já entregue.
+Onde a especificação fala de AWS ou mensageria, trate como **destino**, não como código já entregue.
 
 ---
 
@@ -112,7 +115,7 @@ Os dois processos precisam estar no ar: PostgreSQL, API (`:8080`) e Vite (`:5173
 
 ### 1. PostgreSQL
 
-Crie o banco **`PARIS_DEVS`** e o usuário **`springuser`** / senha **`spring`** (os mesmos de `backend/src/main/resources/application.properties`).
+Crie o banco **`PARIS_DEVS`** e o usuário **`springuser`** / senha **`spring`** (os mesmos defaults de `backend/src/main/resources/application.properties`). Em outro ambiente, sobrescreva com `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` e `SPRING_DATASOURCE_PASSWORD`.
 
 O Hibernate usa `ddl-auto=update` e **não executa** `schema.sql` nem `data.sql`. Sem o seed, a API sobe com tabelas vazias e o login falha.
 
@@ -139,6 +142,23 @@ mvnw.cmd spring-boot:run
 
 API em `http://localhost:8080`. Swagger em `http://localhost:8080/swagger-ui.html` (Authorize com Bearer).
 
+Produção:
+
+```bash
+java -jar api.jar --spring.profiles.active=prod
+```
+
+O profile `prod` exige `APP_JWT_SECRET` (pelo menos 32 caracteres, sem o default de desenvolvimento), URL e senha do banco e `APP_CORS_ALLOWED_ORIGINS`. Efeitos: `ddl-auto=validate`, SQL no log desligado, Swagger desligado e headers de segurança. Detalhe em [docs/checklist-seguranca.md](docs/checklist-seguranca.md).
+
+Chaves opcionais (ambiente; o painel do administrador também pode enviá-las para a memória deste processo):
+
+| Variável | Uso |
+|---|---|
+| `ITAU_CLIENT_ID` / `ITAU_CLIENT_SECRET` | Extrato Itaú (sandbox) |
+| `PLUGGY_CLIENT_ID` / `PLUGGY_CLIENT_SECRET` | Open Finance via Pluggy |
+| `XP_CLIENT_ID` / `XP_CLIENT_SECRET` / `XP_SUBSCRIPTION_KEY` | Credencial XP (sem GET de extrato) |
+| `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `GEMINI_API_KEY` | Assistente |
+
 ### 3. Frontend
 
 Requisito: **Node.js 20+**.
@@ -149,7 +169,7 @@ npm install
 npm run dev
 ```
 
-Abre em `http://localhost:5173` (ou a próxima porta livre, por exemplo `5174`). Com `VITE_API_URL` vazio, o Vite faz proxy de `/usuarios`, `/filiais`, `/contasBancarias`, `/operacoes`, `/dashboard/kpis` e `/dre` para `:8080`.
+Abre em `http://localhost:5173` (ou a próxima porta livre, por exemplo `5174`). Com `VITE_API_URL` vazio, o Vite faz proxy de `/usuarios`, `/filiais`, `/contasBancarias`, `/operacoes`, `/dashboard/kpis`, `/dre`, `/assistente`, `/conexoes` e `/equipe` para `:8080`.
 
 | Comando | Efeito |
 |---|---|
@@ -164,7 +184,9 @@ Landing: `/`. Sistema após o login: `/dashboard`.
 
 ## Como entrar
 
-Não há cadastro público. Senha em texto puro no banco (sem BCrypt). O login devolve JWT; as demais rotas da API exigem `Authorization: Bearer`.
+Não há cadastro público. O login devolve JWT; as demais rotas da API exigem `Authorization: Bearer`.
+
+A senha no banco é **hash BCrypt** (`spring-security-crypto`). As contas de demonstração entram com o texto da tabela. Uma senha antiga ainda em texto puro é rehasheada no próximo login bem-sucedido. Oito falhas no mesmo e-mail, em 15 minutos, passam a responder como credencial inválida.
 
 1. `/` → **Acessar sistema**, ou vá a `/login`.
 2. E-mail e senha da tabela abaixo.
@@ -172,15 +194,22 @@ Não há cadastro público. Senha em texto puro no banco (sem BCrypt). O login d
 
 Idioma do login: Português (Brasil) ou English, no canto da barra.
 
-SSO (`/sso`) e MFA (`/verificacao`) existem como telas de demonstração e **não** emitem JWT.
-
 | Pessoa | E-mail | Senha | Cargo |
 |---|---|---|---|
 | Carlos Silva | `carlos@techsolutions.com` | `senha123` | Administrador |
 | Ana Souza | `ana@techsolutions.com` | `senha456` | Financeiro |
 | Pedro Santos | `pedro@inovacaodigital.com` | `senha789` | Gerente |
+| Erick | `erickvictorino@parisdevs.com` | `senha123` | Administrador |
+| Felipe | `felipepatrocinio@parisdevs.com` | `senha123` | Financeiro |
+| Giovanni | `giovannichambi@parisdevs.com` | `senha123` | Gerente |
+| Josué | `josueavendano@parisdevs.com` | `senha123` | Contador |
+| Kayke | `kaykesilva@parisdevs.com` | `senha123` | Financeiro |
+| Nicolly | `nicollyolsak@parisdevs.com` | `senha123` | Gerente |
+| Samara | `samarafarias@parisdevs.com` | `senha123` | Administrador |
 
-Sessão: `pd.usuario` e `pd.token` no `localStorage`. Token vale 8 horas. 401 limpa a sessão e manda para `/login?motivo=expirada`.
+Sandbox Itaú (seed): conta `1500 / 0099999-9` na Matriz → statementId `150000999999`. Cadastro em `/configuracoes/contas`; ligação em `/conexoes`.
+
+Sessão: `pd.usuario` e `pd.token` no `localStorage`. Token vale 8 horas (`APP_JWT_EXPIRATION_MS`, default 28.800.000). 401 limpa a sessão e manda para `/login?motivo=expirada`.
 
 ---
 
@@ -188,9 +217,9 @@ Sessão: `pd.usuario` e `pd.token` no `localStorage`. Token vale 8 horas. 401 li
 
 - **Topbar:** grupo ou filial e mês (`YYYY-MM`). O recorte vale para dashboard, operações, conciliação e contas. A DRE diária **ignora o mês** da topbar (usa D-1 em `America/Sao_Paulo`) e só recorta as linhas pela empresa/filial.
 - **Tema:** ícone sol/lua na topbar (e em Preferências). Claro = sage/floresta; escuro = preto. A escolha fica em `pd.config` neste navegador.
-- **Menu:** Operação, Análise (Relatórios + Histórico DRE), Configuração. A lista rola; **Sair** e o Grupo Paris 6 ficam no rodapé.
+- **Menu:** Operação (dashboard, operações, conexões, extratos, conciliação), Análise (Relatórios, Histórico DRE, fluxo, analytics, alertas), Configuração. A lista rola; **Sair** e o Grupo Paris 6 ficam no rodapé. Equipe abre pelo atalho do shell.
 - **Sair:** confirma e encerra a sessão.
-- **Assistente (IA):** botão circular no canto inferior direito. Localiza saldo, DRE, conciliação, classificação e conexões — não classifica sozinho.
+- **Assistente:** botão circular no canto inferior direito. Conversa com OpenAI, Claude ou Gemini quando há chave (variável de ambiente ou painel, só administrador). Sem chave, o chat informa que o assistente não está configurado. A chave enviada pelo painel fica só na memória do processo.
 
 ---
 
@@ -218,14 +247,17 @@ Rotas públicas não exigem sessão. As demais passam por `ProtectedRoute` (usu�
 | `/dashboard` | Visão financeira do dia | API |
 | `/operacoes` | Lançamentos (CRUD) | API |
 | `/conciliacao` | Conciliação sobre `operacao` | API |
+| `/conexoes` | Itaú, Pluggy e XP | API |
+| `/extratos` · `/extratos/importar` · `/extratos/:id` | Movimentações | API (`operacao`) |
+| `/equipe` · `/equipe/:id` | Conversas, agenda e checklist | API |
 | `/configuracoes/usuarios` | Cadastro de usuários | API |
 | `/configuracoes/organizacao` | Empresas / filiais | API |
 | `/configuracoes/contas` | Cadastro de contas bancárias | API |
-| `/configuracoes/bancos` | Instituições (leitura) | API |
-| `/conexoes` | Instituições e consentimento | fixture |
-| `/extratos` · `/extratos/importar` | Movimentações e importação | fixture |
-| `/documentos` | Central de documentos | fixture |
+| `/configuracoes/bancos` | Instituições | API |
+| `/configuracoes/open-finance` · `/configuracoes/credenciais` | Credenciais de banco | API (memória do processo) |
+| `/configuracoes/ia` | Chave do assistente | API (memória do processo) |
 | `/ia` · `/ia/fila` · `/ia/revisao/:id` | Classificação e revisão humana | fixture |
+| `/documentos` | Central de documentos | comentado |
 | `/contas-a-pagar` · `/contas-a-receber` | Agenda | comentado |
 
 ### Análise e configuração
@@ -247,18 +279,18 @@ Mapa completo: [wiki/Rotas.md](wiki/Rotas.md).
 
 ## Regras de domínio
 
-Regras de produto em `frontend/src/models/domain/`. Persistência e contrato HTTP em `backend/` e `frontend/src/models/api/`.
+Regras de produto em `frontend/src/models/domain/` e `backend/src/main/java/com/parisdevs/api/domain/`. Persistência e contrato HTTP em `backend/` e `frontend/src/models/api/`.
 
-- **Caixa / extrato:** o que entrou ou saiu na conta, na data bancária.
-- **DRE gerencial diária:** acumulado do mês civil até D-1. `receita_total` = recebimentos; `receita_liquida` = × 0,87; mercadorias = pagamentos cuja categoria (ou razão) casa com o conjunto em `DreRegras` / `models/domain/dre.js`; resultado = líquida − todos os pagamentos. Snapshot em `dre_diario` (`UNIQUE` data + filial). GET usa snapshot se existir; senão calcula ao vivo e não grava. POST `/dre/gerar` faz UPSERT.
+- **Caixa / extrato:** o que entrou ou saiu na conta, na data bancária. Dashboard, extrato e DRE leem o PostgreSQL; a tela não consulta o banco na hora.
+- **Saldo:** lançamento manual e importação ajustam `conta.saldo`. Itaú e Pluggy gravam o snapshot do provedor na sincronização e o lançamento novo não mexe nesse saldo. XP não tem GET: saldo e movimento continuam os já cadastrados.
+- **Uma origem ativa por conta.** A mesma conta não sincroniza Itaú e Pluggy ao mesmo tempo.
+- **DRE gerencial diária:** acumulado do mês civil até D-1. `receita_total` = recebimentos; `receita_liquida` = × 0,87; mercadorias = pagamentos cuja categoria casa com `DreRegras`; resultado = líquida − todos os pagamentos. Snapshot em `dre_diario` (`UNIQUE` data + filial). GET usa snapshot se existir; senão calcula ao vivo e não grava. POST `/dre/gerar` faz UPSERT.
 - Transferência interna, aplicação e resgate **não** entram como receita ou despesa.
-- Documento e extrato **não** compartilham a mesma lista.
 - Conta inativa **não** entra no saldo consolidado como zero.
-- Operação: `valor` sempre positivo; `tipoOperacao` `RECEBIMENTO` ou `PAGAMENTO` (no banco, ordinal 0/1).
-- Conciliação deste slice: categoria da operação (`deriveRecon`); sem tabela extra e sem matching de documento.
-- Catálogo de bancos (`institutions.js`) é desacoplado do motor de conciliação.
+- Operação: `valor` sempre positivo; `tipoOperacao` `RECEBIMENTO` ou `PAGAMENTO` (no banco, ordinal 0/1). Origem: `MANUAL`, `IMPORTACAO`, `ITAU`, `XP`, `PLUGGY`.
+- Conciliação deste slice: categoria da operação; sem tabela extra e sem matching de documento.
 
-Texto integral: especificação, seções 10–23 · [wiki/Dominio-e-regras.md](wiki/Dominio-e-regras.md).
+Texto integral: especificação, seções 10–23 · [wiki/Dominio-e-regras.md](wiki/Dominio-e-regras.md) · [manual de integrações](docs/manual-integracoes-bancarias.md).
 
 ---
 
@@ -273,9 +305,14 @@ API         →  PostgreSQL PARIS_DEVS
                  ↳ filial → usuario
                  ↳ filial → conta_bancaria → operacao
                  ↳ filial → dre_diario (snapshot D-1)
+                 ↳ conexao bancária → sincronização → operacao
+                 ↳ equipe (conversa, mensagem, evento, checklist)
+
+Provedores  →  Itaú (sandbox) · Pluggy (sandbox) · chaves de IA
+               Segredo do painel fica na memória do processo.
 ```
 
-Princípios (especificação): desacoplar banco específico do motor; não fixar no código limite, plano ou provedor que pertence à configuração; trilha em toda reclassificação; processamentos pesados, quando existirem, assíncronos.
+Autenticação própria: filtro JWT (`JwtAuthFilter`), senha com BCrypt, limite de tentativas de login. Não usa `spring-boot-starter-security`.
 
 ---
 
@@ -299,24 +336,27 @@ README técnico: [`frontend/README.md`](frontend/README.md).
 
 ## Backend
 
-Pasta [`backend/`](backend/). **Spring Boot** 4.1.1, **Java 21**, JPA, Bean Validation, PostgreSQL, springdoc-openapi 3.1.0, jjwt 0.12.6. Sem `spring-boot-starter-security`.
+Pasta [`backend/`](backend/). **Spring Boot** 4.1.1, **Java 21**, JPA, Bean Validation, PostgreSQL, springdoc-openapi 3.1.0, jjwt 0.12.6, `spring-security-crypto` (BCrypt). Sem `spring-boot-starter-security`.
 
 Pacote: `com.parisdevs.api`.
 
 | Recurso | Caminho | Situação |
 |---|---|---|
 | Login | `POST /usuarios/login` | público; devolve `{ token, usuario }` |
-| Usuários | `/usuarios` | CRUD |
+| Usuários | `/usuarios` | CRUD; criar/excluir só administrador |
 | Filiais | `/filiais` | CRUD |
 | Contas bancárias | `/contasBancarias` | CRUD |
 | Operações | `/operacoes` | CRUD |
 | Dashboard | `GET /dashboard/kpis` | KPIs do recorte (`inicio`, `fim`) |
 | DRE | `/dre` · `/dre/historico` · `POST /dre/gerar` | Diária D-1 e snapshots |
-| Swagger | `/swagger-ui.html` | OpenAPI; Authorize Bearer |
+| Conexões | `/conexoes` | Listar, criar, sincronizar, credencial, Pluggy |
+| Assistente | `/assistente/status` · `/assistente/chat` · `PUT /assistente/credencial` | OpenAI, Claude ou Gemini |
+| Equipe | `/equipe` | Conversas, mensagens, eventos, checklist |
+| Swagger | `/swagger-ui.html` | OpenAPI; desligado no profile `prod` |
 
-Demais rotas da API exigem JWT. CORS libera `http://localhost:5173` e `5174`.
+Rota pública da API: `POST /usuarios/login` e, em desenvolvimento, Swagger. O restante exige JWT. CORS libera as origens de `APP_CORS_ALLOWED_ORIGINS` (default `http://localhost:5173` e `5174`).
 
-Camadas: `controller` → `service` → `repository`, com `dto`, `mapper`, `entity`, `enums` e exceções de domínio. Filtro JWT: `JwtAuthFilter` (`OncePerRequestFilter`).
+Camadas: `controller` → `service` → `repository`, com `dto`, `mapper`, `entity`, `enums` e exceções de domínio. Filtros: `JwtAuthFilter`; em `prod`, `SecurityHeadersFilter` e `ProdSecurityGuard`.
 
 ---
 
@@ -339,6 +379,8 @@ Camadas: `controller` → `service` → `repository`, com `dto`, `mapper`, `enti
 | [wiki/Home.md](wiki/Home.md) | Índice da wiki |
 | [docs/especificacao-plataforma-conciliacao-financeira.md](docs/especificacao-plataforma-conciliacao-financeira.md) | Produto, regras, arquitetura-alvo |
 | [docs/design-brief-paris-devs.md](docs/design-brief-paris-devs.md) | Personas, tokens, telas (Figma/Stitch) |
+| [docs/manual-integracoes-bancarias.md](docs/manual-integracoes-bancarias.md) | Itaú, Pluggy, XP e lançamento manual |
+| [docs/checklist-seguranca.md](docs/checklist-seguranca.md) | Variáveis, profile `prod`, segredos |
 | [frontend/README.md](frontend/README.md) | Arquitetura do website |
 
 ---

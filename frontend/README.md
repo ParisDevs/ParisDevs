@@ -2,7 +2,7 @@
 
 Website interno de gestão financeira do Grupo Paris 6. Stack: React 19 (JSX), Vite 8, Tailwind CSS v4, Recharts, React Router 7 e axios.
 
-A API Spring Boot precisa estar em `http://localhost:8080`. Com `VITE_API_URL` vazio, o Vite faz proxy de `/usuarios`, `/filiais`, `/contasBancarias`, `/operacoes`, `/dashboard/kpis` e `/dre`.
+A API Spring Boot precisa estar em `http://localhost:8080`. Com `VITE_API_URL` vazio, o Vite faz proxy de `/usuarios`, `/filiais`, `/contasBancarias`, `/operacoes`, `/dashboard/kpis`, `/dre`, `/assistente`, `/conexoes` e `/equipe`.
 
 ## Arquitetura (MVVM)
 
@@ -12,7 +12,7 @@ A API Spring Boot precisa estar em `http://localhost:8080`. Com `VITE_API_URL` v
 - **`src/models/`** — `api/` (HTTP), `domain/` (regras), fixtures e sessão (`pd.usuario`, `pd.token`).
 - **`src/lib/`** — formatação pt-BR e i18n do login.
 
-Telas na API: login, dashboard, operações, conciliação, usuários, perfil (foto), organização, contas bancárias e DRE diária (D-1 + histórico). Extratos, DRE comparativa, fluxo de caixa, alertas e conexões ainda usam fixture / `localStorage`.
+Telas na API: login, dashboard, operações, extratos, conciliação, usuários, perfil (foto), organização, contas bancárias, DRE diária (D-1 + histórico), conexões bancárias, assistente e equipe. Classificação (`/ia`), DRE comparativa, fluxo de caixa, analytics e alertas ainda usam fixture / `localStorage`.
 
 Tema claro/escuro: `pd.config.theme` (`light` | `dark`). Escuro usa paleta preta; claro mantém sage/floresta. Toggle na topbar e em Preferências.
 
@@ -28,6 +28,8 @@ Abre em `http://localhost:5173`. A landing está em `/`; o sistema, após o logi
 Wiki do repositório: [`../wiki/Home.md`](../wiki/Home.md). Passo a passo completo (Postgres + seed + API): [`../README.md`](../README.md).
 
 ## Contas de demonstração
+
+A senha no banco é hash BCrypt. O login aceita o texto abaixo.
 
 | Pessoa | E-mail | Senha | Cargo |
 |---|---|---|---|

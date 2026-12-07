@@ -135,13 +135,13 @@ Toda chamada leva `Authorization: Bearer` e `x-itau-correlationid` (UUID gerado 
 
 ### 4.4 Como ligar no Paris Devs
 
-1. Cadastre a conta Itaú (agência, número com dígito).
+1. Cadastre a conta Itaú (agência, número com dígito) em **Configurações → Contas**, ou use a conta de seed do sandbox: agência `1500`, conta `0099999-9` (statementId `150000999999`), filial Matriz.
 2. **Conexões → Ligar banco → Itaú**.
 3. Passo 1: cole client id e client secret. O valor vai à memória do servidor (ou use `ITAU_CLIENT_ID` / `ITAU_CLIENT_SECRET` no ambiente). Não fica no navegador.
-4. Passo 2: escolha a conta e o tipo (corrente ou poupança).
+4. Passo 2: escolha a conta e o tipo (corrente ou poupança). Contas de seed como `0798/33012-4` **não** são a conta do portal sandbox.
 5. Na lista, **Sincronizar** com o período. O extrato vira `Operacao` com `origem=ITAU`. O saldo vem de `/balances`.
 
-Sem credencial a API responde 503: a credencial não foi informada no servidor.
+Sem credencial a API responde 503: a credencial não foi informada no servidor. Se o STS rejeitar client id/secret, a sincronização falha e `credencialConfigurada` fica `false` até você colar uma credencial nova.
 
 ---
 
