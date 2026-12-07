@@ -1,6 +1,8 @@
 package com.parisdevs.api.service;
 
 import com.parisdevs.api.entity.Usuario;
+import com.parisdevs.api.enums.Cargo;
+import com.parisdevs.api.exception.AcessoNegadoException;
 import com.parisdevs.api.exception.TokenAusenteException;
 import com.parisdevs.api.exception.TokenInvalidoException;
 import com.parisdevs.api.exception.UsuarioNaoEncontradoException;
@@ -9,6 +11,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
+
+import java.util.EnumSet;
+import java.util.Set;
 
 @Service
 public class AuthUsuario {
@@ -43,6 +48,34 @@ public class AuthUsuario {
             throw new TokenInvalidoException();
         }
         return usuarios.findById(id).orElseThrow(UsuarioNaoEncontradoException::new);
+    }
+
+    public Usuario exigirAdministrador() {
+        return exigirCargos(Cargo.ADMINISTRADOR);
+    }
+
+    public Usuario exigirRecurso(PermissaoCargo.Recurso recurso) {
+        Usuario usuario = obrigatorio();
+        if (!PermissaoCargo.pode(usuario.getCargo(), recurso)) {
+            throw new AcessoNegadoException();
+        }
+        return usuario;
+    }
+
+    public Usuario exigirCargos(Cargo... cargos) {
+        Usuario usuario = obrigatorio();
+        Set<Cargo> permitidos = EnumSet.noneOf(Cargo.class);
+        if (cargos != null) {
+            for (Cargo cargo : cargos) {
+                if (cargo != null) {
+                    permitidos.add(cargo);
+                }
+            }
+        }
+        if (usuario.getCargo() == null || !permitidos.contains(usuario.getCargo())) {
+            throw new AcessoNegadoException();
+        }
+        return usuario;
     }
 
     private String authorization() {

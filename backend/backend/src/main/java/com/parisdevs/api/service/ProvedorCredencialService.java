@@ -14,6 +14,7 @@ public class ProvedorCredencialService {
     }
 
     private final EnumMap<ProvedorBancario, Segredo> memoria = new EnumMap<>(ProvedorBancario.class);
+    private final EnumMap<ProvedorBancario, Boolean> autenticacaoFalha = new EnumMap<>(ProvedorBancario.class);
     private final String itauClientId;
     private final String itauClientSecret;
     private final String pluggyClientId;
@@ -45,6 +46,15 @@ public class ProvedorCredencialService {
 
     public synchronized void definir(ProvedorBancario provedor, String clientId, String clientSecret, String extra) {
         memoria.put(provedor, new Segredo(limpo(clientId), limpo(clientSecret), limpo(extra)));
+        autenticacaoFalha.remove(provedor);
+    }
+
+    public synchronized void marcarFalhaAutenticacao(ProvedorBancario provedor) {
+        autenticacaoFalha.put(provedor, Boolean.TRUE);
+    }
+
+    public synchronized void marcarAutenticacaoOk(ProvedorBancario provedor) {
+        autenticacaoFalha.remove(provedor);
     }
 
     public boolean clientIdPresente(ProvedorBancario provedor) {
@@ -52,6 +62,9 @@ public class ProvedorCredencialService {
     }
 
     public boolean configurado(ProvedorBancario provedor) {
+        if (Boolean.TRUE.equals(autenticacaoFalha.get(provedor))) {
+            return false;
+        }
         Segredo segredo = resolver(provedor);
         if (provedor == ProvedorBancario.XP) {
             return !segredo.extra().isBlank() || !segredo.clientId().isBlank();

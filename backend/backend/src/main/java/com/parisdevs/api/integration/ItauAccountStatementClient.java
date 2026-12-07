@@ -131,20 +131,39 @@ public class ItauAccountStatementClient {
             JsonNode node = json.readTree(corpo == null ? "{}" : corpo);
             String acesso = node.path("access_token").asText("");
             if (acesso.isBlank()) {
-                throw new ProvedorIndisponivelException("O Itaú não devolveu o token de acesso.");
+                credenciais.marcarFalhaAutenticacao(com.parisdevs.api.enums.ProvedorBancario.ITAU);
+                limparToken();
+                throw new ProvedorIndisponivelException("O Itaú não devolveu o token de acesso. Confira client id e secret do sandbox.");
             }
             int segundos = node.path("expires_in").asInt(300);
             token = acesso;
             tokenAmbiente = ambiente;
             tokenExpira = Instant.now().plusSeconds(Math.max(30, segundos - 60L));
+            credenciais.marcarAutenticacaoOk(com.parisdevs.api.enums.ProvedorBancario.ITAU);
             return token;
-        } catch (ProvedorIndisponivelException ex) {
+        } catch (ProvedorIndisponivelException | ProvedorNaoConfiguradoException ex) {
             throw ex;
         } catch (RestClientResponseException ex) {
+            limparToken();
+            credenciais.marcarFalhaAutenticacao(com.parisdevs.api.enums.ProvedorBancario.ITAU);
+            int status = ex.getStatusCode().value();
+            if (status == 400 || status == 401 || status == 403) {
+                throw new ProvedorIndisponivelException(
+                        "Credencial do Itaú rejeitada (" + status + "). Gere de novo no portal sandbox e cole em Conexões.");
+            }
             throw new ProvedorIndisponivelException(falha("Itaú", ex));
         } catch (Exception ex) {
-            throw new ProvedorIndisponivelException("Não foi possível obter o token do Itaú.");
+            limparToken();
+            credenciais.marcarFalhaAutenticacao(com.parisdevs.api.enums.ProvedorBancario.ITAU);
+            String detalhe = ex.getMessage() == null || ex.getMessage().isBlank() ? ex.getClass().getSimpleName() : ex.getMessage();
+            throw new ProvedorIndisponivelException("Não foi possível obter o token do Itaú: " + detalhe);
         }
+    }
+
+    private void limparToken() {
+        token = null;
+        tokenAmbiente = null;
+        tokenExpira = Instant.EPOCH;
     }
 
     private String base(AmbienteConexao ambiente) {

@@ -1,5 +1,6 @@
 package com.parisdevs.api.controller;
 
+import com.parisdevs.api.dto.ColegaDto;
 import com.parisdevs.api.dto.ConversaResumoDto;
 import com.parisdevs.api.dto.DiretaRequestDto;
 import com.parisdevs.api.dto.EventoPessoalDto;
@@ -36,6 +37,11 @@ public class EquipeController {
 
     public EquipeController(EquipeService equipe) {
         this.equipe = equipe;
+    }
+
+    @GetMapping("/pessoas")
+    public List<ColegaDto> pessoas() {
+        return equipe.listarPessoas();
     }
 
     @GetMapping("/conversas")

@@ -8,6 +8,7 @@ import com.parisdevs.api.dto.AssistenteMensagemDto;
 import com.parisdevs.api.dto.AssistenteStatusDto;
 import com.parisdevs.api.exception.AssistenteIndisponivelException;
 import com.parisdevs.api.exception.AssistenteNaoConfiguradoException;
+import com.parisdevs.api.util.SegredoDetector;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -65,17 +66,20 @@ public class AssistenteService {
 
     private final ObjectMapper objectMapper = new ObjectMapper();
     private final RestClient restClient;
+    private final AuditoriaSegurancaService auditoria;
     private final Map<Provedor, String> chavesAmbiente;
     private final Map<Provedor, String> modelos;
     private final Map<Provedor, String> chavesPainel = new EnumMap<>(Provedor.class);
 
     public AssistenteService(
+            AuditoriaSegurancaService auditoria,
             @Value("${app.openai.api-key:}") String chaveOpenai,
             @Value("${app.openai.model:gpt-4o-mini}") String modeloOpenai,
             @Value("${app.anthropic.api-key:}") String chaveClaude,
             @Value("${app.anthropic.model:claude-sonnet-4-5}") String modeloClaude,
             @Value("${app.gemini.api-key:}") String chaveGemini,
             @Value("${app.gemini.model:gemini-2.5-flash}") String modeloGemini) {
+        this.auditoria = auditoria;
         chavesAmbiente = Map.of(
                 Provedor.OPENAI, limpar(chaveOpenai),
                 Provedor.CLAUDE, limpar(chaveClaude),
@@ -111,6 +115,10 @@ public class AssistenteService {
     }
 
     public AssistenteChatResponseDto conversar(AssistenteChatRequestDto pedido) {
+        return conversar(pedido, null);
+    }
+
+    public AssistenteChatResponseDto conversar(AssistenteChatRequestDto pedido, Integer atorId) {
         Provedor provedor = Provedor.de(pedido == null ? null : pedido.provedor());
         String chave = chaveEfetiva(provedor);
         if (chave.isBlank()) {
@@ -118,6 +126,7 @@ public class AssistenteService {
         }
         String sistema = sistema(pedido);
         List<Map<String, String>> dialogo = dialogo(pedido);
+        rejeitarSegredoNoDialogo(dialogo, atorId);
         String bruto = switch (provedor) {
             case OPENAI -> chamarOpenai(chave, sistema, dialogo);
             case CLAUDE -> chamarClaude(chave, sistema, dialogo);
@@ -220,6 +229,17 @@ public class AssistenteService {
             throw ex;
         } catch (Exception ex) {
             throw new AssistenteIndisponivelException("Não foi possível ler a resposta do " + provedor.nome() + ".");
+        }
+    }
+
+    private void rejeitarSegredoNoDialogo(List<Map<String, String>> dialogo, Integer atorId) {
+        for (Map<String, String> mensagem : dialogo) {
+            if (SegredoDetector.pareceSegredo(mensagem.get("content"))) {
+                auditoria.possivelSegredoEmTexto("assistente", atorId);
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Não envie chaves, tokens ou client secret no chat. Configure a API em Configurações.");
+            }
         }
     }
 

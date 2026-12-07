@@ -1,5 +1,6 @@
 package com.parisdevs.api.service;
 
+import com.parisdevs.api.dto.ColegaDto;
 import com.parisdevs.api.dto.ConversaResumoDto;
 import com.parisdevs.api.dto.EventoPessoalDto;
 import com.parisdevs.api.dto.EventoPessoalRequestDto;
@@ -25,6 +26,7 @@ import com.parisdevs.api.repository.ItemChecklistRepository;
 import com.parisdevs.api.repository.MembroConversaRepository;
 import com.parisdevs.api.repository.MensagemRepository;
 import com.parisdevs.api.repository.UsuarioRepository;
+import com.parisdevs.api.util.SegredoDetector;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -43,6 +45,7 @@ import java.util.Set;
 public class EquipeService {
 
     private final AuthUsuario auth;
+    private final AuditoriaSegurancaService auditoria;
     private final ConversaRepository conversas;
     private final MembroConversaRepository membros;
     private final MensagemRepository mensagens;
@@ -52,6 +55,7 @@ public class EquipeService {
 
     public EquipeService(
             AuthUsuario auth,
+            AuditoriaSegurancaService auditoria,
             ConversaRepository conversas,
             MembroConversaRepository membros,
             MensagemRepository mensagens,
@@ -60,12 +64,21 @@ public class EquipeService {
             UsuarioRepository usuarios
     ) {
         this.auth = auth;
+        this.auditoria = auditoria;
         this.conversas = conversas;
         this.membros = membros;
         this.mensagens = mensagens;
         this.eventos = eventos;
         this.checklist = checklist;
         this.usuarios = usuarios;
+    }
+
+    public List<ColegaDto> listarPessoas() {
+        auth.obrigatorio();
+        return usuarios.findAll().stream()
+                .sorted(Comparator.comparing(u -> u.getNome() == null ? "" : u.getNome(), String.CASE_INSENSITIVE_ORDER))
+                .map(u -> new ColegaDto(u.getId(), u.getNome(), u.getCargo(), u.getFoto()))
+                .toList();
     }
 
     @Transactional
@@ -197,7 +210,7 @@ public class EquipeService {
         Usuario eu = auth.obrigatorio();
         Conversa conversa = conversa(conversaId);
         exigirEscrita(conversa, eu);
-        String texto = texto(bruto, 1, 2000, "Escreva uma mensagem.");
+        String texto = textoSeguro(bruto, eu.getId());
         Mensagem mensagem = new Mensagem();
         mensagem.setConversa(conversa);
         mensagem.setAutor(eu);
@@ -221,7 +234,7 @@ public class EquipeService {
         if (!podeAlterarMensagem(mensagem, conversa, eu)) {
             throw new AcessoNegadoException("Só quem escreveu pode editar.");
         }
-        mensagem.setTexto(texto(bruto, 1, 2000, "Escreva uma mensagem."));
+        mensagem.setTexto(textoSeguro(bruto, eu.getId()));
         mensagem.setEditadoEm(LocalDateTime.now());
         return toMensagem(mensagem, eu);
     }
@@ -516,6 +529,16 @@ public class EquipeService {
 
     private static String chaveDireta(Integer a, Integer b) {
         return a < b ? a + ":" + b : b + ":" + a;
+    }
+
+    private String textoSeguro(String bruto, Integer atorId) {
+        String limpo = texto(bruto, 1, 2000, "Escreva uma mensagem.");
+        if (SegredoDetector.pareceSegredo(limpo)) {
+            auditoria.possivelSegredoEmTexto("equipe", atorId);
+            throw new EquipeDadosInvalidosException(
+                    "Não cole chaves, tokens ou client secret no chat. Use Configurações → Conexões / API de IA.");
+        }
+        return limpo;
     }
 
     private static String texto(String valor, int min, int max, String erro) {

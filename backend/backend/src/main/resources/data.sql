@@ -8,12 +8,19 @@ VALUES
     ('Paris 6 Petit (Shopping Cidade São Paulo)', '77888999000163', 'Av. Paulista, 1230 – Bela Vista, São Paulo – SP', 'tok_paulista'),
     ('Paris 6 Grande SP', '15678912000104', 'Rua José Versolato, 111 – São Bernardo do Campo – SP', 'tok_grande_sp');
 
--- 2. USUARIO (cargo = enum STRING)
+-- 2. USUARIO (cargo = enum STRING; senha = BCrypt das senhas de demonstração senha123 / senha456 / senha789)
 INSERT INTO usuario (nome, cargo, email, senha, foto, filial_id)
 VALUES
-    ('Carlos Silva', 'ADMINISTRADOR', 'carlos@techsolutions.com', 'senha123', '/avatars/carlos.jpg', 1),
-    ('Ana Souza', 'FINANCEIRO', 'ana@techsolutions.com', 'senha456', NULL, 1),
-    ('Pedro Santos', 'GERENTE', 'pedro@inovacaodigital.com', 'senha789', NULL, 2);
+    ('Carlos Silva', 'ADMINISTRADOR', 'carlos@techsolutions.com', '$2b$10$vrt4kf83S2fMLqngg2eTNeY3kr1stgHyyduk3MUmpaQfmBdwnzD9u', '/avatars/carlos.jpg', 1),
+    ('Ana Souza', 'FINANCEIRO', 'ana@techsolutions.com', '$2b$10$5pJoIuJ1xj7ln/EvKAg81ObnYKwMCvJow.Nhv75etllVDXw3Tdshq', NULL, 1),
+    ('Pedro Santos', 'GERENTE', 'pedro@inovacaodigital.com', '$2b$10$Fanao8GEbL3fKm21idCw1uINguujB5dFjkKTk4OGtTSjhMspzFvs2', NULL, 2),
+    ('Erick', 'ADMINISTRADOR', 'erickvictorino@parisdevs.com', '$2b$10$vrt4kf83S2fMLqngg2eTNeY3kr1stgHyyduk3MUmpaQfmBdwnzD9u', NULL, 1),
+    ('Felipe', 'FINANCEIRO', 'felipepatrocinio@parisdevs.com', '$2b$10$vrt4kf83S2fMLqngg2eTNeY3kr1stgHyyduk3MUmpaQfmBdwnzD9u', NULL, 1),
+    ('Giovanni', 'GERENTE', 'giovannichambi@parisdevs.com', '$2b$10$vrt4kf83S2fMLqngg2eTNeY3kr1stgHyyduk3MUmpaQfmBdwnzD9u', NULL, 1),
+    ('Josué', 'CONTADOR', 'josueavendano@parisdevs.com', '$2b$10$vrt4kf83S2fMLqngg2eTNeY3kr1stgHyyduk3MUmpaQfmBdwnzD9u', NULL, 1),
+    ('Kayke', 'FINANCEIRO', 'kaykesilva@parisdevs.com', '$2b$10$vrt4kf83S2fMLqngg2eTNeY3kr1stgHyyduk3MUmpaQfmBdwnzD9u', NULL, 1),
+    ('Nicolly', 'GERENTE', 'nicollyolsak@parisdevs.com', '$2b$10$vrt4kf83S2fMLqngg2eTNeY3kr1stgHyyduk3MUmpaQfmBdwnzD9u', NULL, 1),
+    ('Samara', 'ADMINISTRADOR', 'samarafarias@parisdevs.com', '$2b$10$vrt4kf83S2fMLqngg2eTNeY3kr1stgHyyduk3MUmpaQfmBdwnzD9u', NULL, 1);
 
 -- 3. CONTA_BANCARIA (mesmo recorte do dashboard de demonstração)
 INSERT INTO conta_bancaria
@@ -33,7 +40,10 @@ VALUES
     ('341', 'Itaú', '0798', '4', '33012-4', 'Conta corrente',
      '98765432000110', 'Paris 6 Vaudeville', TRUE, 212870.30, 2),
     ('033', 'Santander', '3321', '9', '13002541-9', 'Conta corrente',
-     '98765432000110', 'Paris 6 Vaudeville', FALSE, NULL, 2);
+     '98765432000110', 'Paris 6 Vaudeville', FALSE, NULL, 2),
+    -- Sandbox Itaú Account Statement: statementId 150000999999 (agência 1500 + conta 0099999 + dígito 9)
+    ('341', 'Itaú', '1500', '0', '0099999-9', 'Conta corrente',
+     '12345678000190', 'Paris 6 Classique (Matriz 24h) — sandbox Itaú', TRUE, NULL, 1);
 
 -- 4. OPERACAO (tipo_operacao: 0 = RECEBIMENTO, 1 = PAGAMENTO)
 -- 12 meses (nov/2025 a out/2026) + 3 lançamentos do dia 29/10/2026

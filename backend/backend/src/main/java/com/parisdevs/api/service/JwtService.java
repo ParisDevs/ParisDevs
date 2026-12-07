@@ -24,7 +24,11 @@ public class JwtService {
     public JwtService(
             @Value("${app.jwt.secret}") String secret,
             @Value("${app.jwt.expiration-ms}") long expirationMs) {
-        this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        String valor = secret == null ? "" : secret.trim();
+        if (valor.getBytes(StandardCharsets.UTF_8).length < 32) {
+            throw new IllegalStateException("app.jwt.secret deve ter pelo menos 32 bytes (HS256).");
+        }
+        this.key = Keys.hmacShaKeyFor(valor.getBytes(StandardCharsets.UTF_8));
         this.expirationMs = expirationMs;
     }
 

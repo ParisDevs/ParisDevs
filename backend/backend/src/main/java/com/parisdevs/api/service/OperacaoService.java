@@ -25,10 +25,15 @@ public class OperacaoService {
 
     private final OperacaoRepository operacaoRepository;
     private final ContaBancariaRepository contaBancariaRepository;
+    private final AuthUsuario authUsuario;
 
-    public OperacaoService(OperacaoRepository operacaoRepository, ContaBancariaRepository contaBancariaRepository) {
+    public OperacaoService(
+            OperacaoRepository operacaoRepository,
+            ContaBancariaRepository contaBancariaRepository,
+            AuthUsuario authUsuario) {
         this.operacaoRepository = operacaoRepository;
         this.contaBancariaRepository = contaBancariaRepository;
+        this.authUsuario = authUsuario;
     }
 
     public List<Operacao> listarOperacoes() {
@@ -41,6 +46,7 @@ public class OperacaoService {
 
     @Transactional
     public Operacao cadastrar(OperacaoRequestDto dto) {
+        authUsuario.exigirRecurso(PermissaoCargo.Recurso.OPERACAO_WRITE);
         ContaBancaria conta = buscarConta(dto.getIdContaBancaria());
         String razao = texto(dto.getRazaoSocial());
         garantirUnica(conta.getIdContaBancaria(), dto.getDtHora(), dto.getTipoOperacao(), razao, dto.getValorOperacao(), null);
@@ -55,6 +61,7 @@ public class OperacaoService {
 
     @Transactional
     public Operacao atualizar(Long id, OperacaoRequestDto dto) {
+        authUsuario.exigirRecurso(PermissaoCargo.Recurso.OPERACAO_WRITE);
         Operacao operacao = operacaoRepository.findById(id).orElseThrow(OperacaoNaoEncontradaException::new);
         if (InvarianteSincronizacao.protegida(operacao.getOrigem())) {
             throw new OperacaoProtegidaException();
@@ -82,6 +89,7 @@ public class OperacaoService {
 
     @Transactional
     public void deletarOperacao(Long id) {
+        authUsuario.exigirRecurso(PermissaoCargo.Recurso.OPERACAO_WRITE);
         Operacao operacao = operacaoRepository.findById(id).orElseThrow(OperacaoNaoEncontradaException::new);
         if (InvarianteSincronizacao.protegida(operacao.getOrigem())) {
             throw new OperacaoProtegidaException();

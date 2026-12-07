@@ -9,6 +9,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
@@ -16,6 +17,8 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 
 @Component
@@ -26,9 +29,19 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
     private final ObjectMapper objectMapper = new ObjectMapper();
+    private final boolean swaggerEnabled;
+    private final List<String> corsOrigins;
 
-    public JwtAuthFilter(JwtService jwtService) {
+    public JwtAuthFilter(
+            JwtService jwtService,
+            @Value("${app.swagger.enabled:true}") boolean swaggerEnabled,
+            @Value("${app.cors.allowed-origins:http://localhost:5173,http://localhost:5174}") String corsOrigins) {
         this.jwtService = jwtService;
+        this.swaggerEnabled = swaggerEnabled;
+        this.corsOrigins = Arrays.stream(corsOrigins.split(","))
+                .map(String::trim)
+                .filter(origin -> !origin.isEmpty())
+                .toList();
     }
 
     @Override
@@ -69,12 +82,19 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
             return true;
         }
-        String path = request.getRequestURI();
+        String path = request.getServletPath();
+        if (path == null || path.isBlank()) {
+            path = request.getRequestURI();
+        }
         if (path == null) {
             return false;
         }
-        if ("POST".equalsIgnoreCase(request.getMethod()) && path.equals("/usuarios/login")) {
+        if ("POST".equalsIgnoreCase(request.getMethod())
+                && ("/usuarios/login".equals(path) || "/usuarios/recuperar-senha".equals(path))) {
             return true;
+        }
+        if (!swaggerEnabled) {
+            return false;
         }
         return path.equals("/swagger-ui.html")
                 || path.startsWith("/swagger-ui")
@@ -86,7 +106,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             HttpServletResponse response,
             RuntimeException ex) throws IOException {
         String origin = request.getHeader("Origin");
-        if ("http://localhost:5173".equals(origin) || "http://localhost:5174".equals(origin)) {
+        if (origin != null && corsOrigins.contains(origin)) {
             response.setHeader("Access-Control-Allow-Origin", origin);
             response.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
             response.setHeader("Vary", "Origin");
