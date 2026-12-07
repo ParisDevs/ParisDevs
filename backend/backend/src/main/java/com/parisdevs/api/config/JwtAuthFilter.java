@@ -89,6 +89,10 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         if (path == null) {
             return false;
         }
+        if ("GET".equalsIgnoreCase(request.getMethod())
+                && ("/".equals(path) || "/health".equals(path))) {
+            return true;
+        }
         if ("POST".equalsIgnoreCase(request.getMethod())
                 && ("/usuarios/login".equals(path) || "/usuarios/recuperar-senha".equals(path))) {
             return true;
