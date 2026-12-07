@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Banner, Button, Card, Empty, Field, Input, PageHeader, Select, Table, Td, Toast } from '@/views/ui'
+import { Banner, Button, Card, Empty, Field, Input, Kpi, PageHeader, Select, Table, Td } from '@/views/ui'
 import { Dropzone } from '@/views/features/documentos/components/Dropzone'
 import { formatFromName, parseByFormat, validateImportFile } from '@/models/domain/statementImport'
 import { linhaJaExistente, operacaoDaLinha } from '@/models/domain/extratoLancamento'
@@ -8,7 +8,8 @@ import { inScope, mapConta, mapOperacao } from '@/models/domain/dashboardBanking
 import { listarContasBancarias } from '@/models/api/contaBancariaService'
 import { cadastrarOperacao, listarOperacoes } from '@/models/api/operacaoService'
 import { importarExtratoOfx, previsualizarExtratoOfx } from '@/models/api/extratoService'
-import { money } from '@/lib/format'
+import { money, monthLong } from '@/lib/format'
+import { interpolate, useI18n } from '@/lib/i18n'
 import { useAppViewModel } from '@/viewmodels/AppViewModel'
 
 
@@ -43,8 +44,19 @@ function linhaDoBackend(transacao, index) {
   return { ...row, missing }
 }
 
+function mesPredominante(linhas) {
+  const counts = {}
+  for (const r of linhas) {
+    const m = String(r.date || '').slice(0, 7)
+    if (/^\d{4}-\d{2}$/.test(m)) counts[m] = (counts[m] || 0) + 1
+  }
+  return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || ''
+}
+
 export function ImportarExtratoPage() {
-  const { scope } = useAppViewModel()
+  const { t } = useI18n()
+  const p = t.pages
+  const { scope, setPeriod } = useAppViewModel()
   const navigate = useNavigate()
   const [contas, setContas] = useState([])
   const [operacoes, setOperacoes] = useState([])
@@ -60,7 +72,8 @@ export function ImportarExtratoPage() {
   const [error, setError] = useState('')
   const [warning, setWarning] = useState('')
   const [rows, setRows] = useState([])
-  const [toast, setToast] = useState(null)
+  const [reading, setReading] = useState(false)
+  const [previaStats, setPreviaStats] = useState({ novas: 0, duplicadas: 0, ignoradas: 0 })
   const [manual, setManual] = useState({ date: '', description: '', amount: '', counterparty: '', document: '' })
   const matchedAccountIdRef = useRef('')
   const previaSeqRef = useRef(0)
@@ -70,7 +83,8 @@ export function ImportarExtratoPage() {
     [contas, scope],
   )
   const account = scopedAccounts.find((a) => a.id === accountId)
-  const invalid = rows.some((r) => r.missing.length > 0)
+  const invalid = !backendOfx && rows.some((r) => r.missing.length > 0)
+  const importaveis = rows.filter((r) => !r.possibleDuplicate && r.amount !== 0 && !(r.missing || []).length)
 
   useEffect(() => {
     let ativo = true
@@ -158,11 +172,19 @@ export function ImportarExtratoPage() {
     setBackendOfx(false)
     setMatchedAccount('')
     setAccountNotice('')
+    setReading(false)
+    setPreviaStats({ novas: 0, duplicadas: 0, ignoradas: 0 })
   }
 
   function aplicarPreviaOfx(previa, contaId) {
     const linhas = (previa?.transacoes || []).map(linhaDoBackend)
-    setRows(comDuplicidade(linhas, contaId))
+    const comDup = comDuplicidade(linhas, contaId)
+    setRows(comDup)
+    setPreviaStats({
+      novas: comDup.filter((r) => !r.possibleDuplicate && r.amount !== 0).length,
+      duplicadas: Number(previa?.duplicadas ?? comDup.filter((r) => r.possibleDuplicate).length),
+      ignoradas: Number(previa?.ignoradas ?? 0),
+    })
 
     const numero = previa?.numeroContaVinculada || previa?.conta?.numeroConta || ''
     const instituicao = previa?.nomeInstituicao || ''
@@ -211,6 +233,7 @@ export function ImportarExtratoPage() {
     setFormat(fmt)
     setArquivo(file)
     setBackendOfx(usarBackend)
+    setReading(true)
 
     if (usarBackend) {
       const seq = ++previaSeqRef.current
@@ -234,9 +257,11 @@ export function ImportarExtratoPage() {
       } catch (err) {
         if (seq !== previaSeqRef.current) return
         matchedAccountIdRef.current = ''
-        setError(err.message || 'Não foi possível ler o arquivo OFX no servidor.')
+        setError(err.message || p.stmtNeedRows)
         setRows([])
         setWarning('')
+      } finally {
+        if (seq === previaSeqRef.current) setReading(false)
       }
       return
     }
@@ -244,11 +269,19 @@ export function ImportarExtratoPage() {
     try {
       const text = await readFile(file)
       const parsed = parseByFormat(fmt, text)
-      setRows(comDuplicidade(parsed.rows))
+      const comDup = comDuplicidade(parsed.rows)
+      setRows(comDup)
       setWarning(parsed.warning ?? '')
+      setPreviaStats({
+        novas: comDup.filter((r) => !r.possibleDuplicate).length,
+        duplicadas: comDup.filter((r) => r.possibleDuplicate).length,
+        ignoradas: 0,
+      })
     } catch {
-      setError('Não foi possível ler o conteúdo do arquivo.')
+      setError(p.stmtNeedRows)
       setRows([])
+    } finally {
+      setReading(false)
     }
   }
 
@@ -300,21 +333,18 @@ export function ImportarExtratoPage() {
       const ignoradas = Number(resultado?.ignoradas ?? 0)
 
       if (!importadas && duplicadas) {
-        setError('Estas linhas já estão no extrato. Nenhum lançamento novo foi gravado.')
+        setError(p.stmtAllDup)
         return
       }
       if (!importadas) {
-        setError(ignoradas
-          ? `Não há movimentações para importar: ${ignoradas} transação(ões) têm valor zero.`
-          : 'Não há movimentações novas para importar.')
+        setError(p.stmtNeedRows)
         return
       }
 
-      const partes = [`${importadas} lançamento(s) importados.`]
-      if (duplicadas) partes.push(`${duplicadas} já existiam e não foram somados de novo.`)
-      if (ignoradas) partes.push(`${ignoradas} com valor zero foram ignoradas.`)
-      setToast(partes.join(' '))
-      setTimeout(() => navigate('/extratos'), 600)
+      const partes = [interpolate(p.stmtImported, { n: importadas })]
+      if (duplicadas) partes.push(interpolate(p.stmtImportedDups, { n: duplicadas }))
+      if (ignoradas) partes.push(interpolate(p.stmtImportedZero, { n: ignoradas }))
+      irParaLista(rows, partes.join(' '))
     } catch (err) {
       setError(err.message || 'Não foi possível importar o arquivo OFX.')
     } finally {
@@ -322,17 +352,24 @@ export function ImportarExtratoPage() {
     }
   }
 
+  function irParaLista(linhas, extraToast) {
+    const mes = mesPredominante(linhas)
+    if (mes) setPeriod(mes)
+    const avisoMes = mes ? ` ${interpolate(p.stmtImportedMonth, { period: monthLong(mes) })}` : ''
+    navigate('/extratos', { state: { toast: `${extraToast}${avisoMes}` } })
+  }
+
   async function confirm() {
     if (!account) {
-      setError('Selecione a conta de referência.')
+      setError(p.stmtNeedAccount)
       return
     }
     if (!rows.length) {
-      setError('Não há movimentações para importar.')
+      setError(p.stmtNeedRows)
       return
     }
     if (invalid) {
-      setError('Corrija os campos obrigatórios antes de confirmar.')
+      setError(p.stmtFixFields)
       return
     }
 
@@ -343,7 +380,7 @@ export function ImportarExtratoPage() {
 
     const novas = rows.filter((row) => !linhaJaExistente(row, operacoes, account.id))
     if (!novas.length) {
-      setError('Estas linhas já estão no extrato. O saldo não foi alterado.')
+      setError(p.stmtAllDup)
       return
     }
     setSaving(true)
@@ -359,15 +396,15 @@ export function ImportarExtratoPage() {
         }
       }
       if (!gravadas.length) {
-        setError('Estas linhas já estão no extrato. O saldo não foi alterado.')
+        setError(p.stmtAllDup)
         return
       }
       setOperacoes((prev) => [...gravadas, ...prev])
       const puladas = rows.length - gravadas.length
-      setToast(puladas
-        ? `${gravadas.length} lançamento(s) gravados. ${puladas} já existiam e não foram somados de novo.`
-        : 'Importação gravada. O saldo da conta e o dashboard incluem estes lançamentos.')
-      setTimeout(() => navigate('/extratos'), 600)
+      const extra = puladas
+        ? `${interpolate(p.stmtImported, { n: gravadas.length })} ${interpolate(p.stmtImportedDups, { n: puladas })}`
+        : interpolate(p.stmtImported, { n: gravadas.length })
+      irParaLista(novas, extra)
     } catch (err) {
       setError(err.message || 'Não foi possível gravar o extrato.')
     } finally {
@@ -378,103 +415,197 @@ export function ImportarExtratoPage() {
   return (
     <div>
       <PageHeader
-        kicker="Extratos"
-        title="Importar extrato"
-        subtitle="OFX é validado e gravado no servidor. CSV, PDF, TXT, XML e QFX continuam sendo lidos no navegador. Extensão válida não garante extrato válido."
-        actions={<Link to="/extratos"><Button variant="secondary">Voltar aos extratos</Button></Link>}
+        kicker={p.stmtTitle}
+        title={p.stmtImportTitle}
+        subtitle={p.stmtImportSub}
+        actions={
+          <Link to="/extratos">
+            <Button variant="secondary">{p.stmtBackList}</Button>
+          </Link>
+        }
       />
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Card className="space-y-4">
-          <Field label="Conta de referência">
-            <Select value={accountId} onChange={(e) => setAccountId(e.target.value)}>
-              {scopedAccounts.map((a) => (
-                <option key={a.id} value={a.id}>{a.bank} {a.number}{a.filialNome ? ` · ${a.filialNome}` : ''}</option>
-              ))}
-            </Select>
-          </Field>
-          <Dropzone
-            accept={ACCEPT}
-            hint="OFX até 5 MB · CSV, PDF, TXT, XML e QFX até 8 MB"
-            fileName={fileName}
-            hover={hover}
-            error={error}
-            onFile={onFile}
-            onHover={setHover}
-          />
-          {warning ? <Banner tone="alert">{warning}</Banner> : null}
-          {format ? <p className="t-apoio">Formato identificado: {format.toUpperCase()}</p> : null}
-          {backendOfx && matchedAccount ? (
-            <p className="t-apoio">Conta identificada no OFX: {matchedAccount}</p>
-          ) : null}
-          {backendOfx && accountNotice ? (
-            <p className="t-apoio text-alerta-texto">{accountNotice}</p>
-          ) : null}
-        </Card>
-        {backendOfx ? (
+      {error ? (
+        <Banner tone="error" className="mb-4">
+          {error}
+        </Banner>
+      ) : null}
+
+      {!scopedAccounts.length ? (
+        <Empty
+          action={
+            <Link to="/configuracoes/contas">
+              <Button>{p.stmtGoAccounts}</Button>
+            </Link>
+          }
+        >
+          {p.stmtNoAccountScope}
+        </Empty>
+      ) : (
+        <div className="grid gap-4 lg:grid-cols-2">
           <Card className="space-y-4">
-            <h2 className="t-h3">Importação OFX no servidor</h2>
-            <p className="t-apoio">
-              O servidor valida a conta, evita duplicidades pelo FITID e grava o saldo informado no arquivo.
-              A prévia abaixo é apenas para conferência.
-            </p>
-            <p className="t-apoio">
-              Para incluir uma linha manual, use CSV/TXT/XML ou cadastre a operação diretamente em Operações.
-            </p>
+            <Field label={p.stmtRefAccount}>
+              <Select value={accountId} onChange={(e) => setAccountId(e.target.value)}>
+                {scopedAccounts.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.bank} {a.number}
+                    {a.filialNome ? ` · ${a.filialNome}` : ''}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+            <Dropzone
+              accept={ACCEPT}
+              title={reading ? p.stmtReading : p.stmtDropTitle}
+              hint={
+                <>
+                  <span className="block font-medium text-texto">{p.stmtDropHintOfx}</span>
+                  <span className="mt-1 block">{p.stmtDropHintOther}</span>
+                </>
+              }
+              fileName={reading ? '' : fileName}
+              hover={hover}
+              reading={reading}
+              onFile={onFile}
+              onHover={setHover}
+            />
+            {warning ? <Banner tone="alert">{warning}</Banner> : null}
+            {format ? <p className="t-apoio">{interpolate(p.stmtFormat, { format: format.toUpperCase() })}</p> : null}
+            {format === 'ofx' && !backendOfx ? <Banner tone="info">{p.stmtQfxNote}</Banner> : null}
+            {backendOfx && matchedAccount ? (
+              <p className="t-apoio">{interpolate(p.stmtOfxAccount, { account: matchedAccount })}</p>
+            ) : null}
+            {backendOfx && accountNotice ? <Banner tone="info">{p.stmtOfxAdjusted}</Banner> : null}
           </Card>
-        ) : (
-          <Card className="space-y-4">
-            <h2 className="t-h3">Linha manual</h2>
-            <p className="t-apoio">Disponível mesmo quando o arquivo não puder ser lido.</p>
-            <Field label="Data"><Input type="date" value={manual.date} onChange={(e) => setManual({ ...manual, date: e.target.value })} /></Field>
-            <Field label="Descrição"><Input value={manual.description} onChange={(e) => setManual({ ...manual, description: e.target.value })} /></Field>
-            <Field label="Valor (negativo = saída)"><Input value={manual.amount} onChange={(e) => setManual({ ...manual, amount: e.target.value })} /></Field>
-            <Field label="Contraparte"><Input value={manual.counterparty} onChange={(e) => setManual({ ...manual, counterparty: e.target.value })} /></Field>
-            <Field label="Documento"><Input value={manual.document} onChange={(e) => setManual({ ...manual, document: e.target.value })} /></Field>
-            <Button variant="secondary" onClick={addManualRow}>Adicionar à prévia</Button>
-          </Card>
-        )}
-      </div>
+          {backendOfx ? (
+            <Card className="space-y-4">
+              <h2 className="t-h3">{p.stmtOfxCardTitle}</h2>
+              <p className="t-apoio">{p.stmtOfxCardBody}</p>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Kpi label={p.stmtKpiNew} value={String(previaStats.novas)} />
+                <Kpi label={p.stmtKpiDup} value={String(previaStats.duplicadas)} />
+                <Kpi label={p.stmtKpiZero} value={String(previaStats.ignoradas)} />
+                <Kpi label={p.stmtKpiMatched} value={matchedAccount || '—'} />
+              </div>
+            </Card>
+          ) : (
+            <Card className="space-y-4">
+              <h2 className="t-h3">{p.stmtManualCardTitle}</h2>
+              <p className="t-apoio">{p.stmtManualCardBody}</p>
+              <Field label={p.stmtManualDate}>
+                <Input type="date" value={manual.date} onChange={(e) => setManual({ ...manual, date: e.target.value })} />
+              </Field>
+              <Field label={p.stmtManualDesc}>
+                <Input value={manual.description} onChange={(e) => setManual({ ...manual, description: e.target.value })} />
+              </Field>
+              <Field label={p.stmtManualAmount}>
+                <Input value={manual.amount} onChange={(e) => setManual({ ...manual, amount: e.target.value })} />
+              </Field>
+              <Field label={p.stmtManualParty}>
+                <Input value={manual.counterparty} onChange={(e) => setManual({ ...manual, counterparty: e.target.value })} />
+              </Field>
+              <Field label={p.stmtManualDoc}>
+                <Input value={manual.document} onChange={(e) => setManual({ ...manual, document: e.target.value })} />
+              </Field>
+              <Button variant="secondary" onClick={addManualRow} disabled={!scopedAccounts.length}>
+                {p.stmtAddPreview}
+              </Button>
+            </Card>
+          )}
+        </div>
+      )}
 
       <div className="mt-6">
-        <h2 className="t-h2 mb-3">Prévia ({summary.count})</h2>
+        <h2 className="t-h2 mb-3">{interpolate(p.stmtPreview, { n: summary.count })}</h2>
         {summary.count ? (
           <p className="t-apoio mb-3">
-            Entradas {money(summary.entradas)} · saídas {money(summary.saidas)}
-            {summary.dups ? ` · ${summary.dups} possível(is) duplicidade(s)` : ''}
+            {p.stmtKpiIn} {money(summary.entradas)} · {p.stmtKpiOut} {money(summary.saidas)}
+            {summary.dups ? ` · ${summary.dups} ${p.stmtKpiDup.toLowerCase()}` : ''}
           </p>
         ) : null}
         <Table
-          columns={['Data', 'Descrição', 'Contraparte', 'Documento', 'Valor', 'Confiança', '']}
-          empty={!rows.length ? <Empty>Envie um arquivo ou inclua uma linha manual.</Empty> : null}
+          columns={[p.stmtColDate, p.stmtColDesc, p.stmtManualParty, p.stmtManualDoc, p.stmtColValue, p.stmtConfidence, p.stmtColActions]}
+          empty={!rows.length ? <Empty>{p.stmtPreviewEmpty}</Empty> : null}
         >
           {rows.map((r) => (
-            <tr key={r.id}>
-              <Td>{backendOfx ? <span>{r.date}</span> : <Input type="date" value={r.date} onChange={(e) => updateRow(r.id, { date: e.target.value })} />}</Td>
-              <Td>{backendOfx ? <span>{r.description}</span> : <Input value={r.description} onChange={(e) => updateRow(r.id, { description: e.target.value })} />}</Td>
-              <Td>{backendOfx ? <span>{r.counterparty}</span> : <Input value={r.counterparty} onChange={(e) => updateRow(r.id, { counterparty: e.target.value })} />}</Td>
-              <Td>{backendOfx ? <span>{r.document}</span> : <Input value={r.document} onChange={(e) => updateRow(r.id, { document: e.target.value })} />}</Td>
-              <Td>{backendOfx ? <span>{String(r.amount)}</span> : <Input value={String(r.amount)} onChange={(e) => updateRow(r.id, { amount: Number(e.target.value) })} />}</Td>
+            <tr key={r.id} className={r.possibleDuplicate ? 'bg-alerta/40' : undefined}>
               <Td>
-                {r.confidence}%
-                {r.missing.length ? <span className="block t-apoio text-erro">Falta: {r.missing.join(', ')}</span> : null}
-                {r.possibleDuplicate ? <span className="block t-apoio text-alerta-texto">Possível duplicidade</span> : null}
+                {backendOfx ? (
+                  <span>{r.date}</span>
+                ) : (
+                  <Input type="date" value={r.date} onChange={(e) => updateRow(r.id, { date: e.target.value })} />
+                )}
               </Td>
               <Td>
-                {backendOfx ? null : (
-                  <Button variant="ghost" onClick={() => setRows((prev) => prev.filter((x) => x.id !== r.id))}>Remover</Button>
+                {backendOfx ? (
+                  <span>{r.description}</span>
+                ) : (
+                  <Input value={r.description} onChange={(e) => updateRow(r.id, { description: e.target.value })} />
+                )}
+              </Td>
+              <Td>
+                {backendOfx ? (
+                  <span>{r.counterparty}</span>
+                ) : (
+                  <Input value={r.counterparty} onChange={(e) => updateRow(r.id, { counterparty: e.target.value })} />
+                )}
+              </Td>
+              <Td>
+                {backendOfx ? (
+                  <span>{r.document}</span>
+                ) : (
+                  <Input value={r.document} onChange={(e) => updateRow(r.id, { document: e.target.value })} />
+                )}
+              </Td>
+              <Td>
+                {backendOfx ? (
+                  <span>{money(r.amount)}</span>
+                ) : (
+                  <Input value={String(r.amount)} onChange={(e) => updateRow(r.id, { amount: Number(e.target.value) })} />
+                )}
+              </Td>
+              <Td>
+                {r.confidence}%
+                {r.missing.length ? (
+                  <span className="t-apoio mt-1 block text-erro">{interpolate(p.stmtMissing, { fields: r.missing.join(', ') })}</span>
+                ) : null}
+                {r.possibleDuplicate ? <span className="t-apoio mt-1 block text-alerta-texto">{p.stmtDupRow}</span> : null}
+              </Td>
+              <Td>
+                {backendOfx ? (
+                  <span className="t-apoio text-faint">—</span>
+                ) : (
+                  <Button variant="ghost" onClick={() => setRows((prev) => prev.filter((x) => x.id !== r.id))}>
+                    {p.stmtRemoveRow}
+                  </Button>
                 )}
               </Td>
             </tr>
           ))}
         </Table>
-        <div className="mt-4 flex gap-2">
-          <Button onClick={confirm} disabled={!rows.length || saving}>{saving ? 'Gravando...' : 'Confirmar importação'}</Button>
-          <Button variant="secondary" onClick={() => { setError(''); limparPrevia() }}>Limpar prévia</Button>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button
+            onClick={confirm}
+            disabled={
+              saving ||
+              invalid ||
+              !scopedAccounts.length ||
+              (backendOfx ? previaStats.novas === 0 : !importaveis.length)
+            }
+          >
+            {saving ? p.stmtSaving : p.stmtConfirm}
+          </Button>
+          <Button
+            variant="secondary"
+            onClick={() => {
+              setError('')
+              limparPrevia()
+            }}
+          >
+            {p.stmtClearPreview}
+          </Button>
         </div>
-        {error ? <p className="t-body mt-3 text-erro">{error}</p> : null}
       </div>
-      <Toast message={toast} />
     </div>
   )
 }

@@ -22,9 +22,20 @@ export function formatFromName(name) {
   return null
 }
 
+const SAFE_NAME_RE = /^[A-Za-z0-9._\-\s()\[\]]+$/
+
 export function validateImportFile(file) {
+  if (!file || !file.name) return 'Selecione um arquivo válido.'
   if (file.size > IMPORT_MAX_BYTES) return 'O arquivo excede 8 MB.'
-  if (!formatFromName(file.name)) return 'Formato não aceito. Use OFX, CSV, PDF, TXT ou XML.'
+  if (file.name.includes('..') || file.name.includes('/') || file.name.includes('\\')) {
+    return 'Nome de arquivo inválido.'
+  }
+  if (!SAFE_NAME_RE.test(file.name)) return 'Nome de arquivo contém caracteres não permitidos.'
+  if (!formatFromName(file.name)) return 'Formato não aceito. Use .ofx no servidor, ou CSV, PDF, TXT, XML ou QFX neste navegador.'
+  const type = String(file.type || '').toLowerCase()
+  if (type && !/(ofx|csv|pdf|plain|xml|octet-stream)/.test(type)) {
+    return 'Tipo de arquivo não aceito.'
+  }
   return null
 }
 
