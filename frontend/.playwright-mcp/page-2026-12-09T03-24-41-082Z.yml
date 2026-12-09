@@ -1,0 +1,226 @@
+- generic [ref=f2e55]:
+  - complementary [ref=f2e56]:
+    - generic [ref=f2e57]:
+      - link "PARIS DEVS Gestão financeira" [ref=f2e58] [cursor=pointer]:
+        - /url: /dashboard
+        - text: PARIS DEVS
+        - generic [ref=f2e59]: Gestão financeira
+      - button "Ocultar menu" [ref=f2e60] [cursor=pointer]
+    - navigation [ref=f2e64]:
+      - generic [ref=f2e65]:
+        - paragraph [ref=f2e66]: Operação
+        - generic [ref=f2e67]:
+          - link "Dashboard" [ref=f2e68] [cursor=pointer]:
+            - /url: /dashboard
+          - link "Operações" [ref=f2e76] [cursor=pointer]:
+            - /url: /operacoes
+          - link "Conexões bancárias" [ref=f2e81] [cursor=pointer]:
+            - /url: /conexoes
+          - link "Extratos" [ref=f2e85] [cursor=pointer]:
+            - /url: /extratos
+          - link "Conciliação" [ref=f2e89] [cursor=pointer]:
+            - /url: /conciliacao
+          - link "Classificação" [ref=f2e95] [cursor=pointer]:
+            - /url: /ia
+      - generic [ref=f2e100]:
+        - button "Análise" [expanded] [ref=f2e101] [cursor=pointer]
+        - generic [ref=f2e105]:
+          - link "Relatórios" [ref=f2e106] [cursor=pointer]:
+            - /url: /dre
+          - link "Histórico DRE" [ref=f2e111] [cursor=pointer]:
+            - /url: /dre/historico
+          - link "Fluxo de caixa" [ref=f2e115] [cursor=pointer]:
+            - /url: /fluxo-de-caixa
+          - link "Analytics" [ref=f2e120] [cursor=pointer]:
+            - /url: /analytics
+          - link "Alertas" [ref=f2e124] [cursor=pointer]:
+            - /url: /alertas
+      - generic [ref=f2e129]:
+        - button "Configuração" [expanded] [ref=f2e130] [cursor=pointer]
+        - link "Configurações" [ref=f2e135] [cursor=pointer]:
+          - /url: /configuracoes
+    - generic [ref=f2e140]:
+      - generic [ref=f2e141]:
+        - img "Paris 6 Bistrô" [ref=f2e142]
+        - generic [ref=f2e143]:
+          - strong [ref=f2e144]: Grupo Paris 6
+          - paragraph [ref=f2e145]: 6 empresas · Corporativo
+      - button "Sair" [ref=f2e146] [cursor=pointer]
+  - generic [ref=f2e150]:
+    - banner [ref=f2e151]:
+      - generic [ref=f2e152]:
+        - generic [ref=f2e153]:
+          - combobox "Empresa" [ref=f2e155]:
+            - option "Todas as empresas" [selected]
+            - option "Paris 6 Classique (Matriz 24h)"
+            - option "Paris 6 Vaudeville"
+            - option "Paris 6 (Aeroporto de Guarulhos)"
+            - option "Paris 6 Petit (Shopping Anália Franco)"
+            - option "Paris 6 Petit (Shopping Cidade São Paulo)"
+            - option "Paris 6 Grande SP"
+          - combobox "Filial" [ref=f2e157]:
+            - option "Todas as filiais" [selected]
+            - option "Paris 6 Classique (Matriz 24h)"
+            - option "Paris 6 Vaudeville"
+            - option "Paris 6 (Aeroporto de Guarulhos)"
+            - option "Paris 6 Petit (Shopping Anália Franco)"
+            - option "Paris 6 Petit (Shopping Cidade São Paulo)"
+            - option "Paris 6 Grande SP"
+          - combobox "Período" [ref=f2e159]:
+            - option "janeiro de 2026"
+            - option "fevereiro de 2026"
+            - option "março de 2026"
+            - option "abril de 2026"
+            - option "maio de 2026"
+            - option "junho de 2026"
+            - option "julho de 2026"
+            - option "agosto de 2026"
+            - option "setembro de 2026"
+            - option "outubro de 2026"
+            - option "novembro de 2026"
+            - option "dezembro de 2026" [selected]
+        - generic [ref=f2e160]:
+          - button "Idioma" [ref=f2e161] [cursor=pointer]: PT
+          - button "Usar tema escuro" [ref=f2e162] [cursor=pointer]
+          - button "Módulos" [ref=f2e166] [cursor=pointer]
+          - button "Conversas" [ref=f2e172] [cursor=pointer]
+          - button "Notificações" [ref=f2e176] [cursor=pointer]
+          - button "Ajuda" [ref=f2e180] [cursor=pointer]
+          - button "Carlos Silva Carlos" [ref=f2e185] [cursor=pointer]:
+            - img "Carlos Silva" [ref=f2e186]
+            - generic [ref=f2e187]: Carlos
+    - main [ref=f2e188]:
+      - generic [ref=f2e189]:
+        - generic [ref=f2e190]:
+          - generic [ref=f2e191]:
+            - generic [ref=f2e192]:
+              - paragraph [ref=f2e193]: Visão financeira
+              - heading "Olá, Carlos Silva!" [level=1] [ref=f2e194]
+              - paragraph [ref=f2e195]: Saldos e movimentações bancárias do período. O resultado da DRE usa só lançamentos classificados e exclui transferências.
+            - generic [ref=f2e201]:
+              - generic [ref=f2e202]: Quarta-feira
+              - generic [ref=f2e203]: 09/12/2026 • 00:24
+          - generic [ref=f2e205]:
+            - combobox "Instituição" [ref=f2e207]:
+              - option "Todas as instituições" [selected]
+            - combobox "Conta" [ref=f2e209]:
+              - option "Todas as contas" [selected]
+        - generic [ref=f2e210]:
+          - link "Saldo bancário consolidado Soma dos saldos bancários retornados pelo backend. Carregando... 0 conta(s) conectada(s)" [ref=f2e211] [cursor=pointer]:
+            - /url: /conexoes
+            - generic [ref=f2e212]:
+              - generic [ref=f2e219]:
+                - paragraph [ref=f2e220]: Saldo bancário consolidado
+                - img "Soma dos saldos bancários retornados pelo backend." [ref=f2e222]
+              - paragraph [ref=f2e224]: Carregando...
+              - paragraph [ref=f2e225]:
+                - generic [ref=f2e226]: 0 conta(s) conectada(s)
+          - link [ref=f2e227] [cursor=pointer]:
+            - /url: /extratos
+            - generic [ref=f2e228]:
+              - generic [ref=f2e235]:
+                - paragraph [ref=f2e236]: Entradas do período
+                - img "Soma das receitas registradas no banco de dados no período selecionado." [ref=f2e238]
+              - paragraph [ref=f2e240]: Carregando...
+              - paragraph [ref=f2e241]
+          - link [ref=f2e243] [cursor=pointer]:
+            - /url: /extratos
+            - generic [ref=f2e244]:
+              - generic [ref=f2e251]:
+                - paragraph [ref=f2e252]: Saídas do período
+                - img "Soma das despesas registradas no banco de dados no período selecionado." [ref=f2e254]
+              - paragraph [ref=f2e256]: Carregando...
+              - paragraph [ref=f2e257]
+          - link "Resultado do período Diferença entre as receitas e despesas retornadas pelo backend para o período. Carregando... Resultado do período · dez/26" [ref=f2e259] [cursor=pointer]:
+            - /url: /dre
+            - generic [ref=f2e260]:
+              - generic [ref=f2e266]:
+                - paragraph [ref=f2e267]: Resultado do período
+                - img "Diferença entre as receitas e despesas retornadas pelo backend para o período." [ref=f2e269]
+              - paragraph [ref=f2e271]: Carregando...
+              - paragraph [ref=f2e272]:
+                - generic [ref=f2e273]: Resultado do período · dez/26
+        - generic [ref=f2e274]:
+          - link "Entradas do dia Créditos na data de referência da demonstração. Carregando... 09/12/2026" [ref=f2e275] [cursor=pointer]:
+            - /url: /extratos
+            - generic [ref=f2e276]:
+              - generic [ref=f2e282]:
+                - paragraph [ref=f2e283]: Entradas do dia
+                - img "Créditos na data de referência da demonstração." [ref=f2e285]
+              - paragraph [ref=f2e287]: Carregando...
+              - paragraph [ref=f2e288]:
+                - generic [ref=f2e289]: 09/12/2026
+          - link "Saídas do dia Débitos na data de referência da demonstração. Carregando... 09/12/2026" [ref=f2e290] [cursor=pointer]:
+            - /url: /extratos
+            - generic [ref=f2e291]:
+              - generic [ref=f2e297]:
+                - paragraph [ref=f2e298]: Saídas do dia
+                - img "Débitos na data de referência da demonstração." [ref=f2e300]
+              - paragraph [ref=f2e302]: Carregando...
+              - paragraph [ref=f2e303]:
+                - generic [ref=f2e304]: 09/12/2026
+          - link "Pendentes de conciliação Quantidade e valor das movimentações ainda não conciliadas. 0 Nenhuma" [ref=f2e305] [cursor=pointer]:
+            - /url: /conciliacao/pendencias
+            - generic [ref=f2e306]:
+              - generic [ref=f2e313]:
+                - paragraph [ref=f2e314]: Pendentes de conciliação
+                - img "Quantidade e valor das movimentações ainda não conciliadas." [ref=f2e316]
+              - paragraph [ref=f2e318]: "0"
+              - paragraph [ref=f2e319]:
+                - generic [ref=f2e320]: Nenhuma
+          - link "Contas conectadas Contas com conexão ativa no recorte. A sincronização real depende de um provedor Open Finance. 0/0 Todas ativas" [ref=f2e321] [cursor=pointer]:
+            - /url: /conexoes
+            - generic [ref=f2e322]:
+              - generic [ref=f2e329]:
+                - paragraph [ref=f2e330]: Contas conectadas
+                - img "Contas com conexão ativa no recorte. A sincronização real depende de um provedor Open Finance." [ref=f2e332]
+              - paragraph [ref=f2e334]: 0/0
+              - paragraph [ref=f2e335]:
+                - generic [ref=f2e336]: Todas ativas
+        - generic [ref=f2e337]:
+          - generic [ref=f2e338]:
+            - heading "Contas sincronizadas" [level=2] [ref=f2e343]
+            - paragraph [ref=f2e344]: Nenhuma conta sincronizada neste recorte.
+          - link [ref=f2e345] [cursor=pointer]:
+            - /url: /dre
+            - generic [ref=f2e347]:
+              - paragraph [ref=f2e353]: Mais controle, melhores decisões
+              - paragraph [ref=f2e354]: Tenha uma visão completa das suas finanças em tempo real.
+              - generic [ref=f2e355]: Ver relatórios
+        - generic [ref=f2e358]:
+          - heading "Entradas e saídas Movimentações bancárias observadas no extrato, mês a mês." [level=3] [ref=f2e360]:
+            - generic [ref=f2e361]: Entradas e saídas
+            - img "Movimentações bancárias observadas no extrato, mês a mês." [ref=f2e363]
+          - heading "Evolução do saldo consolidado Saldo reconstruído a partir do saldo atual das contas conectadas e das movimentações observadas." [level=3] [ref=f2e367]:
+            - generic [ref=f2e368]: Evolução do saldo consolidado
+            - img "Saldo reconstruído a partir do saldo atual das contas conectadas e das movimentações observadas." [ref=f2e370]
+          - heading "Despesas classificadas Categorias generalistas das saídas classificadas no período." [level=3] [ref=f2e374]:
+            - generic [ref=f2e375]: Despesas classificadas
+            - img "Categorias generalistas das saídas classificadas no período." [ref=f2e377]
+          - heading "Conciliação no período Situação das movimentações do período." [level=3] [ref=f2e381]:
+            - generic [ref=f2e382]: Conciliação no período
+            - img "Situação das movimentações do período." [ref=f2e384]
+        - generic [ref=f2e387]:
+          - generic [ref=f2e388]:
+            - generic [ref=f2e389]:
+              - heading "Alertas" [level=2] [ref=f2e390]
+              - link "Ver todos" [ref=f2e391] [cursor=pointer]:
+                - /url: /alertas
+            - paragraph [ref=f2e393]: Nenhum alerta em aberto.
+          - generic [ref=f2e394]:
+            - generic [ref=f2e395]:
+              - heading "Insights" [level=2] [ref=f2e396]
+              - link "Ver todos" [ref=f2e397] [cursor=pointer]:
+                - /url: /ia/insights
+            - paragraph [ref=f2e399]: Nenhum insight em aberto.
+          - generic [ref=f2e400]:
+            - generic [ref=f2e401]:
+              - heading "Pendências" [level=2] [ref=f2e402]
+              - link "Ver todos" [ref=f2e403] [cursor=pointer]:
+                - /url: /pendencias
+            - paragraph [ref=f2e405]: Nenhuma pendência em aberto.
+          - generic [ref=f2e407]:
+            - heading "Contas bancárias" [level=2] [ref=f2e408]
+            - link "Ver todos" [ref=f2e409] [cursor=pointer]:
+              - /url: /conexoes
+  - button "Abrir assistente de IA" [ref=f2e410] [cursor=pointer]

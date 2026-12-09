@@ -1,0 +1,339 @@
+- generic [active] [ref=f2e1]:
+  - generic [ref=f2e55]:
+    - complementary [ref=f2e56]:
+      - generic [ref=f2e57]:
+        - link "PARIS DEVS Gestão financeira" [ref=f2e58] [cursor=pointer]:
+          - /url: /dashboard
+          - text: PARIS DEVS
+          - generic [ref=f2e59]: Gestão financeira
+        - button "Ocultar menu" [ref=f2e60] [cursor=pointer]
+      - navigation [ref=f2e64]:
+        - generic [ref=f2e65]:
+          - paragraph [ref=f2e66]: Operação
+          - generic [ref=f2e67]:
+            - link "Dashboard" [ref=f2e68] [cursor=pointer]:
+              - /url: /dashboard
+            - link "Operações" [ref=f2e76] [cursor=pointer]:
+              - /url: /operacoes
+            - link "Conexões bancárias" [ref=f2e81] [cursor=pointer]:
+              - /url: /conexoes
+            - link "Extratos" [ref=f2e85] [cursor=pointer]:
+              - /url: /extratos
+            - link "Conciliação" [ref=f2e89] [cursor=pointer]:
+              - /url: /conciliacao
+            - link "Classificação" [ref=f2e95] [cursor=pointer]:
+              - /url: /ia
+        - generic [ref=f2e100]:
+          - button "Análise" [expanded] [ref=f2e101] [cursor=pointer]
+          - generic [ref=f2e105]:
+            - link "Relatórios" [ref=f2e106] [cursor=pointer]:
+              - /url: /dre
+            - link "Histórico DRE" [ref=f2e111] [cursor=pointer]:
+              - /url: /dre/historico
+            - link "Fluxo de caixa" [ref=f2e115] [cursor=pointer]:
+              - /url: /fluxo-de-caixa
+            - link "Analytics" [ref=f2e120] [cursor=pointer]:
+              - /url: /analytics
+            - link "Alertas" [ref=f2e124] [cursor=pointer]:
+              - /url: /alertas
+        - generic [ref=f2e129]:
+          - button "Configuração" [expanded] [ref=f2e130] [cursor=pointer]
+          - link "Configurações" [ref=f2e135] [cursor=pointer]:
+            - /url: /configuracoes
+      - generic [ref=f2e140]:
+        - generic [ref=f2e141]:
+          - img "Paris 6 Bistrô" [ref=f2e142]
+          - generic [ref=f2e143]:
+            - strong [ref=f2e144]: Grupo Paris 6
+            - paragraph [ref=f2e145]: 6 empresas · Corporativo
+        - button "Sair" [ref=f2e146] [cursor=pointer]
+    - generic [ref=f2e150]:
+      - banner [ref=f2e151]:
+        - generic [ref=f2e152]:
+          - generic [ref=f2e153]:
+            - combobox "Empresa" [ref=f2e155]:
+              - option "Todas as empresas" [selected]
+              - option "Paris 6 Classique (Matriz 24h)"
+              - option "Paris 6 Vaudeville"
+              - option "Paris 6 (Aeroporto de Guarulhos)"
+              - option "Paris 6 Petit (Shopping Anália Franco)"
+              - option "Paris 6 Petit (Shopping Cidade São Paulo)"
+              - option "Paris 6 Grande SP"
+            - combobox "Filial" [ref=f2e157]:
+              - option "Todas as filiais" [selected]
+              - option "Paris 6 Classique (Matriz 24h)"
+              - option "Paris 6 Vaudeville"
+              - option "Paris 6 (Aeroporto de Guarulhos)"
+              - option "Paris 6 Petit (Shopping Anália Franco)"
+              - option "Paris 6 Petit (Shopping Cidade São Paulo)"
+              - option "Paris 6 Grande SP"
+            - combobox "Período" [ref=f2e159]:
+              - option "janeiro de 2026"
+              - option "fevereiro de 2026"
+              - option "março de 2026"
+              - option "abril de 2026"
+              - option "maio de 2026"
+              - option "junho de 2026"
+              - option "julho de 2026"
+              - option "agosto de 2026"
+              - option "setembro de 2026"
+              - option "outubro de 2026"
+              - option "novembro de 2026"
+              - option "dezembro de 2026" [selected]
+          - generic [ref=f2e160]:
+            - button "Idioma" [ref=f2e161] [cursor=pointer]: PT
+            - button "Usar tema escuro" [ref=f2e162] [cursor=pointer]
+            - button "Módulos" [ref=f2e166] [cursor=pointer]
+            - button "Conversas" [ref=f2e172] [cursor=pointer]:
+              - generic [ref=f2e414]: "6"
+            - button "Notificações" [ref=f2e176] [cursor=pointer]
+            - button "Ajuda" [ref=f2e180] [cursor=pointer]
+            - button "Carlos Silva Carlos" [ref=f2e185] [cursor=pointer]:
+              - img "Carlos Silva" [ref=f2e186]
+              - generic [ref=f2e187]: Carlos
+      - main [ref=f2e188]:
+        - generic [ref=f2e189]:
+          - generic [ref=f2e190]:
+            - generic [ref=f2e191]:
+              - generic [ref=f2e192]:
+                - paragraph [ref=f2e193]: Visão financeira
+                - heading "Olá, Carlos Silva!" [level=1] [ref=f2e194]
+                - paragraph [ref=f2e195]: Saldos e movimentações bancárias do período. O resultado da DRE usa só lançamentos classificados e exclui transferências.
+              - generic [ref=f2e201]:
+                - generic [ref=f2e202]: Quarta-feira
+                - generic [ref=f2e203]: 09/12/2026 • 00:24
+            - generic [ref=f2e205]:
+              - combobox "Instituição" [ref=f2e207]:
+                - option "Todas as instituições" [selected]
+                - option "Itaú"
+                - option "XP"
+                - option "BTG Pactual"
+                - option "Bradesco"
+                - option "Santander"
+              - combobox "Conta" [ref=f2e209]:
+                - option "Todas as contas" [selected]
+                - option "Itaú 12345-6"
+                - option "XP 889210-3"
+                - option "BTG Pactual 77210-8"
+                - option "Itaú 22841-0"
+                - option "Bradesco 0045821-7"
+                - option "Itaú 33012-4"
+                - option "Santander 13002541-9"
+                - option "Itaú 0099999-9"
+          - generic [ref=f2e210]:
+            - link "Saldo bancário consolidado Soma dos saldos bancários retornados pelo backend. R$ 576.190,85 7 conta(s) sem saldo disponível" [ref=f2e415] [cursor=pointer]:
+              - /url: /conexoes
+              - generic [ref=f2e212]:
+                - generic [ref=f2e219]:
+                  - paragraph [ref=f2e220]: Saldo bancário consolidado
+                  - img "Soma dos saldos bancários retornados pelo backend." [ref=f2e222]
+                - paragraph [ref=f2e224]: R$ 576.190,85
+                - paragraph [ref=f2e225]:
+                  - generic [ref=f2e226]: 7 conta(s) sem saldo disponível
+            - link [ref=f2e416] [cursor=pointer]:
+              - /url: /extratos
+              - generic [ref=f2e228]:
+                - generic [ref=f2e235]:
+                  - paragraph [ref=f2e236]: Entradas do período
+                  - img "Soma das receitas registradas no banco de dados no período selecionado." [ref=f2e238]
+                - paragraph [ref=f2e240]: R$ 0,00
+                - paragraph [ref=f2e241]
+            - link [ref=f2e417] [cursor=pointer]:
+              - /url: /extratos
+              - generic [ref=f2e244]:
+                - generic [ref=f2e251]:
+                  - paragraph [ref=f2e252]: Saídas do período
+                  - img "Soma das despesas registradas no banco de dados no período selecionado." [ref=f2e254]
+                - paragraph [ref=f2e256]: R$ 0,00
+                - paragraph [ref=f2e257]
+            - link "Resultado do período Diferença entre as receitas e despesas retornadas pelo backend para o período. R$ 0,00 Resultado do período · dez/26" [ref=f2e418] [cursor=pointer]:
+              - /url: /dre
+              - generic [ref=f2e260]:
+                - generic [ref=f2e266]:
+                  - paragraph [ref=f2e267]: Resultado do período
+                  - img "Diferença entre as receitas e despesas retornadas pelo backend para o período." [ref=f2e269]
+                - paragraph [ref=f2e271]: R$ 0,00
+                - paragraph [ref=f2e272]:
+                  - generic [ref=f2e273]: Resultado do período · dez/26
+          - generic [ref=f2e274]:
+            - link "Entradas do dia Créditos na data de referência da demonstração. R$ 0,00 09/12/2026" [ref=f2e419] [cursor=pointer]:
+              - /url: /extratos
+              - generic [ref=f2e276]:
+                - generic [ref=f2e282]:
+                  - paragraph [ref=f2e283]: Entradas do dia
+                  - img "Créditos na data de referência da demonstração." [ref=f2e285]
+                - paragraph [ref=f2e287]: R$ 0,00
+                - paragraph [ref=f2e288]:
+                  - generic [ref=f2e289]: 09/12/2026
+            - link "Saídas do dia Débitos na data de referência da demonstração. R$ 0,00 09/12/2026" [ref=f2e420] [cursor=pointer]:
+              - /url: /extratos
+              - generic [ref=f2e291]:
+                - generic [ref=f2e297]:
+                  - paragraph [ref=f2e298]: Saídas do dia
+                  - img "Débitos na data de referência da demonstração." [ref=f2e300]
+                - paragraph [ref=f2e302]: R$ 0,00
+                - paragraph [ref=f2e303]:
+                  - generic [ref=f2e304]: 09/12/2026
+            - link "Pendentes de conciliação Quantidade e valor das movimentações ainda não conciliadas. 0 Nenhuma" [ref=f2e305] [cursor=pointer]:
+              - /url: /conciliacao/pendencias
+              - generic [ref=f2e306]:
+                - generic [ref=f2e313]:
+                  - paragraph [ref=f2e314]: Pendentes de conciliação
+                  - img "Quantidade e valor das movimentações ainda não conciliadas." [ref=f2e316]
+                - paragraph [ref=f2e318]: "0"
+                - paragraph [ref=f2e319]:
+                  - generic [ref=f2e320]: Nenhuma
+            - link "Contas conectadas Contas com conexão ativa no recorte. A sincronização real depende de um provedor Open Finance. 0/8 Há conexões indisponíveis" [ref=f2e421] [cursor=pointer]:
+              - /url: /conexoes
+              - generic [ref=f2e322]:
+                - generic [ref=f2e329]:
+                  - paragraph [ref=f2e330]: Contas conectadas
+                  - img "Contas com conexão ativa no recorte. A sincronização real depende de um provedor Open Finance." [ref=f2e332]
+                - paragraph [ref=f2e334]: 0/8
+                - paragraph [ref=f2e335]:
+                  - generic [ref=f2e336]: Há conexões indisponíveis
+          - generic [ref=f2e337]:
+            - generic [ref=f2e338]:
+              - heading "Contas sincronizadas" [level=2] [ref=f2e343]
+              - paragraph [ref=f2e344]: Nenhuma conta sincronizada neste recorte.
+            - link [ref=f2e345] [cursor=pointer]:
+              - /url: /dre
+              - generic [ref=f2e347]:
+                - paragraph [ref=f2e353]: Mais controle, melhores decisões
+                - paragraph [ref=f2e354]: Tenha uma visão completa das suas finanças em tempo real.
+                - generic [ref=f2e355]: Ver relatórios
+          - generic [ref=f2e358]:
+            - generic [ref=f2e359]:
+              - heading "Entradas e saídas Movimentações bancárias observadas no extrato, mês a mês." [level=3] [ref=f2e360]:
+                - generic [ref=f2e361]: Entradas e saídas
+                - img "Movimentações bancárias observadas no extrato, mês a mês." [ref=f2e363]
+              - generic [ref=f2e423]:
+                - list [ref=f2e425]:
+                  - listitem [ref=f2e426]:
+                    - generic [ref=f2e428]: Entradas
+                  - listitem [ref=f2e429]:
+                    - generic [ref=f2e431]: Saídas
+                - img [ref=f2e432]:
+                  - generic [ref=f2e500]:
+                    - generic [ref=f2e501]:
+                      - generic [ref=f2e502]: jan/26
+                      - generic [ref=f2e504]: fev/26
+                      - generic [ref=f2e506]: mar/26
+                      - generic [ref=f2e508]: abr/26
+                      - generic [ref=f2e510]: mai/26
+                      - generic [ref=f2e512]: jun/26
+                      - generic [ref=f2e514]: jul/26
+                      - generic [ref=f2e516]: ago/26
+                      - generic [ref=f2e518]: set/26
+                      - generic [ref=f2e520]: out/26
+                      - generic [ref=f2e522]: nov/26
+                      - generic [ref=f2e524]: dez/26
+                    - generic [ref=f2e526]:
+                      - generic [ref=f2e527]: R$ 0,00
+                      - generic [ref=f2e529]: R$ 40 mil
+                      - generic [ref=f2e531]: R$ 80 mil
+                      - generic [ref=f2e533]: R$ 120 mil
+                      - generic [ref=f2e535]: R$ 160 mil
+            - generic [ref=f2e366]:
+              - heading "Evolução do saldo consolidado Saldo reconstruído a partir do saldo atual das contas conectadas e das movimentações observadas." [level=3] [ref=f2e367]:
+                - generic [ref=f2e368]: Evolução do saldo consolidado
+                - img "Saldo reconstruído a partir do saldo atual das contas conectadas e das movimentações observadas." [ref=f2e370]
+              - generic [ref=f2e538]:
+                - list [ref=f2e540]:
+                  - listitem [ref=f2e541]:
+                    - generic [ref=f2e543]: Saldo
+                - application [ref=f2e544]:
+                  - generic [ref=f2e549]:
+                    - generic [ref=f2e550]:
+                      - generic [ref=f2e551]: 11-08
+                      - generic [ref=f2e553]: 12-10
+                      - generic [ref=f2e555]: 01-12
+                      - generic [ref=f2e557]: 02-20
+                      - generic [ref=f2e559]: 04-05
+                      - generic [ref=f2e561]: 05-10
+                      - generic [ref=f2e563]: 06-18
+                      - generic [ref=f2e565]: 08-03
+                      - generic [ref=f2e567]: 09-08
+                      - generic [ref=f2e569]: 10-12
+                      - generic [ref=f2e571]: 10-29
+                    - generic [ref=f2e573]:
+                      - generic [ref=f2e574]: R$ -600mil
+                      - generic [ref=f2e576]: R$ -400mil
+                      - generic [ref=f2e578]: R$ -200mil
+                      - generic [ref=f2e580]: R$ 0,00
+                      - generic [ref=f2e582]: R$ 200 mil
+            - heading "Despesas classificadas Categorias generalistas das saídas classificadas no período." [level=3] [ref=f2e374]:
+              - generic [ref=f2e375]: Despesas classificadas
+              - img "Categorias generalistas das saídas classificadas no período." [ref=f2e377]
+            - heading "Conciliação no período Situação das movimentações do período." [level=3] [ref=f2e381]:
+              - generic [ref=f2e382]: Conciliação no período
+              - img "Situação das movimentações do período." [ref=f2e384]
+          - generic [ref=f2e387]:
+            - generic [ref=f2e388]:
+              - generic [ref=f2e389]:
+                - heading "Alertas" [level=2] [ref=f2e390]
+                - link "Ver todos" [ref=f2e391] [cursor=pointer]:
+                  - /url: /alertas
+              - paragraph [ref=f2e393]: Nenhum alerta em aberto.
+            - generic [ref=f2e394]:
+              - generic [ref=f2e395]:
+                - heading "Insights" [level=2] [ref=f2e396]
+                - link "Ver todos" [ref=f2e397] [cursor=pointer]:
+                  - /url: /ia/insights
+              - paragraph [ref=f2e399]: Nenhum insight em aberto.
+            - generic [ref=f2e400]:
+              - generic [ref=f2e401]:
+                - heading "Pendências" [level=2] [ref=f2e402]
+                - link "Ver todos" [ref=f2e403] [cursor=pointer]:
+                  - /url: /pendencias
+              - link "Classificações aguardando revisão 0" [ref=f2e584] [cursor=pointer]:
+                - /url: /ia/fila
+                - generic [ref=f2e585]: Classificações aguardando revisão
+                - generic [ref=f2e586]: "0"
+              - link "Pendências de conciliação 0" [ref=f2e587] [cursor=pointer]:
+                - /url: /conciliacao/pendencias
+                - generic [ref=f2e588]: Pendências de conciliação
+                - generic [ref=f2e589]: "0"
+              - link "Bancos sem sincronização 7" [ref=f2e590] [cursor=pointer]:
+                - /url: /conexoes
+                - generic [ref=f2e591]: Bancos sem sincronização
+                - generic [ref=f2e592]: "7"
+            - generic [ref=f2e406]:
+              - generic [ref=f2e407]:
+                - heading "Contas bancárias" [level=2] [ref=f2e408]
+                - link "Ver todos" [ref=f2e409] [cursor=pointer]:
+                  - /url: /conexoes
+              - link "Itaú Itaú 12345-6 Saldo indisponível Desconectada" [ref=f2e593] [cursor=pointer]:
+                - /url: /conexoes
+                - generic [ref=f2e594]:
+                  - img "Itaú" [ref=f2e595]
+                  - generic [ref=f2e596]:
+                    - text: Itaú 12345-6
+                    - generic [ref=f2e597]: Saldo indisponível
+                - generic [ref=f2e598]: Desconectada
+              - link "XP XP 889210-3 Saldo indisponível Desconectada" [ref=f2e599] [cursor=pointer]:
+                - /url: /conexoes
+                - generic [ref=f2e600]:
+                  - img "XP" [ref=f2e601]
+                  - generic [ref=f2e602]:
+                    - text: XP 889210-3
+                    - generic [ref=f2e603]: Saldo indisponível
+                - generic [ref=f2e604]: Desconectada
+              - link "BTG Pactual BTG Pactual 77210-8 Saldo indisponível Desconectada" [ref=f2e605] [cursor=pointer]:
+                - /url: /conexoes
+                - generic [ref=f2e606]:
+                  - img "BTG Pactual" [ref=f2e607]
+                  - generic [ref=f2e608]:
+                    - text: BTG Pactual 77210-8
+                    - generic [ref=f2e609]: Saldo indisponível
+                - generic [ref=f2e610]: Desconectada
+              - link "Itaú Itaú 22841-0 Saldo indisponível Desconectada" [ref=f2e611] [cursor=pointer]:
+                - /url: /conexoes
+                - generic [ref=f2e612]:
+                  - img "Itaú" [ref=f2e613]
+                  - generic [ref=f2e614]:
+                    - text: Itaú 22841-0
+                    - generic [ref=f2e615]: Saldo indisponível
+                - generic [ref=f2e616]: Desconectada
+    - button "Abrir assistente de IA" [ref=f2e410] [cursor=pointer]
+  - generic [aria-hidden] [ref=f2e617]: R$ -600 mil

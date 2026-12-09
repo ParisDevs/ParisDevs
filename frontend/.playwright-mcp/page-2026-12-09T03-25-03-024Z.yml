@@ -1,0 +1,193 @@
+- generic [ref=f3e3]:
+  - complementary [ref=f3e4]:
+    - generic [ref=f3e5]:
+      - link "PARIS DEVS Gestão financeira" [ref=f3e6] [cursor=pointer]:
+        - /url: /dashboard
+        - text: PARIS DEVS
+        - generic [ref=f3e7]: Gestão financeira
+      - button "Ocultar menu" [ref=f3e8] [cursor=pointer]
+    - navigation [ref=f3e12]:
+      - generic [ref=f3e13]:
+        - paragraph [ref=f3e14]: Operação
+        - generic [ref=f3e15]:
+          - link "Dashboard" [ref=f3e16] [cursor=pointer]:
+            - /url: /dashboard
+          - link "Operações" [ref=f3e23] [cursor=pointer]:
+            - /url: /operacoes
+          - link "Conexões bancárias" [ref=f3e29] [cursor=pointer]:
+            - /url: /conexoes
+          - link "Extratos" [ref=f3e33] [cursor=pointer]:
+            - /url: /extratos
+          - link "Conciliação" [ref=f3e37] [cursor=pointer]:
+            - /url: /conciliacao
+          - link "Classificação" [ref=f3e43] [cursor=pointer]:
+            - /url: /ia
+      - generic [ref=f3e48]:
+        - button "Análise" [expanded] [ref=f3e49] [cursor=pointer]
+        - generic [ref=f3e53]:
+          - link "Relatórios" [ref=f3e54] [cursor=pointer]:
+            - /url: /dre
+          - link "Histórico DRE" [ref=f3e59] [cursor=pointer]:
+            - /url: /dre/historico
+          - link "Fluxo de caixa" [ref=f3e63] [cursor=pointer]:
+            - /url: /fluxo-de-caixa
+          - link "Analytics" [ref=f3e68] [cursor=pointer]:
+            - /url: /analytics
+          - link "Alertas" [ref=f3e72] [cursor=pointer]:
+            - /url: /alertas
+      - generic [ref=f3e77]:
+        - button "Configuração" [expanded] [ref=f3e78] [cursor=pointer]
+        - link "Configurações" [ref=f3e83] [cursor=pointer]:
+          - /url: /configuracoes
+    - generic [ref=f3e88]:
+      - generic [ref=f3e89]:
+        - img "Paris 6 Bistrô" [ref=f3e90]
+        - generic [ref=f3e91]:
+          - strong [ref=f3e92]: Grupo Paris 6
+          - paragraph [ref=f3e93]: 6 empresas · Corporativo
+      - button "Sair" [ref=f3e94] [cursor=pointer]
+  - generic [ref=f3e98]:
+    - banner [ref=f3e99]:
+      - generic [ref=f3e100]:
+        - generic [ref=f3e101]:
+          - combobox "Empresa" [ref=f3e103]:
+            - option "Todas as empresas" [selected]
+            - option "Paris 6 Classique (Matriz 24h)"
+            - option "Paris 6 Vaudeville"
+            - option "Paris 6 (Aeroporto de Guarulhos)"
+            - option "Paris 6 Petit (Shopping Anália Franco)"
+            - option "Paris 6 Petit (Shopping Cidade São Paulo)"
+            - option "Paris 6 Grande SP"
+          - combobox "Filial" [ref=f3e105]:
+            - option "Todas as filiais" [selected]
+            - option "Paris 6 Classique (Matriz 24h)"
+            - option "Paris 6 Vaudeville"
+            - option "Paris 6 (Aeroporto de Guarulhos)"
+            - option "Paris 6 Petit (Shopping Anália Franco)"
+            - option "Paris 6 Petit (Shopping Cidade São Paulo)"
+            - option "Paris 6 Grande SP"
+          - combobox "Período" [ref=f3e107]:
+            - option "janeiro de 2026"
+            - option "fevereiro de 2026"
+            - option "março de 2026"
+            - option "abril de 2026"
+            - option "maio de 2026"
+            - option "junho de 2026"
+            - option "julho de 2026"
+            - option "agosto de 2026"
+            - option "setembro de 2026"
+            - option "outubro de 2026"
+            - option "novembro de 2026"
+            - option "dezembro de 2026" [selected]
+        - generic [ref=f3e108]:
+          - button "Idioma" [ref=f3e109] [cursor=pointer]: PT
+          - button "Usar tema escuro" [ref=f3e110] [cursor=pointer]
+          - button "Módulos" [ref=f3e114] [cursor=pointer]
+          - button "Conversas" [ref=f3e120] [cursor=pointer]:
+            - generic [ref=f3e162]: "6"
+          - button "Notificações" [ref=f3e124] [cursor=pointer]
+          - button "Ajuda" [ref=f3e128] [cursor=pointer]
+          - button "Carlos Silva Carlos" [ref=f3e133] [cursor=pointer]:
+            - img "Carlos Silva" [ref=f3e134]
+            - generic [ref=f3e135]: Carlos
+    - main [ref=f3e136]:
+      - generic [ref=f3e137]:
+        - generic [ref=f3e138]:
+          - generic [ref=f3e139]:
+            - generic [ref=f3e140]:
+              - paragraph [ref=f3e141]: Operação
+              - heading "Operações" [level=1] [ref=f3e142]
+              - paragraph [ref=f3e143]: Lançamentos de recebimento e pagamento nas contas bancárias. Valores positivos; o tipo define entrada ou saída.
+            - button "Nova operação" [active] [ref=f3e146] [cursor=pointer]
+          - generic [ref=f3e148]:
+            - paragraph [ref=f3e150]: Filtros
+            - generic [ref=f3e151]:
+              - textbox "Buscar contraparte ou categoria" [ref=f3e152]
+              - combobox "Tipo" [ref=f3e153]:
+                - option "Tipo" [selected]
+                - option "Recebimento"
+                - option "Pagamento"
+              - combobox "Instituição" [ref=f3e154]:
+                - option "Instituição" [selected]
+                - option "Itaú"
+                - option "XP"
+                - option "BTG Pactual"
+                - option "Bradesco"
+                - option "Santander"
+              - combobox "Conta" [ref=f3e155]:
+                - option "Conta" [selected]
+                - option "Itaú 12345-6"
+                - option "XP 889210-3"
+                - option "BTG Pactual 77210-8"
+                - option "Itaú 22841-0"
+                - option "Bradesco 0045821-7"
+                - option "Itaú 33012-4"
+                - option "Santander 13002541-9"
+                - option "Itaú 0099999-9"
+              - combobox "Categoria" [ref=f3e156]:
+                - option "Categoria" [selected]
+                - option "Alimentos"
+                - option "Aluguel e ocupação"
+                - option "Aplicações financeiras"
+                - option "Energia"
+                - option "Folha e encargos"
+                - option "Serviços"
+                - option "Tarifas bancárias"
+                - option "Vendas delivery"
+                - option "Vendas no salão"
+        - generic [ref=f3e163]:
+          - table [ref=f3e165]:
+            - rowgroup [ref=f3e166]:
+              - row [ref=f3e167]:
+                - columnheader "Data" [ref=f3e168]
+                - columnheader "Contraparte" [ref=f3e169]
+                - columnheader "Categoria" [ref=f3e170]
+                - columnheader "Instituição/conta" [ref=f3e171]
+                - columnheader "Tipo" [ref=f3e172]
+                - columnheader "Valor" [ref=f3e173]
+                - columnheader "Ações" [ref=f3e174]
+            - rowgroup
+          - generic [ref=f3e175]:
+            - paragraph [ref=f3e176]: Nenhuma operação neste recorte.
+            - button "Nova operação" [ref=f3e178] [cursor=pointer]
+          - generic [ref=f3e179]: Exibindo 0 lançamentos
+        - dialog "Nova operação" [ref=f3e182]:
+          - generic [ref=f3e183]:
+            - generic [ref=f3e184]:
+              - heading "Nova operação" [level=2] [ref=f3e185]
+              - paragraph [ref=f3e186]: Informe os dados do lançamento e salve para persistir no banco.
+            - button "Fechar" [ref=f3e187] [cursor=pointer]
+          - generic [ref=f3e192]:
+            - generic [ref=f3e193]:
+              - generic [ref=f3e194]: Conta
+              - combobox "Conta" [ref=f3e195]:
+                - option "Selecione a conta"
+                - option "Itaú 12345-6" [selected]
+                - option "XP 889210-3"
+                - option "BTG Pactual 77210-8"
+                - option "Itaú 22841-0"
+                - option "Bradesco 0045821-7"
+                - option "Itaú 33012-4"
+                - option "Santander 13002541-9"
+                - option "Itaú 0099999-9"
+            - generic [ref=f3e196]:
+              - generic [ref=f3e197]: Tipo
+              - combobox "Tipo" [ref=f3e198]:
+                - option "Recebimento" [selected]
+                - option "Pagamento"
+            - generic [ref=f3e199]:
+              - generic [ref=f3e200]: Valor
+              - textbox "Valor" [ref=f3e201]
+            - generic [ref=f3e202]:
+              - generic [ref=f3e203]: Razão social
+              - textbox "Razão social" [ref=f3e204]
+            - generic [ref=f3e205]:
+              - generic [ref=f3e206]: Categoria
+              - textbox "Categoria" [ref=f3e207]
+            - generic [ref=f3e208]:
+              - generic [ref=f3e209]: Data e hora
+              - textbox "Data e hora" [ref=f3e210]: 2026-12-09T09:00
+          - generic [ref=f3e211]:
+            - button "Cancelar" [ref=f3e212] [cursor=pointer]
+            - button "Salvar" [ref=f3e213] [cursor=pointer]
+  - button "Abrir assistente de IA" [ref=f3e158] [cursor=pointer]

@@ -1,0 +1,455 @@
+- generic [ref=f3e3]:
+  - complementary [ref=f3e4]:
+    - generic [ref=f3e5]:
+      - link "PARIS DEVS Gestão financeira" [ref=f3e6] [cursor=pointer]:
+        - /url: /dashboard
+        - text: PARIS DEVS
+        - generic [ref=f3e7]: Gestão financeira
+      - button "Ocultar menu" [ref=f3e8] [cursor=pointer]
+    - navigation [ref=f3e12]:
+      - generic [ref=f3e13]:
+        - paragraph [ref=f3e14]: Operação
+        - generic [ref=f3e15]:
+          - link "Dashboard" [ref=f3e16] [cursor=pointer]:
+            - /url: /dashboard
+          - link "Operações" [ref=f3e23] [cursor=pointer]:
+            - /url: /operacoes
+          - link "Conexões bancárias" [ref=f3e29] [cursor=pointer]:
+            - /url: /conexoes
+          - link "Extratos" [ref=f3e33] [cursor=pointer]:
+            - /url: /extratos
+          - link "Conciliação" [ref=f3e37] [cursor=pointer]:
+            - /url: /conciliacao
+          - link "Classificação" [ref=f3e43] [cursor=pointer]:
+            - /url: /ia
+      - generic [ref=f3e48]:
+        - button "Análise" [expanded] [ref=f3e49] [cursor=pointer]
+        - generic [ref=f3e53]:
+          - link "Relatórios" [ref=f3e54] [cursor=pointer]:
+            - /url: /dre
+          - link "Histórico DRE" [ref=f3e59] [cursor=pointer]:
+            - /url: /dre/historico
+          - link "Fluxo de caixa" [ref=f3e63] [cursor=pointer]:
+            - /url: /fluxo-de-caixa
+          - link "Analytics" [ref=f3e68] [cursor=pointer]:
+            - /url: /analytics
+          - link "Alertas" [ref=f3e72] [cursor=pointer]:
+            - /url: /alertas
+      - generic [ref=f3e77]:
+        - button "Configuração" [expanded] [ref=f3e78] [cursor=pointer]
+        - link "Configurações" [ref=f3e83] [cursor=pointer]:
+          - /url: /configuracoes
+    - generic [ref=f3e88]:
+      - generic [ref=f3e89]:
+        - img "Paris 6 Bistrô" [ref=f3e90]
+        - generic [ref=f3e91]:
+          - strong [ref=f3e92]: Grupo Paris 6
+          - paragraph [ref=f3e93]: 6 empresas · Corporativo
+      - button "Sair" [ref=f3e94] [cursor=pointer]
+  - generic [ref=f3e98]:
+    - banner [ref=f3e99]:
+      - generic [ref=f3e100]:
+        - generic [ref=f3e101]:
+          - combobox "Empresa" [ref=f3e103]:
+            - option "Todas as empresas" [selected]
+            - option "Paris 6 Classique (Matriz 24h)"
+            - option "Paris 6 Vaudeville"
+            - option "Paris 6 (Aeroporto de Guarulhos)"
+            - option "Paris 6 Petit (Shopping Anália Franco)"
+            - option "Paris 6 Petit (Shopping Cidade São Paulo)"
+            - option "Paris 6 Grande SP"
+          - combobox "Filial" [ref=f3e105]:
+            - option "Todas as filiais" [selected]
+            - option "Paris 6 Classique (Matriz 24h)"
+            - option "Paris 6 Vaudeville"
+            - option "Paris 6 (Aeroporto de Guarulhos)"
+            - option "Paris 6 Petit (Shopping Anália Franco)"
+            - option "Paris 6 Petit (Shopping Cidade São Paulo)"
+            - option "Paris 6 Grande SP"
+          - combobox "Período" [ref=f3e107]:
+            - option "janeiro de 2026"
+            - option "fevereiro de 2026"
+            - option "março de 2026"
+            - option "abril de 2026"
+            - option "maio de 2026"
+            - option "junho de 2026"
+            - option "julho de 2026"
+            - option "agosto de 2026"
+            - option "setembro de 2026"
+            - option "outubro de 2026" [selected]
+            - option "novembro de 2026"
+            - option "dezembro de 2026"
+        - generic [ref=f3e108]:
+          - button "Idioma" [ref=f3e109] [cursor=pointer]: PT
+          - button "Usar tema escuro" [ref=f3e110] [cursor=pointer]
+          - button "Módulos" [ref=f3e114] [cursor=pointer]
+          - button "Conversas" [ref=f3e120] [cursor=pointer]:
+            - generic [ref=f3e162]: "6"
+          - button "Notificações" [ref=f3e124] [cursor=pointer]
+          - button "Ajuda" [ref=f3e128] [cursor=pointer]
+          - button "Carlos Silva Carlos" [ref=f3e133] [cursor=pointer]:
+            - img "Carlos Silva" [ref=f3e134]
+            - generic [ref=f3e135]: Carlos
+    - main [ref=f3e136]:
+      - generic [ref=f3e325]:
+        - generic [ref=f3e326]:
+          - generic [ref=f3e327]:
+            - generic [ref=f3e328]:
+              - paragraph [ref=f3e329]: Operação
+              - heading "Operações" [level=1] [ref=f3e330]
+              - paragraph [ref=f3e331]: Lançamentos de recebimento e pagamento nas contas bancárias. Valores positivos; o tipo define entrada ou saída.
+            - button "Nova operação" [ref=f3e334] [cursor=pointer]
+          - generic [ref=f3e336]:
+            - paragraph [ref=f3e338]: Filtros
+            - generic [ref=f3e339]:
+              - textbox "Buscar contraparte ou categoria" [ref=f3e340]
+              - combobox "Tipo" [ref=f3e341]:
+                - option "Tipo"
+                - option "Recebimento" [selected]
+                - option "Pagamento"
+              - combobox "Instituição" [ref=f3e342]:
+                - option "Instituição" [selected]
+                - option "XP"
+                - option "BTG Pactual"
+                - option "Itaú"
+                - option "Bradesco"
+                - option "Santander"
+              - combobox "Conta" [ref=f3e343]:
+                - option "Conta" [selected]
+                - option "XP 889210-3"
+                - option "BTG Pactual 77210-8"
+                - option "Itaú 22841-0"
+                - option "Bradesco 0045821-7"
+                - option "Itaú 33012-4"
+                - option "Santander 13002541-9"
+                - option "Itaú 0099999-9"
+                - option "Itaú 12345-6"
+              - combobox "Categoria" [ref=f3e344]:
+                - option "Categoria" [selected]
+                - option "Alimentos"
+                - option "Aluguel e ocupação"
+                - option "Aplicações financeiras"
+                - option "Energia"
+                - option "Folha e encargos"
+                - option "Serviços"
+                - option "Tarifas bancárias"
+                - option "Vendas delivery"
+                - option "Vendas no salão"
+        - generic [ref=f3e345]:
+          - table [ref=f3e347]:
+            - rowgroup [ref=f3e348]:
+              - row [ref=f3e349]:
+                - columnheader "Data" [ref=f3e350]
+                - columnheader "Contraparte" [ref=f3e351]
+                - columnheader "Categoria" [ref=f3e352]
+                - columnheader "Instituição/conta" [ref=f3e353]
+                - columnheader "Tipo" [ref=f3e354]
+                - columnheader "Valor" [ref=f3e355]
+                - columnheader "Ações" [ref=f3e356]
+            - rowgroup [ref=f3e363]:
+              - row [ref=f3e408] [cursor=pointer]:
+                - cell "29/10/2026 14:40" [ref=f3e409]
+                - cell [ref=f3e410]:
+                  - link "XP Investimentos" [ref=f3e411]:
+                    - /url: /operacoes/423
+                - cell "Aplicações financeiras" [ref=f3e412]
+                - cell "XP XP 889210-3" [ref=f3e413]:
+                  - generic [ref=f3e414]:
+                    - img "XP" [ref=f3e415]
+                    - generic [ref=f3e416]: XP 889210-3
+                - cell "Recebimento" [ref=f3e417]
+                - cell "R$ 3.200,00" [ref=f3e419]
+                - cell [ref=f3e420]:
+                  - generic [ref=f3e421]:
+                    - button "Editar" [ref=f3e422]
+                    - button "Excluir" [ref=f3e426]
+              - row [ref=f3e452] [cursor=pointer]:
+                - cell "29/10/2026 09:20" [ref=f3e453]
+                - cell [ref=f3e454]:
+                  - link "Paris 6 Classique (Matriz 24h)" [ref=f3e455]:
+                    - /url: /operacoes/421
+                - cell "Vendas no salão" [ref=f3e456]
+                - cell "Itaú Itaú 12345-6" [ref=f3e457]:
+                  - generic [ref=f3e458]:
+                    - img "Itaú" [ref=f3e459]
+                    - generic [ref=f3e460]: Itaú 12345-6
+                - cell "Recebimento" [ref=f3e461]
+                - cell "R$ 8.500,00" [ref=f3e463]
+                - cell [ref=f3e464]:
+                  - generic [ref=f3e465]:
+                    - button "Editar" [ref=f3e466]
+                    - button "Excluir" [ref=f3e470]
+              - row [ref=f3e474] [cursor=pointer]:
+                - cell "28/10/2026 13:45" [ref=f3e475]
+                - cell [ref=f3e476]:
+                  - link "Reserva OpenTable" [ref=f3e477]:
+                    - /url: /operacoes/432
+                - cell "—" [ref=f3e478]
+                - cell "Itaú Itaú 22841-0" [ref=f3e479]:
+                  - generic [ref=f3e480]:
+                    - img "Itaú" [ref=f3e481]
+                    - generic [ref=f3e482]: Itaú 22841-0
+                - cell "Recebimento" [ref=f3e483]
+                - cell "R$ 1.560,00" [ref=f3e485]
+                - cell [ref=f3e486]:
+                  - generic [ref=f3e487]:
+                    - button "Editar" [ref=f3e488]
+                    - button "Excluir" [ref=f3e492]
+              - row [ref=f3e628] [cursor=pointer]:
+                - cell "21/10/2026 19:00" [ref=f3e629]
+                - cell [ref=f3e630]:
+                  - link "Evento corporativo Haddock Lobo" [ref=f3e631]:
+                    - /url: /operacoes/431
+                - cell "—" [ref=f3e632]
+                - cell "Itaú Itaú 12345-6" [ref=f3e633]:
+                  - generic [ref=f3e634]:
+                    - img "Itaú" [ref=f3e635]
+                    - generic [ref=f3e636]: Itaú 12345-6
+                - cell "Recebimento" [ref=f3e637]
+                - cell "R$ 4.200,00" [ref=f3e639]
+                - cell [ref=f3e640]:
+                  - generic [ref=f3e641]:
+                    - button "Editar" [ref=f3e642]
+                    - button "Excluir" [ref=f3e646]
+              - row [ref=f3e650] [cursor=pointer]:
+                - cell "20/10/2026 09:05" [ref=f3e651]
+                - cell [ref=f3e652]:
+                  - link "Paris 6 Classique (Matriz 24h)" [ref=f3e653]:
+                    - /url: /operacoes/388
+                - cell "Serviços" [ref=f3e654]
+                - cell "Itaú Itaú 12345-6" [ref=f3e655]:
+                  - generic [ref=f3e656]:
+                    - img "Itaú" [ref=f3e657]
+                    - generic [ref=f3e658]: Itaú 12345-6
+                - cell "Recebimento" [ref=f3e659]
+                - cell "R$ 9.540,00" [ref=f3e661]
+                - cell [ref=f3e662]:
+                  - generic [ref=f3e663]:
+                    - button "Editar" [ref=f3e664]
+                    - button "Excluir" [ref=f3e668]
+              - row [ref=f3e672] [cursor=pointer]:
+                - cell "20/10/2026 09:05" [ref=f3e673]
+                - cell [ref=f3e674]:
+                  - link "Paris 6 Classique (Matriz 24h)" [ref=f3e675]:
+                    - /url: /operacoes/402
+                - cell "Serviços" [ref=f3e676]
+                - cell "BTG Pactual BTG Pactual 77210-8" [ref=f3e677]:
+                  - generic [ref=f3e678]:
+                    - img "BTG Pactual" [ref=f3e679]
+                    - generic [ref=f3e680]: BTG Pactual 77210-8
+                - cell "Recebimento" [ref=f3e681]
+                - cell "R$ 2.700,00" [ref=f3e683]
+                - cell [ref=f3e684]:
+                  - generic [ref=f3e685]:
+                    - button "Editar" [ref=f3e686]
+                    - button "Excluir" [ref=f3e690]
+              - row [ref=f3e694] [cursor=pointer]:
+                - cell "20/10/2026 09:05" [ref=f3e695]
+                - cell [ref=f3e696]:
+                  - link "Paris 6 Vaudeville" [ref=f3e697]:
+                    - /url: /operacoes/416
+                - cell "Serviços" [ref=f3e698]
+                - cell "Bradesco Bradesco 0045821-7" [ref=f3e699]:
+                  - generic [ref=f3e700]:
+                    - img "Bradesco" [ref=f3e701]
+                    - generic [ref=f3e702]: Bradesco 0045821-7
+                - cell "Recebimento" [ref=f3e703]
+                - cell "R$ 1.740,00" [ref=f3e705]
+                - cell [ref=f3e706]:
+                  - generic [ref=f3e707]:
+                    - button "Editar" [ref=f3e708]
+                    - button "Excluir" [ref=f3e712]
+              - row [ref=f3e716] [cursor=pointer]:
+                - cell "20/10/2026 09:05" [ref=f3e717]
+                - cell [ref=f3e718]:
+                  - link "Paris 6 Classique (Matriz 24h)" [ref=f3e719]:
+                    - /url: /operacoes/395
+                - cell "Serviços" [ref=f3e720]
+                - cell "XP XP 889210-3" [ref=f3e721]:
+                  - generic [ref=f3e722]:
+                    - img "XP" [ref=f3e723]
+                    - generic [ref=f3e724]: XP 889210-3
+                - cell "Recebimento" [ref=f3e725]
+                - cell "R$ 3.960,00" [ref=f3e727]
+                - cell [ref=f3e728]:
+                  - generic [ref=f3e729]:
+                    - button "Editar" [ref=f3e730]
+                    - button "Excluir" [ref=f3e734]
+              - row [ref=f3e738] [cursor=pointer]:
+                - cell "20/10/2026 09:05" [ref=f3e739]
+                - cell [ref=f3e740]:
+                  - link "Paris 6 Vaudeville" [ref=f3e741]:
+                    - /url: /operacoes/409
+                - cell "Serviços" [ref=f3e742]
+                - cell "Itaú Itaú 22841-0" [ref=f3e743]:
+                  - generic [ref=f3e744]:
+                    - img "Itaú" [ref=f3e745]
+                    - generic [ref=f3e746]: Itaú 22841-0
+                - cell "Recebimento" [ref=f3e747]
+                - cell "R$ 3.330,00" [ref=f3e749]
+                - cell [ref=f3e750]:
+                  - generic [ref=f3e751]:
+                    - button "Editar" [ref=f3e752]
+                    - button "Excluir" [ref=f3e756]
+              - row [ref=f3e870] [cursor=pointer]:
+                - cell "12/10/2026 18:40" [ref=f3e871]
+                - cell [ref=f3e872]:
+                  - link "Paris 6 Classique (Matriz 24h)" [ref=f3e873]:
+                    - /url: /operacoes/401
+                - cell "Vendas delivery" [ref=f3e874]
+                - cell "BTG Pactual BTG Pactual 77210-8" [ref=f3e875]:
+                  - generic [ref=f3e876]:
+                    - img "BTG Pactual" [ref=f3e877]
+                    - generic [ref=f3e878]: BTG Pactual 77210-8
+                - cell "Recebimento" [ref=f3e879]
+                - cell "R$ 5.400,00" [ref=f3e881]
+                - cell [ref=f3e882]:
+                  - generic [ref=f3e883]:
+                    - button "Editar" [ref=f3e884]
+                    - button "Excluir" [ref=f3e888]
+              - row [ref=f3e892] [cursor=pointer]:
+                - cell "12/10/2026 18:40" [ref=f3e893]
+                - cell [ref=f3e894]:
+                  - link "Paris 6 Vaudeville" [ref=f3e895]:
+                    - /url: /operacoes/408
+                - cell "Vendas delivery" [ref=f3e896]
+                - cell "Itaú Itaú 22841-0" [ref=f3e897]:
+                  - generic [ref=f3e898]:
+                    - img "Itaú" [ref=f3e899]
+                    - generic [ref=f3e900]: Itaú 22841-0
+                - cell "Recebimento" [ref=f3e901]
+                - cell "R$ 6.660,00" [ref=f3e903]
+                - cell [ref=f3e904]:
+                  - generic [ref=f3e905]:
+                    - button "Editar" [ref=f3e906]
+                    - button "Excluir" [ref=f3e910]
+              - row [ref=f3e914] [cursor=pointer]:
+                - cell "12/10/2026 18:40" [ref=f3e915]
+                - cell [ref=f3e916]:
+                  - link "Paris 6 Vaudeville" [ref=f3e917]:
+                    - /url: /operacoes/415
+                - cell "Vendas delivery" [ref=f3e918]
+                - cell "Bradesco Bradesco 0045821-7" [ref=f3e919]:
+                  - generic [ref=f3e920]:
+                    - img "Bradesco" [ref=f3e921]
+                    - generic [ref=f3e922]: Bradesco 0045821-7
+                - cell "Recebimento" [ref=f3e923]
+                - cell "R$ 3.480,00" [ref=f3e925]
+                - cell [ref=f3e926]:
+                  - generic [ref=f3e927]:
+                    - button "Editar" [ref=f3e928]
+                    - button "Excluir" [ref=f3e932]
+              - row [ref=f3e936] [cursor=pointer]:
+                - cell "12/10/2026 18:40" [ref=f3e937]
+                - cell [ref=f3e938]:
+                  - link "Paris 6 Classique (Matriz 24h)" [ref=f3e939]:
+                    - /url: /operacoes/394
+                - cell "Vendas delivery" [ref=f3e940]
+                - cell "XP XP 889210-3" [ref=f3e941]:
+                  - generic [ref=f3e942]:
+                    - img "XP" [ref=f3e943]
+                    - generic [ref=f3e944]: XP 889210-3
+                - cell "Recebimento" [ref=f3e945]
+                - cell "R$ 7.920,00" [ref=f3e947]
+                - cell [ref=f3e948]:
+                  - generic [ref=f3e949]:
+                    - button "Editar" [ref=f3e950]
+                    - button "Excluir" [ref=f3e954]
+              - row [ref=f3e958] [cursor=pointer]:
+                - cell "12/10/2026 18:40" [ref=f3e959]
+                - cell [ref=f3e960]:
+                  - link "Paris 6 Classique (Matriz 24h)" [ref=f3e961]:
+                    - /url: /operacoes/387
+                - cell "Vendas delivery" [ref=f3e962]
+                - cell "Itaú Itaú 12345-6" [ref=f3e963]:
+                  - generic [ref=f3e964]:
+                    - img "Itaú" [ref=f3e965]
+                    - generic [ref=f3e966]: Itaú 12345-6
+                - cell "Recebimento" [ref=f3e967]
+                - cell "R$ 19.080,00" [ref=f3e969]
+                - cell [ref=f3e970]:
+                  - generic [ref=f3e971]:
+                    - button "Editar" [ref=f3e972]
+                    - button "Excluir" [ref=f3e976]
+              - row [ref=f3e1200] [cursor=pointer]:
+                - cell "05/10/2026 10:15" [ref=f3e1201]
+                - cell [ref=f3e1202]:
+                  - link "Paris 6 Classique (Matriz 24h)" [ref=f3e1203]:
+                    - /url: /operacoes/400
+                - cell "Vendas no salão" [ref=f3e1204]
+                - cell "BTG Pactual BTG Pactual 77210-8" [ref=f3e1205]:
+                  - generic [ref=f3e1206]:
+                    - img "BTG Pactual" [ref=f3e1207]
+                    - generic [ref=f3e1208]: BTG Pactual 77210-8
+                - cell "Recebimento" [ref=f3e1209]
+                - cell "R$ 9.900,00" [ref=f3e1211]
+                - cell [ref=f3e1212]:
+                  - generic [ref=f3e1213]:
+                    - button "Editar" [ref=f3e1214]
+                    - button "Excluir" [ref=f3e1218]
+              - row [ref=f3e1222] [cursor=pointer]:
+                - cell "05/10/2026 10:15" [ref=f3e1223]
+                - cell [ref=f3e1224]:
+                  - link "Paris 6 Vaudeville" [ref=f3e1225]:
+                    - /url: /operacoes/407
+                - cell "Vendas no salão" [ref=f3e1226]
+                - cell "Itaú Itaú 22841-0" [ref=f3e1227]:
+                  - generic [ref=f3e1228]:
+                    - img "Itaú" [ref=f3e1229]
+                    - generic [ref=f3e1230]: Itaú 22841-0
+                - cell "Recebimento" [ref=f3e1231]
+                - cell "R$ 12.210,00" [ref=f3e1233]
+                - cell [ref=f3e1234]:
+                  - generic [ref=f3e1235]:
+                    - button "Editar" [ref=f3e1236]
+                    - button "Excluir" [ref=f3e1240]
+              - row [ref=f3e1244] [cursor=pointer]:
+                - cell "05/10/2026 10:15" [ref=f3e1245]
+                - cell [ref=f3e1246]:
+                  - link "Paris 6 Classique (Matriz 24h)" [ref=f3e1247]:
+                    - /url: /operacoes/386
+                - cell "Vendas no salão" [ref=f3e1248]
+                - cell "Itaú Itaú 12345-6" [ref=f3e1249]:
+                  - generic [ref=f3e1250]:
+                    - img "Itaú" [ref=f3e1251]
+                    - generic [ref=f3e1252]: Itaú 12345-6
+                - cell "Recebimento" [ref=f3e1253]
+                - cell "R$ 34.980,00" [ref=f3e1255]
+                - cell [ref=f3e1256]:
+                  - generic [ref=f3e1257]:
+                    - button "Editar" [ref=f3e1258]
+                    - button "Excluir" [ref=f3e1262]
+              - row [ref=f3e1266] [cursor=pointer]:
+                - cell "05/10/2026 10:15" [ref=f3e1267]
+                - cell [ref=f3e1268]:
+                  - link "Paris 6 Vaudeville" [ref=f3e1269]:
+                    - /url: /operacoes/414
+                - cell "Vendas no salão" [ref=f3e1270]
+                - cell "Bradesco Bradesco 0045821-7" [ref=f3e1271]:
+                  - generic [ref=f3e1272]:
+                    - img "Bradesco" [ref=f3e1273]
+                    - generic [ref=f3e1274]: Bradesco 0045821-7
+                - cell "Recebimento" [ref=f3e1275]
+                - cell "R$ 6.380,00" [ref=f3e1277]
+                - cell [ref=f3e1278]:
+                  - generic [ref=f3e1279]:
+                    - button "Editar" [ref=f3e1280]
+                    - button "Excluir" [ref=f3e1284]
+              - row [ref=f3e1288] [cursor=pointer]:
+                - cell "05/10/2026 10:15" [ref=f3e1289]
+                - cell [ref=f3e1290]:
+                  - link "Paris 6 Classique (Matriz 24h)" [ref=f3e1291]:
+                    - /url: /operacoes/393
+                - cell "Vendas no salão" [ref=f3e1292]
+                - cell "XP XP 889210-3" [ref=f3e1293]:
+                  - generic [ref=f3e1294]:
+                    - img "XP" [ref=f3e1295]
+                    - generic [ref=f3e1296]: XP 889210-3
+                - cell "Recebimento" [ref=f3e1297]
+                - cell "R$ 14.520,00" [ref=f3e1299]
+                - cell [ref=f3e1300]:
+                  - generic [ref=f3e1301]:
+                    - button "Editar" [ref=f3e1302]
+                    - button "Excluir" [ref=f3e1306]
+          - generic [ref=f3e361]: Exibindo 19 lançamentos
+  - button "Abrir assistente de IA" [ref=f3e158] [cursor=pointer]
