@@ -1,0 +1,3 @@
+nome;cidade;obs
+Carlos;Sao Paulo;sem data nem valor
+Ana;Sao Paulo;o parser deve avisar

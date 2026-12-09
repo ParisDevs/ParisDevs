@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extrato conta="12345-6" banco="341">
+  <lancamento>
+    <data>2026-11-06</data>
+    <descricao>Vendas delivery</descricao>
+    <contraparte>iFood</contraparte>
+    <documento>IF-901</documento>
+    <valor>5610.00</valor>
+    <id>QA-XML-001</id>
+  </lancamento>
+  <lancamento>
+    <data>2026-11-14</data>
+    <descricao>Transferencia entre contas</descricao>
+    <contraparte>Paris 6 Vaudeville</contraparte>
+    <documento>TED-12</documento>
+    <valor>-2000.00</valor>
+    <id>QA-XML-002</id>
+  </lancamento>
+  <lancamento>
+    <data>2026-11-22</data>
+    <descricao>Servicos</descricao>
+    <contraparte>Eventos</contraparte>
+    <documento>OS-3</documento>
+    <valor>1875.50</valor>
+    <id>QA-XML-003</id>
+  </lancamento>
+</extrato>

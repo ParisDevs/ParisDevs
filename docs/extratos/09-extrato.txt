@@ -1,0 +1,6 @@
+Extrato Itaú 12345-6 — novembro 2026
+2026-11-04  Vendas no salao                         8900,00
+2026-11-09  Folha de pagamento                     -11165,00
+08/11/2026  Aluguel e ocupacao                      -4785,00
+linha sem valor nem data, deve ser ignorada
+20261118 Concessionaria Energia                     -3190.00

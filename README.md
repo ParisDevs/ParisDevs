@@ -84,7 +84,7 @@ Credencial de provedor e chave de IA: só `ADMINISTRADOR`. Sincronizar extrato: 
 | Paris 6 Petit (Shopping Cidade São Paulo) | Av. Paulista, 1230 – Bela Vista, São Paulo – SP | `77888999000163` |
 | Paris 6 Grande SP | Rua José Versolato, 111 – São Bernardo do Campo – SP | `15678912000104` |
 
-Contas de seed: Itaú, XP, BTG Pactual, Bradesco e Santander (uma inativa). Operações de **nov/2025 a out/2026**.
+Contas de seed: Itaú, XP, BTG Pactual, Bradesco e Santander (uma inativa). Operações de **nov/2025 a out/2026** e **dezembro/2026** (mês corrente do dashboard). Snapshots de DRE em `dre_diario`: outubro/2026 e D-1 **08/12/2026** (Classique e Vaudeville).
 
 ---
 
@@ -93,13 +93,13 @@ Contas de seed: Itaú, XP, BTG Pactual, Bradesco e Santander (uma inativa). Oper
 | Pasta | Papel |
 |---|---|
 | [`frontend/`](frontend/) | Website React (JSX MVVM). Consome a API nas telas listadas abaixo. |
-| [`backend/`](backend/) | API Spring Boot + PostgreSQL + JWT + BCrypt + Swagger. |
+| [`backend/backend/`](backend/backend/) | API Spring Boot + PostgreSQL + JWT + BCrypt + Swagger. |
 | [`wiki/`](wiki/) | Wiki: produto, uso, rotas, frontend, backend, domínio. |
 | [`docs/`](docs/) | Especificação, design brief, integrações bancárias e checklist de segurança. |
 
 ### Ligado à API
 
-Login, dashboard, operações, extratos (sobre `operacao`), conciliação, usuários, perfil (foto), organização (filiais), contas bancárias, **DRE diária (D-1) + histórico**, conexões bancárias (Itaú, Pluggy, XP), assistente e equipe (conversas, eventos, checklist).
+Login, dashboard, operações, extratos (lista sobre `operacao`; OFX oficial em `POST /extratos/previa` e `POST /extratos/importar`), conciliação, usuários, perfil (foto), organização (filiais), contas bancárias, **DRE diária (D-1) + histórico**, conexões bancárias (Itaú, Pluggy, XP), assistente e equipe (colegas, conversas, eventos, checklist).
 
 ### Ainda local (fixtures / `localStorage`)
 
@@ -115,30 +115,34 @@ Os dois processos precisam estar no ar: PostgreSQL, API (`:8080`) e Vite (`:5173
 
 ### 1. PostgreSQL
 
-Crie o banco **`PARIS_DEVS`** e o usuário **`springuser`** / senha **`spring`** (os mesmos defaults de `backend/src/main/resources/application.properties`). Em outro ambiente, sobrescreva com `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` e `SPRING_DATASOURCE_PASSWORD`.
+Crie o banco **`PARIS_DEVS`** e o usuário **`springuser`** / senha **`spring`** (os mesmos defaults de `backend/backend/src/main/resources/application.properties`). Em outro ambiente, sobrescreva com `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` e `SPRING_DATASOURCE_PASSWORD`.
 
-O Hibernate usa `ddl-auto=update` e **não executa** `schema.sql` nem `data.sql`. Sem o seed, a API sobe com tabelas vazias e o login falha.
+O Hibernate usa `ddl-auto=update`. `spring.sql.init.mode=never`: a API **não executa** `schema.sql` nem `data.sql` na subida (um banco já populado quebraria no `INSERT` duplicado). Sem o seed, as tabelas sobem vazias e o login falha.
 
 Na primeira vez (ou depois de dropar o banco), rode no Postgres, nesta ordem:
 
-1. [`backend/src/main/resources/schema.sql`](backend/src/main/resources/schema.sql)
-2. [`backend/src/main/resources/data.sql`](backend/src/main/resources/data.sql)
+1. [`backend/backend/src/main/resources/schema.sql`](backend/backend/src/main/resources/schema.sql)
+2. [`backend/backend/src/main/resources/data.sql`](backend/backend/src/main/resources/data.sql)
+
+`tipo_operacao` no seed é texto (`RECEBIMENTO` / `PAGAMENTO`), alinhado ao `CHECK` do schema — não use ordinal 0/1.
 
 ### 2. Backend (API)
 
-Requisito: **Java 21**. Maven Wrapper incluso.
+Requisito: **Java 21**. Maven Wrapper incluso. Código e POM em **`backend/backend/`**.
 
 ```bash
-cd backend
+cd backend/backend
 ./mvnw spring-boot:run
 ```
 
 Windows:
 
 ```bash
-cd backend
+cd backend/backend
 mvnw.cmd spring-boot:run
 ```
+
+`.\run-api.ps1` no mesmo diretório também sobe a API.
 
 API em `http://localhost:8080`. Swagger em `http://localhost:8080/swagger-ui.html` (Authorize com Bearer).
 
@@ -169,7 +173,7 @@ npm install
 npm run dev
 ```
 
-Abre em `http://localhost:5173` (ou a próxima porta livre, por exemplo `5174`). Com `VITE_API_URL` vazio, o Vite faz proxy de `/usuarios`, `/filiais`, `/contasBancarias`, `/operacoes`, `/dashboard/kpis`, `/dre`, `/assistente`, `/conexoes` e `/equipe` para `:8080`.
+Abre em `http://localhost:5173` (ou a próxima porta livre, por exemplo `5174`). Com `VITE_API_URL` vazio, o Vite faz proxy de `/usuarios`, `/filiais`, `/contasBancarias`, `/operacoes`, `/extratos`, `/dashboard/kpis`, `/dre`, `/assistente`, `/conexoes` e `/equipe` para `:8080`.
 
 | Comando | Efeito |
 |---|---|
@@ -215,7 +219,7 @@ Sessão: `pd.usuario` e `pd.token` no `localStorage`. Token vale 8 horas (`APP_J
 
 ## Recorte, período e atalhos
 
-- **Topbar:** grupo ou filial e mês (`YYYY-MM`). O recorte vale para dashboard, operações, conciliação e contas. A DRE diária **ignora o mês** da topbar (usa D-1 em `America/Sao_Paulo`) e só recorta as linhas pela empresa/filial.
+- **Topbar:** grupo ou filial e mês (`YYYY-MM`). O recorte vale para dashboard, operações, conciliação e contas. Dezembro/2026 no seed preenche o mês corrente do dashboard. A DRE diária **ignora o mês** da topbar (usa D-1 em `America/Sao_Paulo`) e só recorta as linhas pela empresa/filial. Se existir snapshot em `dre_diario` para essa data, o GET devolve o snapshot (não recalcula sozinho); `POST /dre/gerar` atualiza.
 - **Tema:** ícone sol/lua na topbar (e em Preferências). Claro = sage/floresta; escuro = preto. A escolha fica em `pd.config` neste navegador.
 - **Menu:** Operação (dashboard, operações, conexões, extratos, conciliação), Análise (Relatórios, Histórico DRE, fluxo, analytics, alertas), Configuração. A lista rola; **Sair** e o Grupo Paris 6 ficam no rodapé. Equipe abre pelo atalho do shell.
 - **Sair:** confirma e encerra a sessão.
@@ -248,8 +252,8 @@ Rotas públicas não exigem sessão. As demais passam por `ProtectedRoute` (usu�
 | `/operacoes` | Lançamentos (CRUD) | API |
 | `/conciliacao` | Conciliação sobre `operacao` | API |
 | `/conexoes` | Itaú, Pluggy e XP | API |
-| `/extratos` · `/extratos/importar` · `/extratos/:id` | Movimentações | API (`operacao`) |
-| `/equipe` · `/equipe/:id` | Conversas, agenda e checklist | API |
+| `/extratos` · `/extratos/importar` · `/extratos/:id` | Lista e detalhe sobre `operacao`; importar OFX no servidor (prévia + gravar) ou CSV/QFX/TXT no navegador | API |
+| `/equipe` · `/equipe/:id` | Colegas, conversas, agenda e checklist | API |
 | `/configuracoes/usuarios` | Cadastro de usuários | API |
 | `/configuracoes/organizacao` | Empresas / filiais | API |
 | `/configuracoes/contas` | Cadastro de contas bancárias | API |
@@ -279,15 +283,15 @@ Mapa completo: [wiki/Rotas.md](wiki/Rotas.md).
 
 ## Regras de domínio
 
-Regras de produto em `frontend/src/models/domain/` e `backend/src/main/java/com/parisdevs/api/domain/`. Persistência e contrato HTTP em `backend/` e `frontend/src/models/api/`.
+Regras de produto em `frontend/src/models/domain/` e `backend/backend/src/main/java/com/parisdevs/api/domain/`. Persistência e contrato HTTP em `backend/backend/` e `frontend/src/models/api/`.
 
 - **Caixa / extrato:** o que entrou ou saiu na conta, na data bancária. Dashboard, extrato e DRE leem o PostgreSQL; a tela não consulta o banco na hora.
 - **Saldo:** lançamento manual e importação ajustam `conta.saldo`. Itaú e Pluggy gravam o snapshot do provedor na sincronização e o lançamento novo não mexe nesse saldo. XP não tem GET: saldo e movimento continuam os já cadastrados.
 - **Uma origem ativa por conta.** A mesma conta não sincroniza Itaú e Pluggy ao mesmo tempo.
-- **DRE gerencial diária:** acumulado do mês civil até D-1. `receita_total` = recebimentos; `receita_liquida` = × 0,87; mercadorias = pagamentos cuja categoria casa com `DreRegras`; resultado = líquida − todos os pagamentos. Snapshot em `dre_diario` (`UNIQUE` data + filial). GET usa snapshot se existir; senão calcula ao vivo e não grava. POST `/dre/gerar` faz UPSERT.
+- **DRE gerencial diária:** acumulado do mês civil até D-1 (`America/Sao_Paulo`). `receita_total` = recebimentos; `receita_liquida` = × 0,87; mercadorias = pagamentos cuja categoria casa com `DreRegras`; resultado = líquida − todos os pagamentos. Snapshot em `dre_diario` (`UNIQUE` data + filial). GET usa snapshot se existir; senão calcula ao vivo e não grava. POST `/dre/gerar` faz UPSERT. Seed: outubro/2026 e **08/12/2026**.
 - Transferência interna, aplicação e resgate **não** entram como receita ou despesa.
 - Conta inativa **não** entra no saldo consolidado como zero.
-- Operação: `valor` sempre positivo; `tipoOperacao` `RECEBIMENTO` ou `PAGAMENTO` (no banco, ordinal 0/1). Origem: `MANUAL`, `IMPORTACAO`, `ITAU`, `XP`, `PLUGGY`.
+- Operação: `valor` sempre positivo; `tipoOperacao` `RECEBIMENTO` ou `PAGAMENTO` **como texto** no banco (`VARCHAR`, não ordinal 0/1). Origem: `MANUAL`, `IMPORTACAO`, `ITAU`, `XP`, `PLUGGY`.
 - Conciliação deste slice: categoria da operação; sem tabela extra e sem matching de documento.
 
 Texto integral: especificação, seções 10–23 · [wiki/Dominio-e-regras.md](wiki/Dominio-e-regras.md) · [manual de integrações](docs/manual-integracoes-bancarias.md).
@@ -336,7 +340,7 @@ README técnico: [`frontend/README.md`](frontend/README.md).
 
 ## Backend
 
-Pasta [`backend/`](backend/). **Spring Boot** 4.1.1, **Java 21**, JPA, Bean Validation, PostgreSQL, springdoc-openapi 3.1.0, jjwt 0.12.6, `spring-security-crypto` (BCrypt). Sem `spring-boot-starter-security`.
+Pasta [`backend/backend/`](backend/backend/). **Spring Boot** 4.1.1, **Java 21**, JPA, Bean Validation, PostgreSQL, springdoc-openapi 3.1.0, jjwt 0.12.6, `spring-security-crypto` (BCrypt). Sem `spring-boot-starter-security`.
 
 Pacote: `com.parisdevs.api`.
 
@@ -349,12 +353,13 @@ Pacote: `com.parisdevs.api`.
 | Operações | `/operacoes` | CRUD |
 | Dashboard | `GET /dashboard/kpis` | KPIs do recorte (`inicio`, `fim`) |
 | DRE | `/dre` · `/dre/historico` · `POST /dre/gerar` | Diária D-1 e snapshots |
+| Extratos OFX | `POST /extratos/previa` · `POST /extratos/importar` | Só `.ofx`, máx. 5 MB; prévia não grava |
 | Conexões | `/conexoes` | Listar, criar, sincronizar, credencial, Pluggy |
 | Assistente | `/assistente/status` · `/assistente/chat` · `PUT /assistente/credencial` | OpenAI, Claude ou Gemini |
-| Equipe | `/equipe` | Conversas, mensagens, eventos, checklist |
+| Equipe | `/equipe` | `GET /equipe/pessoas`, conversas, mensagens, eventos, checklist |
 | Swagger | `/swagger-ui.html` | OpenAPI; desligado no profile `prod` |
 
-Rota pública da API: `POST /usuarios/login` e, em desenvolvimento, Swagger. O restante exige JWT. CORS libera as origens de `APP_CORS_ALLOWED_ORIGINS` (default `http://localhost:5173` e `5174`).
+Rotas públicas da API: `POST /usuarios/login`, `POST /usuarios/recuperar-senha` e, em desenvolvimento, Swagger. O restante exige JWT. CORS libera as origens de `APP_CORS_ALLOWED_ORIGINS` (default `http://localhost:5173` e `5174`).
 
 Camadas: `controller` → `service` → `repository`, com `dto`, `mapper`, `entity`, `enums` e exceções de domínio. Filtros: `JwtAuthFilter`; em `prod`, `SecurityHeadersFilter` e `ProdSecurityGuard`.
 
@@ -381,6 +386,7 @@ Camadas: `controller` → `service` → `repository`, com `dto`, `mapper`, `enti
 | [docs/design-brief-paris-devs.md](docs/design-brief-paris-devs.md) | Personas, tokens, telas (Figma/Stitch) |
 | [docs/manual-integracoes-bancarias.md](docs/manual-integracoes-bancarias.md) | Itaú, Pluggy, XP e lançamento manual |
 | [docs/checklist-seguranca.md](docs/checklist-seguranca.md) | Variáveis, profile `prod`, segredos |
+| [docs/extratos/README.md](docs/extratos/README.md) | Arquivos de QA da importação OFX |
 | [frontend/README.md](frontend/README.md) | Arquitetura do website |
 
 ---
