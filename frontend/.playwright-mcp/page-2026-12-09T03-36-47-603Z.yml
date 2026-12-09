@@ -1,0 +1,132 @@
+- generic [ref=f7e3]:
+  - complementary [ref=f7e4]:
+    - generic [ref=f7e5]:
+      - link "PARIS DEVS Gestão financeira" [ref=f7e6] [cursor=pointer]:
+        - /url: /dashboard
+        - text: PARIS DEVS
+        - generic [ref=f7e7]: Gestão financeira
+      - button "Ocultar menu" [ref=f7e8] [cursor=pointer]
+    - navigation [ref=f7e12]:
+      - generic [ref=f7e13]:
+        - paragraph [ref=f7e14]: Operação
+        - generic [ref=f7e15]:
+          - link "Dashboard" [ref=f7e16] [cursor=pointer]:
+            - /url: /dashboard
+          - link "Operações" [ref=f7e23] [cursor=pointer]:
+            - /url: /operacoes
+          - link "Conexões bancárias" [ref=f7e29] [cursor=pointer]:
+            - /url: /conexoes
+          - link "Extratos" [ref=f7e33] [cursor=pointer]:
+            - /url: /extratos
+          - link "Conciliação" [ref=f7e37] [cursor=pointer]:
+            - /url: /conciliacao
+          - link "Classificação" [ref=f7e43] [cursor=pointer]:
+            - /url: /ia
+      - generic [ref=f7e48]:
+        - button "Análise" [expanded] [ref=f7e49] [cursor=pointer]
+        - generic [ref=f7e53]:
+          - link "Relatórios" [ref=f7e54] [cursor=pointer]:
+            - /url: /dre
+          - link "Histórico DRE" [ref=f7e59] [cursor=pointer]:
+            - /url: /dre/historico
+          - link "Fluxo de caixa" [ref=f7e63] [cursor=pointer]:
+            - /url: /fluxo-de-caixa
+          - link "Analytics" [ref=f7e68] [cursor=pointer]:
+            - /url: /analytics
+          - link "Alertas" [ref=f7e72] [cursor=pointer]:
+            - /url: /alertas
+      - generic [ref=f7e77]:
+        - button "Configuração" [expanded] [ref=f7e78] [cursor=pointer]
+        - link "Configurações" [ref=f7e83] [cursor=pointer]:
+          - /url: /configuracoes
+    - generic [ref=f7e88]:
+      - generic [ref=f7e89]:
+        - img "Paris 6 Bistrô" [ref=f7e90]
+        - generic [ref=f7e91]:
+          - strong [ref=f7e92]: Grupo Paris 6
+          - paragraph [ref=f7e93]: 6 empresas · Corporativo
+      - button "Sair" [ref=f7e94] [cursor=pointer]
+  - generic [ref=f7e98]:
+    - banner [ref=f7e99]:
+      - generic [ref=f7e100]:
+        - generic [ref=f7e101]:
+          - combobox "Empresa" [ref=f7e103]:
+            - option "Todas as empresas" [selected]
+            - option "Paris 6 Classique (Matriz 24h)"
+            - option "Paris 6 Vaudeville"
+            - option "Paris 6 (Aeroporto de Guarulhos)"
+            - option "Paris 6 Petit (Shopping Anália Franco)"
+            - option "Paris 6 Petit (Shopping Cidade São Paulo)"
+            - option "Paris 6 Grande SP"
+          - combobox "Filial" [ref=f7e105]:
+            - option "Todas as filiais" [selected]
+            - option "Paris 6 Classique (Matriz 24h)"
+            - option "Paris 6 Vaudeville"
+            - option "Paris 6 (Aeroporto de Guarulhos)"
+            - option "Paris 6 Petit (Shopping Anália Franco)"
+            - option "Paris 6 Petit (Shopping Cidade São Paulo)"
+            - option "Paris 6 Grande SP"
+          - combobox "Período" [ref=f7e107]:
+            - option "janeiro de 2026"
+            - option "fevereiro de 2026"
+            - option "março de 2026"
+            - option "abril de 2026"
+            - option "maio de 2026"
+            - option "junho de 2026"
+            - option "julho de 2026"
+            - option "agosto de 2026"
+            - option "setembro de 2026"
+            - option "outubro de 2026"
+            - option "novembro de 2026"
+            - option "dezembro de 2026" [selected]
+        - generic [ref=f7e108]:
+          - button "Idioma" [ref=f7e109] [cursor=pointer]: PT
+          - button "Usar tema escuro" [ref=f7e110] [cursor=pointer]
+          - button "Módulos" [ref=f7e114] [cursor=pointer]
+          - button "Conversas" [ref=f7e120] [cursor=pointer]:
+            - generic [ref=f7e162]: "6"
+          - button "Notificações" [ref=f7e124] [cursor=pointer]
+          - button "Ajuda" [ref=f7e128] [cursor=pointer]
+          - button "Carlos Silva Carlos" [ref=f7e133] [cursor=pointer]:
+            - img "Carlos Silva" [ref=f7e134]
+            - generic [ref=f7e135]: Carlos
+    - main [ref=f7e136]:
+      - generic [ref=f7e1334]:
+        - generic [ref=f7e1336]:
+          - generic [ref=f7e1337]:
+            - paragraph [ref=f7e1338]: Operação
+            - heading "Detalhe da operação" [level=1] [ref=f7e1339]
+          - generic [ref=f7e1342]:
+            - button "Editar" [ref=f7e1343] [cursor=pointer]
+            - button "Excluir" [active] [ref=f7e1344] [cursor=pointer]
+        - generic [ref=f7e1346]:
+          - generic [ref=f7e1347]:
+            - term [ref=f7e1348]: Contraparte
+            - definition [ref=f7e1349]: TESTE PLAYWRIGHT EDITADO
+          - generic [ref=f7e1350]:
+            - term [ref=f7e1351]: Categoria
+            - definition [ref=f7e1352]: Serviços
+          - generic [ref=f7e1353]:
+            - term [ref=f7e1354]: Tipo
+            - definition [ref=f7e1355]: Pagamento
+          - generic [ref=f7e1356]:
+            - term [ref=f7e1357]: Valor
+            - definition [ref=f7e1358]: R$ 2.222,22
+          - generic [ref=f7e1359]:
+            - term [ref=f7e1360]: Data
+            - definition [ref=f7e1361]: 09/12/2026 09:00
+          - generic [ref=f7e1362]:
+            - term [ref=f7e1363]: Instituição
+            - definition [ref=f7e1364]: XP
+          - generic [ref=f7e1365]:
+            - term [ref=f7e1366]: Conta
+            - definition [ref=f7e1367]: 889210-3
+        - dialog "Excluir operação" [ref=f7e1369]:
+          - generic [ref=f7e1370]:
+            - heading "Excluir operação" [level=2] [ref=f7e1372]
+            - button "Fechar" [ref=f7e1373] [cursor=pointer]
+          - paragraph [ref=f7e1377]: Deseja excluir este lançamento? A ação não pode ser desfeita.
+          - generic [ref=f7e1378]:
+            - button "Cancelar" [ref=f7e1379] [cursor=pointer]
+            - button "Excluir" [ref=f7e1380] [cursor=pointer]
+  - button "Abrir assistente de IA" [ref=f7e158] [cursor=pointer]

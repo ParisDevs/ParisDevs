@@ -1,0 +1,104 @@
+- generic [ref=f7e3]:
+  - complementary [ref=f7e4]:
+    - generic [ref=f7e5]:
+      - link "PARIS DEVS Gestão financeira" [ref=f7e6] [cursor=pointer]:
+        - /url: /dashboard
+        - text: PARIS DEVS
+        - generic [ref=f7e7]: Gestão financeira
+      - button "Ocultar menu" [ref=f7e8] [cursor=pointer]
+    - navigation [ref=f7e12]:
+      - generic [ref=f7e13]:
+        - paragraph [ref=f7e14]: Operação
+        - generic [ref=f7e15]:
+          - link "Dashboard" [ref=f7e16] [cursor=pointer]:
+            - /url: /dashboard
+          - link "Operações" [ref=f7e23] [cursor=pointer]:
+            - /url: /operacoes
+          - link "Conexões bancárias" [ref=f7e29] [cursor=pointer]:
+            - /url: /conexoes
+          - link "Extratos" [ref=f7e33] [cursor=pointer]:
+            - /url: /extratos
+          - link "Conciliação" [ref=f7e37] [cursor=pointer]:
+            - /url: /conciliacao
+          - link "Classificação" [ref=f7e43] [cursor=pointer]:
+            - /url: /ia
+      - generic [ref=f7e48]:
+        - button "Análise" [expanded] [ref=f7e49] [cursor=pointer]
+        - generic [ref=f7e53]:
+          - link "Relatórios" [ref=f7e54] [cursor=pointer]:
+            - /url: /dre
+          - link "Histórico DRE" [ref=f7e59] [cursor=pointer]:
+            - /url: /dre/historico
+          - link "Fluxo de caixa" [ref=f7e63] [cursor=pointer]:
+            - /url: /fluxo-de-caixa
+          - link "Analytics" [ref=f7e68] [cursor=pointer]:
+            - /url: /analytics
+          - link "Alertas" [ref=f7e72] [cursor=pointer]:
+            - /url: /alertas
+      - generic [ref=f7e77]:
+        - button "Configuração" [expanded] [ref=f7e78] [cursor=pointer]
+        - link "Configurações" [ref=f7e83] [cursor=pointer]:
+          - /url: /configuracoes
+    - generic [ref=f7e88]:
+      - generic [ref=f7e89]:
+        - img "Paris 6 Bistrô" [ref=f7e90]
+        - generic [ref=f7e91]:
+          - strong [ref=f7e92]: Grupo Paris 6
+          - paragraph [ref=f7e93]: 0 empresas · Corporativo
+      - button "Sair" [ref=f7e94] [cursor=pointer]
+  - generic [ref=f7e98]:
+    - banner [ref=f7e99]:
+      - generic [ref=f7e100]:
+        - generic [ref=f7e101]:
+          - combobox "Empresa" [ref=f7e103]:
+            - option "Todas as empresas" [selected]
+          - combobox "Filial" [ref=f7e105]:
+            - option "Todas as filiais" [selected]
+          - combobox "Período" [ref=f7e107]:
+            - option "janeiro de 2026"
+            - option "fevereiro de 2026"
+            - option "março de 2026"
+            - option "abril de 2026"
+            - option "maio de 2026"
+            - option "junho de 2026"
+            - option "julho de 2026"
+            - option "agosto de 2026"
+            - option "setembro de 2026"
+            - option "outubro de 2026" [selected]
+            - option "novembro de 2026"
+            - option "dezembro de 2026"
+        - generic [ref=f7e108]:
+          - button "Idioma" [ref=f7e109] [cursor=pointer]: PT
+          - button "Usar tema escuro" [ref=f7e110] [cursor=pointer]
+          - button "Módulos" [ref=f7e114] [cursor=pointer]
+          - button "Conversas" [ref=f7e120] [cursor=pointer]
+          - button "Notificações" [ref=f7e124] [cursor=pointer]
+          - button "Ajuda" [ref=f7e128] [cursor=pointer]
+          - button "Carlos Silva Carlos" [ref=f7e133] [cursor=pointer]:
+            - img "Carlos Silva" [ref=f7e134]
+            - generic [ref=f7e135]: Carlos
+    - main [ref=f7e136]:
+      - generic [ref=f7e137]:
+        - generic [ref=f7e138]:
+          - generic [ref=f7e139]:
+            - generic [ref=f7e140]:
+              - paragraph [ref=f7e141]: Operação
+              - heading "Operações" [level=1] [ref=f7e142]
+              - paragraph [ref=f7e143]: Lançamentos de recebimento e pagamento nas contas bancárias. Valores positivos; o tipo define entrada ou saída.
+            - button "Nova operação" [ref=f7e146] [cursor=pointer]
+          - generic [ref=f7e148]:
+            - paragraph [ref=f7e150]: Filtros
+            - generic [ref=f7e151]:
+              - textbox "Buscar contraparte ou categoria" [ref=f7e152]
+              - combobox "Tipo" [ref=f7e153]:
+                - option "Tipo" [selected]
+                - option "Recebimento"
+                - option "Pagamento"
+              - combobox "Instituição" [ref=f7e154]:
+                - option "Instituição" [selected]
+              - combobox "Conta" [ref=f7e155]:
+                - option "Conta" [selected]
+              - combobox "Categoria" [ref=f7e156]:
+                - option "Categoria" [selected]
+        - paragraph [ref=f7e157]: Carregando...
+  - button "Abrir assistente de IA" [ref=f7e158] [cursor=pointer]

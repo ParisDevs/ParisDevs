@@ -1,0 +1,919 @@
+- generic [ref=f4e3]:
+  - complementary [ref=f4e4]:
+    - generic [ref=f4e5]:
+      - link "PARIS DEVS Gestão financeira" [ref=f4e6] [cursor=pointer]:
+        - /url: /dashboard
+        - text: PARIS DEVS
+        - generic [ref=f4e7]: Gestão financeira
+      - button "Ocultar menu" [ref=f4e8] [cursor=pointer]
+    - navigation [ref=f4e12]:
+      - generic [ref=f4e13]:
+        - paragraph [ref=f4e14]: Operação
+        - generic [ref=f4e15]:
+          - link "Dashboard" [ref=f4e16] [cursor=pointer]:
+            - /url: /dashboard
+          - link "Operações" [ref=f4e23] [cursor=pointer]:
+            - /url: /operacoes
+          - link "Conexões bancárias" [ref=f4e29] [cursor=pointer]:
+            - /url: /conexoes
+          - link "Extratos" [ref=f4e33] [cursor=pointer]:
+            - /url: /extratos
+          - link "Conciliação" [ref=f4e37] [cursor=pointer]:
+            - /url: /conciliacao
+          - link "Classificação" [ref=f4e43] [cursor=pointer]:
+            - /url: /ia
+      - generic [ref=f4e48]:
+        - button "Análise" [expanded] [ref=f4e49] [cursor=pointer]
+        - generic [ref=f4e53]:
+          - link "Relatórios" [ref=f4e54] [cursor=pointer]:
+            - /url: /dre
+          - link "Histórico DRE" [ref=f4e59] [cursor=pointer]:
+            - /url: /dre/historico
+          - link "Fluxo de caixa" [ref=f4e63] [cursor=pointer]:
+            - /url: /fluxo-de-caixa
+          - link "Analytics" [ref=f4e68] [cursor=pointer]:
+            - /url: /analytics
+          - link "Alertas" [ref=f4e72] [cursor=pointer]:
+            - /url: /alertas
+      - generic [ref=f4e77]:
+        - button "Configuração" [expanded] [ref=f4e78] [cursor=pointer]
+        - link "Configurações" [ref=f4e83] [cursor=pointer]:
+          - /url: /configuracoes
+    - generic [ref=f4e88]:
+      - generic [ref=f4e89]:
+        - img "Paris 6 Bistrô" [ref=f4e90]
+        - generic [ref=f4e91]:
+          - strong [ref=f4e92]: Grupo Paris 6
+          - paragraph [ref=f4e93]: 6 empresas · Corporativo
+      - button "Sair" [ref=f4e94] [cursor=pointer]
+  - generic [ref=f4e98]:
+    - banner [ref=f4e99]:
+      - generic [ref=f4e100]:
+        - generic [ref=f4e101]:
+          - combobox "Empresa" [ref=f4e103]:
+            - option "Todas as empresas" [selected]
+            - option "Paris 6 Classique (Matriz 24h)"
+            - option "Paris 6 Vaudeville"
+            - option "Paris 6 (Aeroporto de Guarulhos)"
+            - option "Paris 6 Petit (Shopping Anália Franco)"
+            - option "Paris 6 Petit (Shopping Cidade São Paulo)"
+            - option "Paris 6 Grande SP"
+          - combobox "Filial" [ref=f4e105]:
+            - option "Todas as filiais" [selected]
+            - option "Paris 6 Classique (Matriz 24h)"
+            - option "Paris 6 Vaudeville"
+            - option "Paris 6 (Aeroporto de Guarulhos)"
+            - option "Paris 6 Petit (Shopping Anália Franco)"
+            - option "Paris 6 Petit (Shopping Cidade São Paulo)"
+            - option "Paris 6 Grande SP"
+          - combobox "Período" [ref=f4e107]:
+            - option "janeiro de 2026"
+            - option "fevereiro de 2026"
+            - option "março de 2026"
+            - option "abril de 2026"
+            - option "maio de 2026"
+            - option "junho de 2026"
+            - option "julho de 2026"
+            - option "agosto de 2026"
+            - option "setembro de 2026"
+            - option "outubro de 2026" [selected]
+            - option "novembro de 2026"
+            - option "dezembro de 2026"
+        - generic [ref=f4e108]:
+          - button "Idioma" [ref=f4e109] [cursor=pointer]: PT
+          - button "Usar tema escuro" [ref=f4e110] [cursor=pointer]
+          - button "Módulos" [ref=f4e114] [cursor=pointer]
+          - button "Conversas" [ref=f4e120] [cursor=pointer]:
+            - generic [ref=f4e161]: "6"
+          - button "Notificações" [ref=f4e124] [cursor=pointer]
+          - button "Ajuda" [ref=f4e128] [cursor=pointer]
+          - button "Carlos Silva Carlos" [ref=f4e133] [cursor=pointer]:
+            - img "Carlos Silva" [ref=f4e134]
+            - generic [ref=f4e135]: Carlos
+    - main [ref=f4e136]:
+      - generic [ref=f4e183]:
+        - generic [ref=f4e184]:
+          - generic [ref=f4e185]:
+            - generic [ref=f4e186]:
+              - paragraph [ref=f4e187]: Operação
+              - heading "Operações" [level=1] [ref=f4e188]
+              - paragraph [ref=f4e189]: Lançamentos de recebimento e pagamento nas contas bancárias. Valores positivos; o tipo define entrada ou saída.
+            - button "Nova operação" [ref=f4e192] [cursor=pointer]
+          - generic [ref=f4e194]:
+            - paragraph [ref=f4e196]: Filtros
+            - generic [ref=f4e197]:
+              - textbox "Buscar contraparte ou categoria" [ref=f4e198]
+              - combobox "Tipo" [ref=f4e199]:
+                - option "Tipo" [selected]
+                - option "Recebimento"
+                - option "Pagamento"
+              - combobox "Instituição" [ref=f4e200]:
+                - option "Instituição" [selected]
+                - option "XP"
+                - option "BTG Pactual"
+                - option "Itaú"
+                - option "Bradesco"
+                - option "Santander"
+              - combobox "Conta" [ref=f4e201]:
+                - option "Conta" [selected]
+                - option "XP 889210-3"
+                - option "BTG Pactual 77210-8"
+                - option "Itaú 22841-0"
+                - option "Bradesco 0045821-7"
+                - option "Itaú 33012-4"
+                - option "Santander 13002541-9"
+                - option "Itaú 0099999-9"
+                - option "Itaú 12345-6"
+              - combobox "Categoria" [ref=f4e202]:
+                - option "Categoria" [selected]
+                - option "Alimentos"
+                - option "Aluguel e ocupação"
+                - option "Aplicações financeiras"
+                - option "Energia"
+                - option "Folha e encargos"
+                - option "Serviços"
+                - option "Tarifas bancárias"
+                - option "Vendas delivery"
+                - option "Vendas no salão"
+        - generic [ref=f4e203]:
+          - table [ref=f4e205]:
+            - rowgroup [ref=f4e206]:
+              - row [ref=f4e207]:
+                - columnheader "Data" [ref=f4e208]
+                - columnheader "Contraparte" [ref=f4e209]
+                - columnheader "Categoria" [ref=f4e210]
+                - columnheader "Instituição/conta" [ref=f4e211]
+                - columnheader "Tipo" [ref=f4e212]
+                - columnheader "Valor" [ref=f4e213]
+                - columnheader "Ações" [ref=f4e214]
+            - rowgroup [ref=f4e215]:
+              - row [ref=f4e216] [cursor=pointer]:
+                - cell "29/10/2026 17:05" [ref=f4e217]
+                - cell [ref=f4e218]:
+                  - link "Rappi" [ref=f4e219]:
+                    - /url: /operacoes/433
+                - cell "—" [ref=f4e220]
+                - cell "Itaú Itaú 22841-0" [ref=f4e221]:
+                  - generic [ref=f4e222]:
+                    - img "Itaú" [ref=f4e223]
+                    - generic [ref=f4e224]: Itaú 22841-0
+                - cell "Pagamento" [ref=f4e225]
+                - cell "R$ 730,00" [ref=f4e227]
+                - cell [ref=f4e228]:
+                  - generic [ref=f4e229]:
+                    - button "Editar" [ref=f4e230]
+                    - button "Excluir" [ref=f4e234]
+              - row [ref=f4e238] [cursor=pointer]:
+                - cell "29/10/2026 16:10" [ref=f4e239]
+                - cell [ref=f4e240]:
+                  - link "iFood Pedidos" [ref=f4e241]:
+                    - /url: /operacoes/426
+                - cell "—" [ref=f4e242]
+                - cell "Itaú Itaú 12345-6" [ref=f4e243]:
+                  - generic [ref=f4e244]:
+                    - img "Itaú" [ref=f4e245]
+                    - generic [ref=f4e246]: Itaú 12345-6
+                - cell "Pagamento" [ref=f4e247]
+                - cell "R$ 890,00" [ref=f4e249]
+                - cell [ref=f4e250]:
+                  - generic [ref=f4e251]:
+                    - button "Editar" [ref=f4e252]
+                    - button "Excluir" [ref=f4e256]
+              - row [ref=f4e260] [cursor=pointer]:
+                - cell "29/10/2026 14:40" [ref=f4e261]
+                - cell [ref=f4e262]:
+                  - link "XP Investimentos" [ref=f4e263]:
+                    - /url: /operacoes/423
+                - cell "Aplicações financeiras" [ref=f4e264]
+                - cell "XP XP 889210-3" [ref=f4e265]:
+                  - generic [ref=f4e266]:
+                    - img "XP" [ref=f4e267]
+                    - generic [ref=f4e268]: XP 889210-3
+                - cell "Recebimento" [ref=f4e269]
+                - cell "R$ 3.200,00" [ref=f4e271]
+                - cell [ref=f4e272]:
+                  - generic [ref=f4e273]:
+                    - button "Editar" [ref=f4e274]
+                    - button "Excluir" [ref=f4e278]
+              - row [ref=f4e282] [cursor=pointer]:
+                - cell "29/10/2026 11:05" [ref=f4e283]
+                - cell [ref=f4e284]:
+                  - link "Itaú" [ref=f4e285]:
+                    - /url: /operacoes/422
+                - cell "Tarifas bancárias" [ref=f4e286]
+                - cell "Itaú Itaú 12345-6" [ref=f4e287]:
+                  - generic [ref=f4e288]:
+                    - img "Itaú" [ref=f4e289]
+                    - generic [ref=f4e290]: Itaú 12345-6
+                - cell "Pagamento" [ref=f4e291]
+                - cell "R$ 1.200,00" [ref=f4e293]
+                - cell [ref=f4e294]:
+                  - generic [ref=f4e295]:
+                    - button "Editar" [ref=f4e296]
+                    - button "Excluir" [ref=f4e300]
+              - row [ref=f4e304] [cursor=pointer]:
+                - cell "29/10/2026 09:20" [ref=f4e305]
+                - cell [ref=f4e306]:
+                  - link "Paris 6 Classique (Matriz 24h)" [ref=f4e307]:
+                    - /url: /operacoes/421
+                - cell "Vendas no salão" [ref=f4e308]
+                - cell "Itaú Itaú 12345-6" [ref=f4e309]:
+                  - generic [ref=f4e310]:
+                    - img "Itaú" [ref=f4e311]
+                    - generic [ref=f4e312]: Itaú 12345-6
+                - cell "Recebimento" [ref=f4e313]
+                - cell "R$ 8.500,00" [ref=f4e315]
+                - cell [ref=f4e316]:
+                  - generic [ref=f4e317]:
+                    - button "Editar" [ref=f4e318]
+                    - button "Excluir" [ref=f4e322]
+              - row [ref=f4e326] [cursor=pointer]:
+                - cell "28/10/2026 13:45" [ref=f4e327]
+                - cell [ref=f4e328]:
+                  - link "Reserva OpenTable" [ref=f4e329]:
+                    - /url: /operacoes/432
+                - cell "—" [ref=f4e330]
+                - cell "Itaú Itaú 22841-0" [ref=f4e331]:
+                  - generic [ref=f4e332]:
+                    - img "Itaú" [ref=f4e333]
+                    - generic [ref=f4e334]: Itaú 22841-0
+                - cell "Recebimento" [ref=f4e335]
+                - cell "R$ 1.560,00" [ref=f4e337]
+                - cell [ref=f4e338]:
+                  - generic [ref=f4e339]:
+                    - button "Editar" [ref=f4e340]
+                    - button "Excluir" [ref=f4e344]
+              - row [ref=f4e348] [cursor=pointer]:
+                - cell "28/10/2026 11:20" [ref=f4e349]
+                - cell [ref=f4e350]:
+                  - link "Ambev" [ref=f4e351]:
+                    - /url: /operacoes/425
+                - cell "—" [ref=f4e352]
+                - cell "Itaú Itaú 12345-6" [ref=f4e353]:
+                  - generic [ref=f4e354]:
+                    - img "Itaú" [ref=f4e355]
+                    - generic [ref=f4e356]: Itaú 12345-6
+                - cell "Pagamento" [ref=f4e357]
+                - cell "R$ 2.190,00" [ref=f4e359]
+                - cell [ref=f4e360]:
+                  - generic [ref=f4e361]:
+                    - button "Editar" [ref=f4e362]
+                    - button "Excluir" [ref=f4e366]
+              - row [ref=f4e370] [cursor=pointer]:
+                - cell "27/10/2026 08:02" [ref=f4e371]
+                - cell [ref=f4e372]:
+                  - link "Fornecedor Central" [ref=f4e373]:
+                    - /url: /operacoes/427
+                - cell "—" [ref=f4e374]
+                - cell "Itaú Itaú 12345-6" [ref=f4e375]:
+                  - generic [ref=f4e376]:
+                    - img "Itaú" [ref=f4e377]
+                    - generic [ref=f4e378]: Itaú 12345-6
+                - cell "Pagamento" [ref=f4e379]
+                - cell "R$ 1.850,00" [ref=f4e381]
+                - cell [ref=f4e382]:
+                  - generic [ref=f4e383]:
+                    - button "Editar" [ref=f4e384]
+                    - button "Excluir" [ref=f4e388]
+              - row [ref=f4e392] [cursor=pointer]:
+                - cell "27/10/2026 07:40" [ref=f4e393]
+                - cell [ref=f4e394]:
+                  - link "CEAGESP" [ref=f4e395]:
+                    - /url: /operacoes/424
+                - cell "—" [ref=f4e396]
+                - cell "Itaú Itaú 12345-6" [ref=f4e397]:
+                  - generic [ref=f4e398]:
+                    - img "Itaú" [ref=f4e399]
+                    - generic [ref=f4e400]: Itaú 12345-6
+                - cell "Pagamento" [ref=f4e401]
+                - cell "R$ 4.850,00" [ref=f4e403]
+                - cell [ref=f4e404]:
+                  - generic [ref=f4e405]:
+                    - button "Editar" [ref=f4e406]
+                    - button "Excluir" [ref=f4e410]
+              - row [ref=f4e414] [cursor=pointer]:
+                - cell "24/10/2026 14:30" [ref=f4e415]
+                - cell [ref=f4e416]:
+                  - link "Vinícola Campanha" [ref=f4e417]:
+                    - /url: /operacoes/429
+                - cell "—" [ref=f4e418]
+                - cell "Itaú Itaú 22841-0" [ref=f4e419]:
+                  - generic [ref=f4e420]:
+                    - img "Itaú" [ref=f4e421]
+                    - generic [ref=f4e422]: Itaú 22841-0
+                - cell "Pagamento" [ref=f4e423]
+                - cell "R$ 3.120,00" [ref=f4e425]
+                - cell [ref=f4e426]:
+                  - generic [ref=f4e427]:
+                    - button "Editar" [ref=f4e428]
+                    - button "Excluir" [ref=f4e432]
+              - row [ref=f4e436] [cursor=pointer]:
+                - cell "23/10/2026 10:15" [ref=f4e437]
+                - cell [ref=f4e438]:
+                  - link "Comgás" [ref=f4e439]:
+                    - /url: /operacoes/430
+                - cell "—" [ref=f4e440]
+                - cell "Bradesco Bradesco 0045821-7" [ref=f4e441]:
+                  - generic [ref=f4e442]:
+                    - img "Bradesco" [ref=f4e443]
+                    - generic [ref=f4e444]: Bradesco 0045821-7
+                - cell "Pagamento" [ref=f4e445]
+                - cell "R$ 980,00" [ref=f4e447]
+                - cell [ref=f4e448]:
+                  - generic [ref=f4e449]:
+                    - button "Editar" [ref=f4e450]
+                    - button "Excluir" [ref=f4e454]
+              - row [ref=f4e458] [cursor=pointer]:
+                - cell "22/10/2026 09:00" [ref=f4e459]
+                - cell [ref=f4e460]:
+                  - link "Sabesp" [ref=f4e461]:
+                    - /url: /operacoes/428
+                - cell "—" [ref=f4e462]
+                - cell "Itaú Itaú 22841-0" [ref=f4e463]:
+                  - generic [ref=f4e464]:
+                    - img "Itaú" [ref=f4e465]
+                    - generic [ref=f4e466]: Itaú 22841-0
+                - cell "Pagamento" [ref=f4e467]
+                - cell "R$ 640,00" [ref=f4e469]
+                - cell [ref=f4e470]:
+                  - generic [ref=f4e471]:
+                    - button "Editar" [ref=f4e472]
+                    - button "Excluir" [ref=f4e476]
+              - row [ref=f4e480] [cursor=pointer]:
+                - cell "21/10/2026 19:00" [ref=f4e481]
+                - cell [ref=f4e482]:
+                  - link "Evento corporativo Haddock Lobo" [ref=f4e483]:
+                    - /url: /operacoes/431
+                - cell "—" [ref=f4e484]
+                - cell "Itaú Itaú 12345-6" [ref=f4e485]:
+                  - generic [ref=f4e486]:
+                    - img "Itaú" [ref=f4e487]
+                    - generic [ref=f4e488]: Itaú 12345-6
+                - cell "Recebimento" [ref=f4e489]
+                - cell "R$ 4.200,00" [ref=f4e491]
+                - cell [ref=f4e492]:
+                  - generic [ref=f4e493]:
+                    - button "Editar" [ref=f4e494]
+                    - button "Excluir" [ref=f4e498]
+              - row [ref=f4e502] [cursor=pointer]:
+                - cell "20/10/2026 09:05" [ref=f4e503]
+                - cell [ref=f4e504]:
+                  - link "Paris 6 Classique (Matriz 24h)" [ref=f4e505]:
+                    - /url: /operacoes/388
+                - cell "Serviços" [ref=f4e506]
+                - cell "Itaú Itaú 12345-6" [ref=f4e507]:
+                  - generic [ref=f4e508]:
+                    - img "Itaú" [ref=f4e509]
+                    - generic [ref=f4e510]: Itaú 12345-6
+                - cell "Recebimento" [ref=f4e511]
+                - cell "R$ 9.540,00" [ref=f4e513]
+                - cell [ref=f4e514]:
+                  - generic [ref=f4e515]:
+                    - button "Editar" [ref=f4e516]
+                    - button "Excluir" [ref=f4e520]
+              - row [ref=f4e524] [cursor=pointer]:
+                - cell "20/10/2026 09:05" [ref=f4e525]
+                - cell [ref=f4e526]:
+                  - link "Paris 6 Classique (Matriz 24h)" [ref=f4e527]:
+                    - /url: /operacoes/402
+                - cell "Serviços" [ref=f4e528]
+                - cell "BTG Pactual BTG Pactual 77210-8" [ref=f4e529]:
+                  - generic [ref=f4e530]:
+                    - img "BTG Pactual" [ref=f4e531]
+                    - generic [ref=f4e532]: BTG Pactual 77210-8
+                - cell "Recebimento" [ref=f4e533]
+                - cell "R$ 2.700,00" [ref=f4e535]
+                - cell [ref=f4e536]:
+                  - generic [ref=f4e537]:
+                    - button "Editar" [ref=f4e538]
+                    - button "Excluir" [ref=f4e542]
+              - row [ref=f4e546] [cursor=pointer]:
+                - cell "20/10/2026 09:05" [ref=f4e547]
+                - cell [ref=f4e548]:
+                  - link "Paris 6 Vaudeville" [ref=f4e549]:
+                    - /url: /operacoes/416
+                - cell "Serviços" [ref=f4e550]
+                - cell "Bradesco Bradesco 0045821-7" [ref=f4e551]:
+                  - generic [ref=f4e552]:
+                    - img "Bradesco" [ref=f4e553]
+                    - generic [ref=f4e554]: Bradesco 0045821-7
+                - cell "Recebimento" [ref=f4e555]
+                - cell "R$ 1.740,00" [ref=f4e557]
+                - cell [ref=f4e558]:
+                  - generic [ref=f4e559]:
+                    - button "Editar" [ref=f4e560]
+                    - button "Excluir" [ref=f4e564]
+              - row [ref=f4e568] [cursor=pointer]:
+                - cell "20/10/2026 09:05" [ref=f4e569]
+                - cell [ref=f4e570]:
+                  - link "Paris 6 Classique (Matriz 24h)" [ref=f4e571]:
+                    - /url: /operacoes/395
+                - cell "Serviços" [ref=f4e572]
+                - cell "XP XP 889210-3" [ref=f4e573]:
+                  - generic [ref=f4e574]:
+                    - img "XP" [ref=f4e575]
+                    - generic [ref=f4e576]: XP 889210-3
+                - cell "Recebimento" [ref=f4e577]
+                - cell "R$ 3.960,00" [ref=f4e579]
+                - cell [ref=f4e580]:
+                  - generic [ref=f4e581]:
+                    - button "Editar" [ref=f4e582]
+                    - button "Excluir" [ref=f4e586]
+              - row [ref=f4e590] [cursor=pointer]:
+                - cell "20/10/2026 09:05" [ref=f4e591]
+                - cell [ref=f4e592]:
+                  - link "Paris 6 Vaudeville" [ref=f4e593]:
+                    - /url: /operacoes/409
+                - cell "Serviços" [ref=f4e594]
+                - cell "Itaú Itaú 22841-0" [ref=f4e595]:
+                  - generic [ref=f4e596]:
+                    - img "Itaú" [ref=f4e597]
+                    - generic [ref=f4e598]: Itaú 22841-0
+                - cell "Recebimento" [ref=f4e599]
+                - cell "R$ 3.330,00" [ref=f4e601]
+                - cell [ref=f4e602]:
+                  - generic [ref=f4e603]:
+                    - button "Editar" [ref=f4e604]
+                    - button "Excluir" [ref=f4e608]
+              - row [ref=f4e612] [cursor=pointer]:
+                - cell "18/10/2026 16:20" [ref=f4e613]
+                - cell [ref=f4e614]:
+                  - link "Concessionária" [ref=f4e615]:
+                    - /url: /operacoes/413
+                - cell "Energia" [ref=f4e616]
+                - cell "Itaú Itaú 22841-0" [ref=f4e617]:
+                  - generic [ref=f4e618]:
+                    - img "Itaú" [ref=f4e619]
+                    - generic [ref=f4e620]: Itaú 22841-0
+                - cell "Pagamento" [ref=f4e621]
+                - cell "R$ 1.520,00" [ref=f4e623]
+                - cell [ref=f4e624]:
+                  - generic [ref=f4e625]:
+                    - button "Editar" [ref=f4e626]
+                    - button "Excluir" [ref=f4e630]
+              - row [ref=f4e634] [cursor=pointer]:
+                - cell "18/10/2026 16:20" [ref=f4e635]
+                - cell [ref=f4e636]:
+                  - link "Concessionária" [ref=f4e637]:
+                    - /url: /operacoes/392
+                - cell "Energia" [ref=f4e638]
+                - cell "Itaú Itaú 12345-6" [ref=f4e639]:
+                  - generic [ref=f4e640]:
+                    - img "Itaú" [ref=f4e641]
+                    - generic [ref=f4e642]: Itaú 12345-6
+                - cell "Pagamento" [ref=f4e643]
+                - cell "R$ 4.180,00" [ref=f4e645]
+                - cell [ref=f4e646]:
+                  - generic [ref=f4e647]:
+                    - button "Editar" [ref=f4e648]
+                    - button "Excluir" [ref=f4e652]
+              - row [ref=f4e656] [cursor=pointer]:
+                - cell "18/10/2026 16:20" [ref=f4e657]
+                - cell [ref=f4e658]:
+                  - link "Concessionária" [ref=f4e659]:
+                    - /url: /operacoes/420
+                - cell "Energia" [ref=f4e660]
+                - cell "Bradesco Bradesco 0045821-7" [ref=f4e661]:
+                  - generic [ref=f4e662]:
+                    - img "Bradesco" [ref=f4e663]
+                    - generic [ref=f4e664]: Bradesco 0045821-7
+                - cell "Pagamento" [ref=f4e665]
+                - cell "R$ 960,00" [ref=f4e667]
+                - cell [ref=f4e668]:
+                  - generic [ref=f4e669]:
+                    - button "Editar" [ref=f4e670]
+                    - button "Excluir" [ref=f4e674]
+              - row [ref=f4e678] [cursor=pointer]:
+                - cell "18/10/2026 16:20" [ref=f4e679]
+                - cell [ref=f4e680]:
+                  - link "Concessionária" [ref=f4e681]:
+                    - /url: /operacoes/406
+                - cell "Energia" [ref=f4e682]
+                - cell "BTG Pactual BTG Pactual 77210-8" [ref=f4e683]:
+                  - generic [ref=f4e684]:
+                    - img "BTG Pactual" [ref=f4e685]
+                    - generic [ref=f4e686]: BTG Pactual 77210-8
+                - cell "Pagamento" [ref=f4e687]
+                - cell "R$ 700,00" [ref=f4e689]
+                - cell [ref=f4e690]:
+                  - generic [ref=f4e691]:
+                    - button "Editar" [ref=f4e692]
+                    - button "Excluir" [ref=f4e696]
+              - row [ref=f4e700] [cursor=pointer]:
+                - cell "18/10/2026 16:20" [ref=f4e701]
+                - cell [ref=f4e702]:
+                  - link "Concessionária" [ref=f4e703]:
+                    - /url: /operacoes/399
+                - cell "Energia" [ref=f4e704]
+                - cell "XP XP 889210-3" [ref=f4e705]:
+                  - generic [ref=f4e706]:
+                    - img "XP" [ref=f4e707]
+                    - generic [ref=f4e708]: XP 889210-3
+                - cell "Pagamento" [ref=f4e709]
+                - cell "R$ 1.380,00" [ref=f4e711]
+                - cell [ref=f4e712]:
+                  - generic [ref=f4e713]:
+                    - button "Editar" [ref=f4e714]
+                    - button "Excluir" [ref=f4e718]
+              - row [ref=f4e722] [cursor=pointer]:
+                - cell "12/10/2026 18:40" [ref=f4e723]
+                - cell [ref=f4e724]:
+                  - link "Paris 6 Classique (Matriz 24h)" [ref=f4e725]:
+                    - /url: /operacoes/401
+                - cell "Vendas delivery" [ref=f4e726]
+                - cell "BTG Pactual BTG Pactual 77210-8" [ref=f4e727]:
+                  - generic [ref=f4e728]:
+                    - img "BTG Pactual" [ref=f4e729]
+                    - generic [ref=f4e730]: BTG Pactual 77210-8
+                - cell "Recebimento" [ref=f4e731]
+                - cell "R$ 5.400,00" [ref=f4e733]
+                - cell [ref=f4e734]:
+                  - generic [ref=f4e735]:
+                    - button "Editar" [ref=f4e736]
+                    - button "Excluir" [ref=f4e740]
+              - row [ref=f4e744] [cursor=pointer]:
+                - cell "12/10/2026 18:40" [ref=f4e745]
+                - cell [ref=f4e746]:
+                  - link "Paris 6 Vaudeville" [ref=f4e747]:
+                    - /url: /operacoes/408
+                - cell "Vendas delivery" [ref=f4e748]
+                - cell "Itaú Itaú 22841-0" [ref=f4e749]:
+                  - generic [ref=f4e750]:
+                    - img "Itaú" [ref=f4e751]
+                    - generic [ref=f4e752]: Itaú 22841-0
+                - cell "Recebimento" [ref=f4e753]
+                - cell "R$ 6.660,00" [ref=f4e755]
+                - cell [ref=f4e756]:
+                  - generic [ref=f4e757]:
+                    - button "Editar" [ref=f4e758]
+                    - button "Excluir" [ref=f4e762]
+              - row [ref=f4e766] [cursor=pointer]:
+                - cell "12/10/2026 18:40" [ref=f4e767]
+                - cell [ref=f4e768]:
+                  - link "Paris 6 Vaudeville" [ref=f4e769]:
+                    - /url: /operacoes/415
+                - cell "Vendas delivery" [ref=f4e770]
+                - cell "Bradesco Bradesco 0045821-7" [ref=f4e771]:
+                  - generic [ref=f4e772]:
+                    - img "Bradesco" [ref=f4e773]
+                    - generic [ref=f4e774]: Bradesco 0045821-7
+                - cell "Recebimento" [ref=f4e775]
+                - cell "R$ 3.480,00" [ref=f4e777]
+                - cell [ref=f4e778]:
+                  - generic [ref=f4e779]:
+                    - button "Editar" [ref=f4e780]
+                    - button "Excluir" [ref=f4e784]
+              - row [ref=f4e788] [cursor=pointer]:
+                - cell "12/10/2026 18:40" [ref=f4e789]
+                - cell [ref=f4e790]:
+                  - link "Paris 6 Classique (Matriz 24h)" [ref=f4e791]:
+                    - /url: /operacoes/394
+                - cell "Vendas delivery" [ref=f4e792]
+                - cell "XP XP 889210-3" [ref=f4e793]:
+                  - generic [ref=f4e794]:
+                    - img "XP" [ref=f4e795]
+                    - generic [ref=f4e796]: XP 889210-3
+                - cell "Recebimento" [ref=f4e797]
+                - cell "R$ 7.920,00" [ref=f4e799]
+                - cell [ref=f4e800]:
+                  - generic [ref=f4e801]:
+                    - button "Editar" [ref=f4e802]
+                    - button "Excluir" [ref=f4e806]
+              - row [ref=f4e810] [cursor=pointer]:
+                - cell "12/10/2026 18:40" [ref=f4e811]
+                - cell [ref=f4e812]:
+                  - link "Paris 6 Classique (Matriz 24h)" [ref=f4e813]:
+                    - /url: /operacoes/387
+                - cell "Vendas delivery" [ref=f4e814]
+                - cell "Itaú Itaú 12345-6" [ref=f4e815]:
+                  - generic [ref=f4e816]:
+                    - img "Itaú" [ref=f4e817]
+                    - generic [ref=f4e818]: Itaú 12345-6
+                - cell "Recebimento" [ref=f4e819]
+                - cell "R$ 19.080,00" [ref=f4e821]
+                - cell [ref=f4e822]:
+                  - generic [ref=f4e823]:
+                    - button "Editar" [ref=f4e824]
+                    - button "Excluir" [ref=f4e828]
+              - row [ref=f4e832] [cursor=pointer]:
+                - cell "10/10/2026 07:00" [ref=f4e833]
+                - cell [ref=f4e834]:
+                  - link "Folha de pagamento" [ref=f4e835]:
+                    - /url: /operacoes/390
+                - cell "Folha e encargos" [ref=f4e836]
+                - cell "Itaú Itaú 12345-6" [ref=f4e837]:
+                  - generic [ref=f4e838]:
+                    - img "Itaú" [ref=f4e839]
+                    - generic [ref=f4e840]: Itaú 12345-6
+                - cell "Pagamento" [ref=f4e841]
+                - cell "R$ 14.630,00" [ref=f4e843]
+                - cell [ref=f4e844]:
+                  - generic [ref=f4e845]:
+                    - button "Editar" [ref=f4e846]
+                    - button "Excluir" [ref=f4e850]
+              - row [ref=f4e854] [cursor=pointer]:
+                - cell "10/10/2026 07:00" [ref=f4e855]
+                - cell [ref=f4e856]:
+                  - link "Folha de pagamento" [ref=f4e857]:
+                    - /url: /operacoes/411
+                - cell "Folha e encargos" [ref=f4e858]
+                - cell "Itaú Itaú 22841-0" [ref=f4e859]:
+                  - generic [ref=f4e860]:
+                    - img "Itaú" [ref=f4e861]
+                    - generic [ref=f4e862]: Itaú 22841-0
+                - cell "Pagamento" [ref=f4e863]
+                - cell "R$ 5.320,00" [ref=f4e865]
+                - cell [ref=f4e866]:
+                  - generic [ref=f4e867]:
+                    - button "Editar" [ref=f4e868]
+                    - button "Excluir" [ref=f4e872]
+              - row [ref=f4e876] [cursor=pointer]:
+                - cell "10/10/2026 07:00" [ref=f4e877]
+                - cell [ref=f4e878]:
+                  - link "Folha de pagamento" [ref=f4e879]:
+                    - /url: /operacoes/397
+                - cell "Folha e encargos" [ref=f4e880]
+                - cell "XP XP 889210-3" [ref=f4e881]:
+                  - generic [ref=f4e882]:
+                    - img "XP" [ref=f4e883]
+                    - generic [ref=f4e884]: XP 889210-3
+                - cell "Pagamento" [ref=f4e885]
+                - cell "R$ 4.830,00" [ref=f4e887]
+                - cell [ref=f4e888]:
+                  - generic [ref=f4e889]:
+                    - button "Editar" [ref=f4e890]
+                    - button "Excluir" [ref=f4e894]
+              - row [ref=f4e898] [cursor=pointer]:
+                - cell "10/10/2026 07:00" [ref=f4e899]
+                - cell [ref=f4e900]:
+                  - link "Folha de pagamento" [ref=f4e901]:
+                    - /url: /operacoes/404
+                - cell "Folha e encargos" [ref=f4e902]
+                - cell "BTG Pactual BTG Pactual 77210-8" [ref=f4e903]:
+                  - generic [ref=f4e904]:
+                    - img "BTG Pactual" [ref=f4e905]
+                    - generic [ref=f4e906]: BTG Pactual 77210-8
+                - cell "Pagamento" [ref=f4e907]
+                - cell "R$ 2.450,00" [ref=f4e909]
+                - cell [ref=f4e910]:
+                  - generic [ref=f4e911]:
+                    - button "Editar" [ref=f4e912]
+                    - button "Excluir" [ref=f4e916]
+              - row [ref=f4e920] [cursor=pointer]:
+                - cell "10/10/2026 07:00" [ref=f4e921]
+                - cell [ref=f4e922]:
+                  - link "Folha de pagamento" [ref=f4e923]:
+                    - /url: /operacoes/418
+                - cell "Folha e encargos" [ref=f4e924]
+                - cell "Bradesco Bradesco 0045821-7" [ref=f4e925]:
+                  - generic [ref=f4e926]:
+                    - img "Bradesco" [ref=f4e927]
+                    - generic [ref=f4e928]: Bradesco 0045821-7
+                - cell "Pagamento" [ref=f4e929]
+                - cell "R$ 3.360,00" [ref=f4e931]
+                - cell [ref=f4e932]:
+                  - generic [ref=f4e933]:
+                    - button "Editar" [ref=f4e934]
+                    - button "Excluir" [ref=f4e938]
+              - row [ref=f4e942] [cursor=pointer]:
+                - cell "08/10/2026 09:00" [ref=f4e943]
+                - cell [ref=f4e944]:
+                  - link "Imobiliária Parque" [ref=f4e945]:
+                    - /url: /operacoes/405
+                - cell "Aluguel e ocupação" [ref=f4e946]
+                - cell "BTG Pactual BTG Pactual 77210-8" [ref=f4e947]:
+                  - generic [ref=f4e948]:
+                    - img "BTG Pactual" [ref=f4e949]
+                    - generic [ref=f4e950]: BTG Pactual 77210-8
+                - cell "Pagamento" [ref=f4e951]
+                - cell "R$ 1.050,00" [ref=f4e953]
+                - cell [ref=f4e954]:
+                  - generic [ref=f4e955]:
+                    - button "Editar" [ref=f4e956]
+                    - button "Excluir" [ref=f4e960]
+              - row [ref=f4e964] [cursor=pointer]:
+                - cell "08/10/2026 09:00" [ref=f4e965]
+                - cell [ref=f4e966]:
+                  - link "Imobiliária Parque" [ref=f4e967]:
+                    - /url: /operacoes/412
+                - cell "Aluguel e ocupação" [ref=f4e968]
+                - cell "Itaú Itaú 22841-0" [ref=f4e969]:
+                  - generic [ref=f4e970]:
+                    - img "Itaú" [ref=f4e971]
+                    - generic [ref=f4e972]: Itaú 22841-0
+                - cell "Pagamento" [ref=f4e973]
+                - cell "R$ 2.280,00" [ref=f4e975]
+                - cell [ref=f4e976]:
+                  - generic [ref=f4e977]:
+                    - button "Editar" [ref=f4e978]
+                    - button "Excluir" [ref=f4e982]
+              - row [ref=f4e986] [cursor=pointer]:
+                - cell "08/10/2026 09:00" [ref=f4e987]
+                - cell [ref=f4e988]:
+                  - link "Imobiliária Parque" [ref=f4e989]:
+                    - /url: /operacoes/398
+                - cell "Aluguel e ocupação" [ref=f4e990]
+                - cell "XP XP 889210-3" [ref=f4e991]:
+                  - generic [ref=f4e992]:
+                    - img "XP" [ref=f4e993]
+                    - generic [ref=f4e994]: XP 889210-3
+                - cell "Pagamento" [ref=f4e995]
+                - cell "R$ 2.070,00" [ref=f4e997]
+                - cell [ref=f4e998]:
+                  - generic [ref=f4e999]:
+                    - button "Editar" [ref=f4e1000]
+                    - button "Excluir" [ref=f4e1004]
+              - row [ref=f4e1008] [cursor=pointer]:
+                - cell "08/10/2026 09:00" [ref=f4e1009]
+                - cell [ref=f4e1010]:
+                  - link "Imobiliária Parque" [ref=f4e1011]:
+                    - /url: /operacoes/419
+                - cell "Aluguel e ocupação" [ref=f4e1012]
+                - cell "Bradesco Bradesco 0045821-7" [ref=f4e1013]:
+                  - generic [ref=f4e1014]:
+                    - img "Bradesco" [ref=f4e1015]
+                    - generic [ref=f4e1016]: Bradesco 0045821-7
+                - cell "Pagamento" [ref=f4e1017]
+                - cell "R$ 1.440,00" [ref=f4e1019]
+                - cell [ref=f4e1020]:
+                  - generic [ref=f4e1021]:
+                    - button "Editar" [ref=f4e1022]
+                    - button "Excluir" [ref=f4e1026]
+              - row [ref=f4e1030] [cursor=pointer]:
+                - cell "08/10/2026 09:00" [ref=f4e1031]
+                - cell [ref=f4e1032]:
+                  - link "Imobiliária Parque" [ref=f4e1033]:
+                    - /url: /operacoes/391
+                - cell "Aluguel e ocupação" [ref=f4e1034]
+                - cell "Itaú Itaú 12345-6" [ref=f4e1035]:
+                  - generic [ref=f4e1036]:
+                    - img "Itaú" [ref=f4e1037]
+                    - generic [ref=f4e1038]: Itaú 12345-6
+                - cell "Pagamento" [ref=f4e1039]
+                - cell "R$ 6.270,00" [ref=f4e1041]
+                - cell [ref=f4e1042]:
+                  - generic [ref=f4e1043]:
+                    - button "Editar" [ref=f4e1044]
+                    - button "Excluir" [ref=f4e1048]
+              - row [ref=f4e1052] [cursor=pointer]:
+                - cell "05/10/2026 10:15" [ref=f4e1053]
+                - cell [ref=f4e1054]:
+                  - link "Paris 6 Classique (Matriz 24h)" [ref=f4e1055]:
+                    - /url: /operacoes/400
+                - cell "Vendas no salão" [ref=f4e1056]
+                - cell "BTG Pactual BTG Pactual 77210-8" [ref=f4e1057]:
+                  - generic [ref=f4e1058]:
+                    - img "BTG Pactual" [ref=f4e1059]
+                    - generic [ref=f4e1060]: BTG Pactual 77210-8
+                - cell "Recebimento" [ref=f4e1061]
+                - cell "R$ 9.900,00" [ref=f4e1063]
+                - cell [ref=f4e1064]:
+                  - generic [ref=f4e1065]:
+                    - button "Editar" [ref=f4e1066]
+                    - button "Excluir" [ref=f4e1070]
+              - row [ref=f4e1074] [cursor=pointer]:
+                - cell "05/10/2026 10:15" [ref=f4e1075]
+                - cell [ref=f4e1076]:
+                  - link "Paris 6 Vaudeville" [ref=f4e1077]:
+                    - /url: /operacoes/407
+                - cell "Vendas no salão" [ref=f4e1078]
+                - cell "Itaú Itaú 22841-0" [ref=f4e1079]:
+                  - generic [ref=f4e1080]:
+                    - img "Itaú" [ref=f4e1081]
+                    - generic [ref=f4e1082]: Itaú 22841-0
+                - cell "Recebimento" [ref=f4e1083]
+                - cell "R$ 12.210,00" [ref=f4e1085]
+                - cell [ref=f4e1086]:
+                  - generic [ref=f4e1087]:
+                    - button "Editar" [ref=f4e1088]
+                    - button "Excluir" [ref=f4e1092]
+              - row [ref=f4e1096] [cursor=pointer]:
+                - cell "05/10/2026 10:15" [ref=f4e1097]
+                - cell [ref=f4e1098]:
+                  - link "Paris 6 Classique (Matriz 24h)" [ref=f4e1099]:
+                    - /url: /operacoes/386
+                - cell "Vendas no salão" [ref=f4e1100]
+                - cell "Itaú Itaú 12345-6" [ref=f4e1101]:
+                  - generic [ref=f4e1102]:
+                    - img "Itaú" [ref=f4e1103]
+                    - generic [ref=f4e1104]: Itaú 12345-6
+                - cell "Recebimento" [ref=f4e1105]
+                - cell "R$ 34.980,00" [ref=f4e1107]
+                - cell [ref=f4e1108]:
+                  - generic [ref=f4e1109]:
+                    - button "Editar" [ref=f4e1110]
+                    - button "Excluir" [ref=f4e1114]
+              - row [ref=f4e1118] [cursor=pointer]:
+                - cell "05/10/2026 10:15" [ref=f4e1119]
+                - cell [ref=f4e1120]:
+                  - link "Paris 6 Vaudeville" [ref=f4e1121]:
+                    - /url: /operacoes/414
+                - cell "Vendas no salão" [ref=f4e1122]
+                - cell "Bradesco Bradesco 0045821-7" [ref=f4e1123]:
+                  - generic [ref=f4e1124]:
+                    - img "Bradesco" [ref=f4e1125]
+                    - generic [ref=f4e1126]: Bradesco 0045821-7
+                - cell "Recebimento" [ref=f4e1127]
+                - cell "R$ 6.380,00" [ref=f4e1129]
+                - cell [ref=f4e1130]:
+                  - generic [ref=f4e1131]:
+                    - button "Editar" [ref=f4e1132]
+                    - button "Excluir" [ref=f4e1136]
+              - row [ref=f4e1140] [cursor=pointer]:
+                - cell "05/10/2026 10:15" [ref=f4e1141]
+                - cell [ref=f4e1142]:
+                  - link "Paris 6 Classique (Matriz 24h)" [ref=f4e1143]:
+                    - /url: /operacoes/393
+                - cell "Vendas no salão" [ref=f4e1144]
+                - cell "XP XP 889210-3" [ref=f4e1145]:
+                  - generic [ref=f4e1146]:
+                    - img "XP" [ref=f4e1147]
+                    - generic [ref=f4e1148]: XP 889210-3
+                - cell "Recebimento" [ref=f4e1149]
+                - cell "R$ 14.520,00" [ref=f4e1151]
+                - cell [ref=f4e1152]:
+                  - generic [ref=f4e1153]:
+                    - button "Editar" [ref=f4e1154]
+                    - button "Excluir" [ref=f4e1158]
+              - row [ref=f4e1162] [cursor=pointer]:
+                - cell "03/10/2026 08:30" [ref=f4e1163]
+                - cell [ref=f4e1164]:
+                  - link "Fornecedor Central" [ref=f4e1165]:
+                    - /url: /operacoes/403
+                - cell "Alimentos" [ref=f4e1166]
+                - cell "BTG Pactual BTG Pactual 77210-8" [ref=f4e1167]:
+                  - generic [ref=f4e1168]:
+                    - img "BTG Pactual" [ref=f4e1169]
+                    - generic [ref=f4e1170]: BTG Pactual 77210-8
+                - cell "Pagamento" [ref=f4e1171]
+                - cell "R$ 2.800,00" [ref=f4e1173]
+                - cell [ref=f4e1174]:
+                  - generic [ref=f4e1175]:
+                    - button "Editar" [ref=f4e1176]
+                    - button "Excluir" [ref=f4e1180]
+              - row [ref=f4e1184] [cursor=pointer]:
+                - cell "03/10/2026 08:30" [ref=f4e1185]
+                - cell [ref=f4e1186]:
+                  - link "Fornecedor Central" [ref=f4e1187]:
+                    - /url: /operacoes/389
+                - cell "Alimentos" [ref=f4e1188]
+                - cell "Itaú Itaú 12345-6" [ref=f4e1189]:
+                  - generic [ref=f4e1190]:
+                    - img "Itaú" [ref=f4e1191]
+                    - generic [ref=f4e1192]: Itaú 12345-6
+                - cell "Pagamento" [ref=f4e1193]
+                - cell "R$ 16.720,00" [ref=f4e1195]
+                - cell [ref=f4e1196]:
+                  - generic [ref=f4e1197]:
+                    - button "Editar" [ref=f4e1198]
+                    - button "Excluir" [ref=f4e1202]
+              - row [ref=f4e1206] [cursor=pointer]:
+                - cell "03/10/2026 08:30" [ref=f4e1207]
+                - cell [ref=f4e1208]:
+                  - link "Fornecedor Central" [ref=f4e1209]:
+                    - /url: /operacoes/417
+                - cell "Alimentos" [ref=f4e1210]
+                - cell "Bradesco Bradesco 0045821-7" [ref=f4e1211]:
+                  - generic [ref=f4e1212]:
+                    - img "Bradesco" [ref=f4e1213]
+                    - generic [ref=f4e1214]: Bradesco 0045821-7
+                - cell "Pagamento" [ref=f4e1215]
+                - cell "R$ 3.840,00" [ref=f4e1217]
+                - cell [ref=f4e1218]:
+                  - generic [ref=f4e1219]:
+                    - button "Editar" [ref=f4e1220]
+                    - button "Excluir" [ref=f4e1224]
+              - row [ref=f4e1228] [cursor=pointer]:
+                - cell "03/10/2026 08:30" [ref=f4e1229]
+                - cell [ref=f4e1230]:
+                  - link "Fornecedor Central" [ref=f4e1231]:
+                    - /url: /operacoes/410
+                - cell "Alimentos" [ref=f4e1232]
+                - cell "Itaú Itaú 22841-0" [ref=f4e1233]:
+                  - generic [ref=f4e1234]:
+                    - img "Itaú" [ref=f4e1235]
+                    - generic [ref=f4e1236]: Itaú 22841-0
+                - cell "Pagamento" [ref=f4e1237]
+                - cell "R$ 6.080,00" [ref=f4e1239]
+                - cell [ref=f4e1240]:
+                  - generic [ref=f4e1241]:
+                    - button "Editar" [ref=f4e1242]
+                    - button "Excluir" [ref=f4e1246]
+              - row [ref=f4e1250] [cursor=pointer]:
+                - cell "03/10/2026 08:30" [ref=f4e1251]
+                - cell [ref=f4e1252]:
+                  - link "Fornecedor Central" [ref=f4e1253]:
+                    - /url: /operacoes/396
+                - cell "Alimentos" [ref=f4e1254]
+                - cell "XP XP 889210-3" [ref=f4e1255]:
+                  - generic [ref=f4e1256]:
+                    - img "XP" [ref=f4e1257]
+                    - generic [ref=f4e1258]: XP 889210-3
+                - cell "Pagamento" [ref=f4e1259]
+                - cell "R$ 5.520,00" [ref=f4e1261]
+                - cell [ref=f4e1262]:
+                  - generic [ref=f4e1263]:
+                    - button "Editar" [ref=f4e1264]
+                    - button "Excluir" [ref=f4e1268]
+          - generic [ref=f4e1272]: Exibindo 48 lançamentos
+  - button "Abrir assistente de IA" [ref=f4e157] [cursor=pointer]
