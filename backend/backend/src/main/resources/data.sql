@@ -46,7 +46,7 @@ VALUES
      '12345678000190', 'Paris 6 Classique (Matriz 24h) — sandbox Itaú', TRUE, NULL, 1);
 
 -- 4. OPERACAO (tipo_operacao: RECEBIMENTO ou PAGAMENTO)
--- 12 meses (nov/2025 a out/2026) + 3 lançamentos do dia 29/10/2026
+-- 12 meses (nov/2025 a out/2026) + 29/10/2026 + dezembro/2026 (dashboard corrente)
 INSERT INTO operacao
 (valor_operacao, tipo_operacao, razao_social, categoria, dt_hora, fk_conta_bancaria)
 VALUES
@@ -485,7 +485,55 @@ VALUES
     (1560.00, 'RECEBIMENTO', 'Reserva OpenTable', '', '2026-10-28 13:45:00', 4),
     (730.00, 'PAGAMENTO', 'Rappi', '', '2026-10-29 17:05:00', 4);
 
--- 5. DRE_DIARIO (perc_mercadorias = ratio 0–1; apresentação out/2026)
+-- 4b. Dezembro/2026 (mês corrente do dashboard)
+INSERT INTO operacao
+(valor_operacao, tipo_operacao, razao_social, categoria, dt_hora, fk_conta_bancaria)
+VALUES
+    (36030.00, 'RECEBIMENTO', 'Paris 6 Classique (Matriz 24h)', 'Vendas no salão', '2026-12-05 10:15:00', 1),
+    (19650.00, 'RECEBIMENTO', 'Paris 6 Classique (Matriz 24h)', 'Vendas delivery', '2026-12-08 18:40:00', 1),
+    (9820.00, 'RECEBIMENTO', 'Paris 6 Classique (Matriz 24h)', 'Serviços', '2026-12-09 09:05:00', 1),
+    (17220.00, 'PAGAMENTO', 'Fornecedor Central', 'Alimentos', '2026-12-03 08:30:00', 1),
+    (15070.00, 'PAGAMENTO', 'Folha de pagamento', 'Folha e encargos', '2026-12-08 07:00:00', 1),
+    (6460.00, 'PAGAMENTO', 'Imobiliária Parque', 'Aluguel e ocupação', '2026-12-04 09:00:00', 1),
+    (4300.00, 'PAGAMENTO', 'Concessionária', 'Energia', '2026-12-02 16:20:00', 1),
+    (14960.00, 'RECEBIMENTO', 'Paris 6 Classique (Matriz 24h)', 'Vendas no salão', '2026-12-05 10:15:00', 2),
+    (8160.00, 'RECEBIMENTO', 'Paris 6 Classique (Matriz 24h)', 'Vendas delivery', '2026-12-08 18:40:00', 2),
+    (4080.00, 'RECEBIMENTO', 'Paris 6 Classique (Matriz 24h)', 'Serviços', '2026-12-09 09:05:00', 2),
+    (5680.00, 'PAGAMENTO', 'Fornecedor Central', 'Alimentos', '2026-12-03 08:30:00', 2),
+    (4970.00, 'PAGAMENTO', 'Folha de pagamento', 'Folha e encargos', '2026-12-08 07:00:00', 2),
+    (2130.00, 'PAGAMENTO', 'Imobiliária Parque', 'Aluguel e ocupação', '2026-12-04 09:00:00', 2),
+    (1420.00, 'PAGAMENTO', 'Concessionária', 'Energia', '2026-12-02 16:20:00', 2),
+    (10200.00, 'RECEBIMENTO', 'Paris 6 Classique (Matriz 24h)', 'Vendas no salão', '2026-12-05 10:15:00', 3),
+    (5560.00, 'RECEBIMENTO', 'Paris 6 Classique (Matriz 24h)', 'Vendas delivery', '2026-12-08 18:40:00', 3),
+    (2780.00, 'RECEBIMENTO', 'Paris 6 Classique (Matriz 24h)', 'Serviços', '2026-12-09 09:05:00', 3),
+    (2880.00, 'PAGAMENTO', 'Fornecedor Central', 'Alimentos', '2026-12-03 08:30:00', 3),
+    (2520.00, 'PAGAMENTO', 'Folha de pagamento', 'Folha e encargos', '2026-12-08 07:00:00', 3),
+    (1080.00, 'PAGAMENTO', 'Imobiliária Parque', 'Aluguel e ocupação', '2026-12-04 09:00:00', 3),
+    (720.00, 'PAGAMENTO', 'Concessionária', 'Energia', '2026-12-02 16:20:00', 3),
+    (12580.00, 'RECEBIMENTO', 'Paris 6 Vaudeville', 'Vendas no salão', '2026-12-05 10:15:00', 4),
+    (6860.00, 'RECEBIMENTO', 'Paris 6 Vaudeville', 'Vendas delivery', '2026-12-08 18:40:00', 4),
+    (3430.00, 'RECEBIMENTO', 'Paris 6 Vaudeville', 'Serviços', '2026-12-09 09:05:00', 4),
+    (6260.00, 'PAGAMENTO', 'Fornecedor Central', 'Alimentos', '2026-12-03 08:30:00', 4),
+    (5480.00, 'PAGAMENTO', 'Folha de pagamento', 'Folha e encargos', '2026-12-08 07:00:00', 4),
+    (2350.00, 'PAGAMENTO', 'Imobiliária Parque', 'Aluguel e ocupação', '2026-12-04 09:00:00', 4),
+    (1570.00, 'PAGAMENTO', 'Concessionária', 'Energia', '2026-12-02 16:20:00', 4),
+    (6570.00, 'RECEBIMENTO', 'Paris 6 Vaudeville', 'Vendas no salão', '2026-12-05 10:15:00', 5),
+    (3580.00, 'RECEBIMENTO', 'Paris 6 Vaudeville', 'Vendas delivery', '2026-12-08 18:40:00', 5),
+    (1790.00, 'RECEBIMENTO', 'Paris 6 Vaudeville', 'Serviços', '2026-12-09 09:05:00', 5),
+    (3960.00, 'PAGAMENTO', 'Fornecedor Central', 'Alimentos', '2026-12-03 08:30:00', 5),
+    (3460.00, 'PAGAMENTO', 'Folha de pagamento', 'Folha e encargos', '2026-12-08 07:00:00', 5),
+    (1480.00, 'PAGAMENTO', 'Imobiliária Parque', 'Aluguel e ocupação', '2026-12-04 09:00:00', 5),
+    (990.00, 'PAGAMENTO', 'Concessionária', 'Energia', '2026-12-02 16:20:00', 5),
+    (9200.00, 'RECEBIMENTO', 'Paris 6 Classique (Matriz 24h)', 'Vendas no salão', '2026-12-01 12:30:00', 1),
+    (4100.00, 'RECEBIMENTO', 'Evento corporativo Haddock Lobo', 'Serviços', '2026-12-06 19:00:00', 1),
+    (2800.00, 'RECEBIMENTO', 'XP Investimentos', 'Aplicações financeiras', '2026-12-09 14:40:00', 2),
+    (1350.00, 'PAGAMENTO', 'Itaú', 'Tarifas bancárias', '2026-12-07 11:05:00', 1),
+    (5120.00, 'PAGAMENTO', 'CEAGESP', '', '2026-12-04 07:40:00', 1),
+    (2340.00, 'PAGAMENTO', 'Ambev', '', '2026-12-07 11:20:00', 1),
+    (1680.00, 'RECEBIMENTO', 'Reserva OpenTable', '', '2026-12-08 13:45:00', 4),
+    (870.00, 'PAGAMENTO', 'Rappi', '', '2026-12-09 17:05:00', 4);
+
+-- 5. DRE_DIARIO (perc_mercadorias = ratio 0–1; out/2026 + D-1 dez/2026)
 INSERT INTO dre_diario
 (data_referencia, filial_id, receita_total, receita_liquida, mercadorias, perc_mercadorias, resultado, gerado_em)
 VALUES
@@ -498,4 +546,7 @@ VALUES
     ('2026-10-27', 1, 655200.00, 570024.00, 171020.00, 0.300023, 151440.00, '2026-10-27 22:08:00'),
     ('2026-10-27', 2, 357880.00, 311355.60, 142110.00, 0.456423, -48820.30, '2026-10-27 22:08:00'),
     ('2026-10-28', 1, 669307.00, 582297.09, 173851.55, 0.298561, 154095.22, '2026-10-28 22:12:00'),
-    ('2026-10-28', 2, 364071.58, 316742.27, 145145.80, 0.458246, -50664.85, '2026-10-28 22:12:00');
+    ('2026-10-28', 2, 364071.58, 316742.27, 145145.80, 0.458246, -50664.85, '2026-10-28 22:12:00'),
+    -- D-1 08/12/2026: Classique (filial 1) e Vaudeville (filial 2), acumulado do mês até a data
+    ('2026-12-08', 1, 107860.00, 93838.20, 33240.00, 0.354227, 20578.20, '2026-12-08 22:12:00'),
+    ('2026-12-08', 2, 31270.00, 27204.90, 10220.00, 0.375668, 1654.90, '2026-12-08 22:12:00');
