@@ -1,5 +1,7 @@
 package com.parisdevs.api.service;
 
+import org.mockito.Mockito;
+
 import com.parisdevs.api.dto.AssistenteChatRequestDto;
 import com.parisdevs.api.dto.AssistenteChatResponseDto;
 import com.parisdevs.api.dto.AssistenteMensagemDto;
@@ -35,14 +37,17 @@ class AssistenteServiceTest {
 
     private AssistenteService assistenteService;
 
+    private final AuditoriaSegurancaService auditoria =
+            Mockito.mock(AuditoriaSegurancaService.class);
+
     @BeforeEach
     void setUp() {
         // Inicializa o AssistenteService sem chave em ambiente, permitindo testar cenários de não configuração e painel
-        assistenteService = new AssistenteService("", "gpt-4o-mini", "", "claude-sonnet-4-5", "", "gemini-2.5-flash");
+        assistenteService = new AssistenteService(auditoria, "", "gpt-4o-mini", "", "claude-sonnet-4-5", "", "gemini-2.5-flash");
     }
 
     private AssistenteService criarAssistenteServiceConfigurado() {
-        return new AssistenteService("sk-env-openai-123", "gpt-4o-mini", "", "claude-sonnet-4-5", "", "gemini-2.5-flash");
+        return new AssistenteService(auditoria, "sk-env-openai-123", "gpt-4o-mini", "", "claude-sonnet-4-5", "", "gemini-2.5-flash");
     }
 
     @Test
@@ -168,7 +173,7 @@ class AssistenteServiceTest {
     @Test
     void conversarLancaNaoConfiguradoQuandoClaudeSemChave() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "", "gpt-4o-mini",
                 "", "claude-sonnet-4-5",
                 "", "gemini-2.5-flash"
@@ -194,7 +199,7 @@ class AssistenteServiceTest {
     @Test
     void conversarLancaNaoConfiguradoQuandoGeminiSemChave() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "", "gpt-4o-mini",
                 "", "claude-sonnet-4-5",
                 "", "gemini-2.5-flash"
@@ -220,7 +225,7 @@ class AssistenteServiceTest {
     @Test
     void deveRetornarStatusAmbienteQuandoChaveDoPainelEstiverVazia() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-ambiente", "gpt-4o-mini",
                 "", "claude-sonnet-4-5",
                 "", "gemini-2.5-flash"
@@ -238,7 +243,7 @@ class AssistenteServiceTest {
     @Test
     void deveRetornarRespostaQuandoOpenAiResponderComSucesso() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "gpt-4o-mini",
                 "", "claude-sonnet-4-5",
                 "", "gemini-2.5-flash"
@@ -282,7 +287,7 @@ class AssistenteServiceTest {
     @Test
     void deveRetornarRespostaQuandoClaudeResponderComSucesso() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "", "gpt-4o-mini",
                 "chave-claude", "claude-sonnet-4-5",
                 "", "gemini-2.5-flash"
@@ -325,7 +330,7 @@ class AssistenteServiceTest {
     @Test
     void deveRetornarRespostaQuandoGeminiResponderComSucesso() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "", "gpt-4o-mini",
                 "", "claude-sonnet-4-5",
                 "chave-gemini", "gemini-2.5-flash"
@@ -373,7 +378,7 @@ class AssistenteServiceTest {
     @Test
     void deveLancarExcecaoQuandoOpenAiResponderSemTexto() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "gpt-4o-mini",
                 "", "claude-sonnet-4-5",
                 "", "gemini-2.5-flash"
@@ -418,7 +423,7 @@ class AssistenteServiceTest {
     @Test
     void deveLancarExcecaoQuandoOpenAiRetornarJsonInvalido() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "gpt-4o-mini",
                 "", "claude-sonnet-4-5",
                 "", "gemini-2.5-flash"
@@ -456,7 +461,7 @@ class AssistenteServiceTest {
     @Test
     void deveLancarExcecaoQuandoOpenAiRetornarErroHttp() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "gpt-4o-mini",
                 "", "claude-sonnet-4-5",
                 "", "gemini-2.5-flash"
@@ -491,7 +496,7 @@ class AssistenteServiceTest {
     @Test
     void deveLancarExcecaoQuandoFalharComunicacaoComOpenAi() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "gpt-4o-mini",
                 "", "claude-sonnet-4-5",
                 "", "gemini-2.5-flash"
@@ -528,7 +533,7 @@ class AssistenteServiceTest {
     @Test
     void deveLancarExcecaoQuandoPedidoNaoPossuirMensagens() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "gpt-4o-mini",
                 "", "claude-sonnet-4-5",
                 "", "gemini-2.5-flash"
@@ -554,7 +559,7 @@ class AssistenteServiceTest {
     @Test
     void deveLancarExcecaoQuandoPedidoForNulo() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "gpt-4o-mini",
                 "", "claude-sonnet-4-5",
                 "", "gemini-2.5-flash"
@@ -573,7 +578,7 @@ class AssistenteServiceTest {
     @Test
     void deveLancarExcecaoQuandoMensagemPossuirTextoVazio() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "gpt-4o-mini",
                 "", "claude-sonnet-4-5",
                 "", "gemini-2.5-flash"
@@ -599,7 +604,7 @@ class AssistenteServiceTest {
     @Test
     void deveConverterPapelAssistantParaModelNoGemini() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "", "gpt-4o-mini",
                 "", "claude-sonnet-4-5",
                 "chave-gemini", "gemini-2.5-flash"
@@ -668,7 +673,7 @@ class AssistenteServiceTest {
     @Test
     void deveRelancarAssistenteIndisponivelQuandoEstiverNaCausaDaExcecao() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "gpt-4o-mini",
                 "", "claude-sonnet-4-5",
                 "", "gemini-2.5-flash"
@@ -708,7 +713,7 @@ class AssistenteServiceTest {
     @Test
     void devePriorizarChaveDoPainelSobreChaveDeAmbiente() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-ambiente", "gpt-4o-mini",
                 "", "claude-sonnet-4-5",
                 "", "gemini-2.5-flash"
@@ -754,7 +759,7 @@ class AssistenteServiceTest {
     @Test
     void deveUtilizarChaveDeAmbienteQuandoChaveDoPainelEstiverVazia() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-ambiente", "gpt-4o-mini",
                 "", "claude-sonnet-4-5",
                 "", "gemini-2.5-flash"
@@ -800,7 +805,7 @@ class AssistenteServiceTest {
     @Test
     void deveIgnorarMensagemNulaERemoverAssistantInicial() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "gpt-4o-mini",
                 "", "claude-sonnet-4-5",
                 "", "gemini-2.5-flash"
@@ -860,7 +865,7 @@ class AssistenteServiceTest {
     @Test
     void deveIgnorarMensagemQuandoPapelForInvalido() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "gpt-4o-mini",
                 "", "claude-sonnet-4-5",
                 "", "gemini-2.5-flash"
@@ -906,7 +911,7 @@ class AssistenteServiceTest {
     @Test
     void deveIgnorarMensagemQuandoTextoEstiverVazio() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "gpt-4o-mini",
                 "", "claude-sonnet-4-5",
                 "", "gemini-2.5-flash"
@@ -952,7 +957,7 @@ class AssistenteServiceTest {
     @Test
     void deveEnviarContextoInformadoParaOpenAi() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "gpt-4o",
                 "", "claude-3",
                 "", "gemini-2.5-flash"
@@ -1007,7 +1012,7 @@ class AssistenteServiceTest {
     @Test
     void deveInformarQuandoContextoEstiverVazio() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "gpt-4o",
                 "", "claude-3",
                 "", "gemini-2.5-flash"
@@ -1062,7 +1067,7 @@ class AssistenteServiceTest {
     @Test
     void deveLancarExcecaoQuandoOpenAiRecusarChave() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "gpt-4o",
                 "", "claude-3",
                 "", "gemini-2.5-flash"
@@ -1098,7 +1103,7 @@ class AssistenteServiceTest {
     @Test
     void deveLancarExcecaoQuandoOpenAiAtingirLimiteDeConsultas() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "gpt-4o",
                 "", "claude-3",
                 "", "gemini-2.5-flash"
@@ -1134,7 +1139,7 @@ class AssistenteServiceTest {
     @Test
     void deveLancarExcecaoQuandoOpenAiRetornarAcessoProibido() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "gpt-4o",
                 "", "claude-3",
                 "", "gemini-2.5-flash"
@@ -1170,7 +1175,7 @@ class AssistenteServiceTest {
     @Test
     void deveReconhecerPapelUsuario() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "gpt-4o",
                 "", "claude-3",
                 "", "gemini-2.5-flash"
@@ -1225,7 +1230,7 @@ class AssistenteServiceTest {
     @Test
     void deveReconhecerPapelBot() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "gpt-4o",
                 "", "claude-3",
                 "", "gemini-2.5-flash"
@@ -1292,7 +1297,7 @@ class AssistenteServiceTest {
     @Test
     void deveLimitarInstrucoesAQuatroMilCaracteres() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "gpt-4o",
                 "", "claude-3",
                 "", "gemini-2.5-flash"
@@ -1342,7 +1347,7 @@ class AssistenteServiceTest {
     @Test
     void deveUtilizarModeloPadraoQuandoValorEstiverVazio() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "",
                 "", "claude-3",
                 "", "gemini-2.5-flash"
@@ -1385,7 +1390,7 @@ class AssistenteServiceTest {
     @Test
     void deveUtilizarModeloInformadoQuandoValorNaoEstiverVazio() {
         // Arrange
-        AssistenteService service = new AssistenteService(
+        AssistenteService service = new AssistenteService(auditoria, 
                 "chave-openai", "modelo-personalizado",
                 "", "claude-3",
                 "", "gemini-2.5-flash"
