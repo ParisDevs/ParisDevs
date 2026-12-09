@@ -54,9 +54,13 @@ export function useEquipeViewModel(conversaInicial) {
   }, [])
 
   const recarregarTrilho = useCallback(async (ano, mes) => {
-    const [ev, ck] = await Promise.all([listarEventosEquipe(ano, mes), listarChecklistEquipe()])
-    setEventos(ev)
-    setItens(ck)
+    const [ev, ck] = await Promise.allSettled([listarEventosEquipe(ano, mes), listarChecklistEquipe()])
+    if (ev.status === 'fulfilled') setEventos(Array.isArray(ev.value) ? ev.value : [])
+    if (ck.status === 'fulfilled') setItens(Array.isArray(ck.value) ? ck.value : [])
+    const falhas = [ev, ck].filter((r) => r.status === 'rejected')
+    if (falhas.length === 2) {
+      throw falhas[0].reason
+    }
   }, [])
 
   const abrir = useCallback(async (id) => {
@@ -81,23 +85,40 @@ export function useEquipeViewModel(conversaInicial) {
     }
     let cancel = false
     async function carregar() {
+      setCarregando(true)
+      setErro('')
+      const avisos = []
+      let lista = []
       try {
-        setCarregando(true)
-        setErro('')
-        const [lista, pessoas] = await Promise.all([recarregarLista(), listarPessoasEquipe()])
-        if (cancel) return
-        setColegas(Array.isArray(pessoas) ? pessoas : [])
-        await recarregarTrilho(periodo.ano, periodo.mes)
-        if (cancel) return
-        const alvo = conversaInicial
-          ? lista.find((c) => Number(c.id) === Number(conversaInicial))
-          : lista[0]
-        if (alvo) await abrir(alvo.id)
-        else setMensagens([])
+        lista = await recarregarLista()
       } catch (e) {
-        if (!cancel) setErro(e?.message || 'Não foi possível carregar a equipe.')
-      } finally {
-        if (!cancel) setCarregando(false)
+        avisos.push(e?.message || 'Não foi possível carregar as conversas.')
+      }
+      try {
+        const pessoas = await listarPessoasEquipe()
+        if (!cancel) setColegas(Array.isArray(pessoas) ? pessoas : [])
+      } catch (e) {
+        avisos.push(e?.message || 'Não foi possível carregar os colegas.')
+      }
+      try {
+        await recarregarTrilho(periodo.ano, periodo.mes)
+      } catch (e) {
+        avisos.push(e?.message || 'Não foi possível carregar lembretes e checklist.')
+      }
+      if (!cancel) {
+        try {
+          const alvo = conversaInicial
+            ? lista.find((c) => Number(c.id) === Number(conversaInicial))
+            : lista[0]
+          if (alvo) await abrir(alvo.id)
+          else setMensagens([])
+        } catch (e) {
+          avisos.push(e?.message || 'Não foi possível abrir a conversa.')
+        }
+      }
+      if (!cancel) {
+        setErro(avisos.join(' '))
+        setCarregando(false)
       }
     }
     carregar()
