@@ -683,6 +683,11 @@
   padding: 22px 16px;
 }
 
+.lp header select {
+  min-width: 8.75rem;
+  max-width: 11rem;
+}
+
 @media (max-width: 1020px) {
   .lp .desk {
     display: none;

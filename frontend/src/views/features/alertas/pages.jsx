@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { Card, Drawer, Empty, PageHeader, Tabs, Kv } from '@/views/ui'
+import { Banner, Card, Drawer, Empty, PageHeader, Tabs, Kv } from '@/views/ui'
 import { companies } from '@/models/fixtures'
 import { buildAlerts } from '@/models/domain/finance'
 import { useAppViewModel } from '@/viewmodels/AppViewModel'
@@ -29,6 +29,7 @@ export function AlertasPage() {
   return (
     <div>
       <PageHeader kicker="Análise" title="Alertas" subtitle="Eventos financeiros, de conciliação e de conexão neste recorte." />
+      <Banner tone="info" className="mb-4">Demonstração: estes dados não vêm da API e não são gravados no servidor.</Banner>
       <Tabs value={filtro} onChange={(v) => setParams(v === 'todos' ? {} : { filtro: v })} items={[{ id: 'todos', label: 'Todos' }, { id: 'financeiro', label: 'Financeiros' }, { id: 'conciliacao', label: 'Conciliação' }, { id: 'classificacao', label: 'Classificação' }, { id: 'integracao', label: 'Integração' }]} />
       {groups.map((g) => {
         const list = rows.filter((a) => a.group === g.id)

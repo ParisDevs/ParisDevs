@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { Card } from '@/views/ui'
+import { useI18n } from '@/lib/i18n'
 
 export function ConfigCrumbs({ current }) {
+  const { t } = useI18n()
   return (
-    <nav className="mb-4 flex flex-wrap items-center gap-1 text-[13px] text-texto-secundario" aria-label="Navegação">
+    <nav className="mb-4 flex flex-wrap items-center gap-1 text-[13px] text-texto-secundario" aria-label={t.pages.navAria}>
       <Link to="/configuracoes" className="font-medium text-primaria hover:underline">
-        Configurações
+        {t.pages.configHomeTitle}
       </Link>
       <ChevronRight size={14} className="text-faint" aria-hidden />
       <span className="font-medium text-texto">{current}</span>

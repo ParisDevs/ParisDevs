@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { Camera, Pencil, Trash2 } from 'lucide-react'
 import { Badge, Banner, Button, Card, Empty, Field, Input, Kpi, Modal, PageHeader, Select, Table, Td, Kv, Toast } from '@/views/ui'
-import { CARGOS, cargoLabel, fotoSrc } from '@/models/domain/usuario'
-import { PERMISSION_CARGOS, PERMISSION_MODULES, permissionLabel, permissionLevel } from '@/models/domain/configuracao'
+import { CARGOS, fotoSrc } from '@/models/domain/usuario'
+import { PERMISSION_CARGOS, PERMISSION_MODULES, accessLevel } from '@/models/domain/configuracao'
 import { ThemeToggle } from '@/views/components/ThemeToggle'
 import { UserAvatar } from '@/views/components/UserAvatar'
 import { useAppViewModel } from '@/viewmodels/AppViewModel'
@@ -19,6 +19,9 @@ import {
   UFS,
   formatCnpj,
 } from '@/models/domain/filial'
+import { LanguageSelect } from '@/views/components/LanguageSelect'
+import { cargoI18n, interpolate, useI18n } from '@/lib/i18n'
+import { useAccess } from '@/viewmodels/useAccess'
 import { CardAlso, CheckRow, ConfigCrumbs, SettingsNavCard, SettingsSection } from '@/views/features/configuracao/shell'
 
 function cargoTone(cargo) {
@@ -26,13 +29,14 @@ function cargoTone(cargo) {
 }
 
 export function ConfigHomePage() {
+  const { t } = useI18n()
   const { nome, email, foto, cargoNome, filialNome, sections } = useConfiguracaoViewModel()
   return (
     <div className="space-y-6">
       <PageHeader
-        kicker="Configuração"
-        title="Configurações"
-        subtitle="Conta, organização e parâmetros locais deste dispositivo. Open Finance ainda não está operacional."
+        kicker={t.pages.prefKicker}
+        title={t.pages.configHomeTitle}
+        subtitle={t.pages.configHomeSub}
       />
       <Card className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3">
@@ -47,7 +51,7 @@ export function ConfigHomePage() {
           </div>
         </div>
         <Link to="/configuracoes/perfil">
-          <Button variant="secondary">Editar perfil</Button>
+          <Button variant="secondary">{t.pages.editProfile}</Button>
         </Link>
       </Card>
       {sections.map((section) => (
@@ -68,8 +72,8 @@ export function ConfigHomePage() {
 }
 
 export function PerfilPage() {
+  const { can } = useAccess()
   const {
-    gestao,
     form,
     cargoNome,
     filialNome,
@@ -135,7 +139,7 @@ export function PerfilPage() {
           </Button>
         </form>
         <CardAlso>
-          {gestao ? (
+          {can('usuarios') ? (
             <Link to="/configuracoes/usuarios">
               <Button variant="secondary">Cadastro de usuários</Button>
             </Link>
@@ -154,35 +158,38 @@ export function PerfilPage() {
 }
 
 export function PreferenciasPage() {
+  const { t } = useI18n()
+  const p = t.pages
   const { config, saveConfig } = useAppViewModel()
   const [toast, setToast] = useState(null)
   const kinds = {
-    financeiro: 'Financeiro',
-    conciliacao: 'Conciliação',
-    classificacao: 'Classificação',
-    integracao: 'Conexões bancárias',
+    financeiro: p.kindFinance,
+    conciliacao: p.kindRecon,
+    classificacao: p.kindClass,
+    integracao: p.kindIntegr,
   }
   return (
     <div>
-      <PageHeader kicker="Configuração" title="Preferências" subtitle="Tema, alertas e uso geral. As escolhas ficam neste navegador." />
-      <ConfigCrumbs current="Preferências" />
+      <PageHeader kicker={p.prefKicker} title={p.prefTitle} subtitle={p.prefSub} />
+      <ConfigCrumbs current={p.prefTitle} />
       <Card className="max-w-xl space-y-4">
-        <Banner tone="info">Preferências são gravadas só neste dispositivo.</Banner>
-        <Field label="Tema">
+        <Banner tone="info">{p.prefLocal}</Banner>
+        <Field label={p.theme}>
           <ThemeToggle variant="segment" />
         </Field>
-        <h2 className="t-h3 pt-2">Notificações</h2>
+        <LanguageSelect variant="field" />
+        <h2 className="t-h3 pt-2">{p.notif}</h2>
         <CheckRow
           checked={config.notifications.inApp}
           onChange={(e) => saveConfig({ notifications: { ...config.notifications, inApp: e.target.checked } })}
         >
-          Alertas no aplicativo
+          {p.notifInApp}
         </CheckRow>
         <CheckRow
           checked={config.notifications.email}
           onChange={(e) => saveConfig({ notifications: { ...config.notifications, email: e.target.checked } })}
         >
-          Resumo por e-mail (quando o envio estiver configurado)
+          {p.notifEmail}
         </CheckRow>
         {Object.entries(kinds).map(([key, label]) => (
           <CheckRow
@@ -198,7 +205,7 @@ export function PreferenciasPage() {
             {label}
           </CheckRow>
         ))}
-        <Button onClick={() => setToast('Preferências salvas neste dispositivo.')}>Salvar</Button>
+        <Button onClick={() => setToast(p.prefSaved)}>{t.shell.save}</Button>
       </Card>
       <Toast message={toast} />
     </div>
@@ -251,6 +258,8 @@ export function SegurancaPage() {
 }
 
 export function UsuariosPage() {
+  const { t } = useI18n()
+  const p = t.pages
   const {
     q,
     setQ,
@@ -284,50 +293,50 @@ export function UsuariosPage() {
   return (
     <div>
       <PageHeader
-        kicker="Configuração"
-        title="Usuários"
-        subtitle="Cadastro de acesso à organização. Nome, e-mail, cargo e filial no banco."
-        actions={<Button onClick={openCreate}>Novo usuário</Button>}
+        kicker={p.prefKicker}
+        title={p.usersTitle}
+        subtitle={p.usersSub}
+        actions={<Button onClick={openCreate}>{p.newUser}</Button>}
       />
       <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        <Kpi label="Total" value={String(kpis.total)} />
-        <Kpi label="Administrador" value={String(kpis.administrador)} />
-        <Kpi label="Financeiro" value={String(kpis.financeiro)} />
-        <Kpi label="Gerente" value={String(kpis.gerente)} />
-        <Kpi label="Contador" value={String(kpis.contador)} />
+        <Kpi label={p.total} value={String(kpis.total)} />
+        <Kpi label={t.shell.cargoAdmin} value={String(kpis.administrador)} />
+        <Kpi label={t.shell.cargoFinanceiro} value={String(kpis.financeiro)} />
+        <Kpi label={t.shell.cargoGerente} value={String(kpis.gerente)} />
+        <Kpi label={t.shell.cargoContador} value={String(kpis.contador)} />
       </div>
       {erro ? <p className="t-body mb-4 text-erro">{erro}</p> : null}
-      {carregando ? <p className="t-body text-texto-secundario">Carregando...</p> : null}
+      {carregando ? <p className="t-body text-texto-secundario">{t.shell.loading}</p> : null}
       {!carregando ? (
         <Table
-          columns={['Nome', 'E-mail', 'Cargo', 'Filial', 'Ações']}
+          columns={[p.colName, p.colEmail, p.colRole, t.shell.branch, p.actions]}
           empty={
             empty || emptyFiltro ? (
-              <Empty action={empty ? <Button onClick={openCreate}>Novo usuário</Button> : undefined}>
-                {empty ? 'Nenhum usuário cadastrado.' : 'Nenhum usuário neste filtro.'}
+              <Empty action={empty ? <Button onClick={openCreate}>{p.newUser}</Button> : undefined}>
+                {empty ? p.noUsers : p.noUsersFilter}
               </Empty>
             ) : null
           }
-          footer={<span>Exibindo {rows.length} usuários</span>}
+          footer={<span>{interpolate(p.showingUsers, { n: rows.length })}</span>}
           toolbar={
             <div className="grid gap-3 md:grid-cols-3">
               <Input
                 className="max-w-md"
-                placeholder="Buscar nome, e-mail ou cargo"
+                placeholder={p.searchUsers}
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                aria-label="Buscar usuários"
+                aria-label={p.searchUsers}
               />
-              <Select value={cargo} onChange={(e) => setCargo(e.target.value)} aria-label="Cargo">
-                <option value="">Cargo</option>
+              <Select value={cargo} onChange={(e) => setCargo(e.target.value)} aria-label={p.colRole}>
+                <option value="">{p.colRole}</option>
                 {CARGOS.map((c) => (
                   <option key={c} value={c}>
-                    {cargoLabel(c)}
+                    {cargoI18n(t, c)}
                   </option>
                 ))}
               </Select>
-              <Select value={filialId} onChange={(e) => setFilialId(e.target.value)} aria-label="Filial">
-                <option value="">Filial</option>
+              <Select value={filialId} onChange={(e) => setFilialId(e.target.value)} aria-label={t.shell.branch}>
+                <option value="">{t.shell.branch}</option>
                 {filiais.map((f) => (
                   <option key={f.id} value={f.id}>
                     {f.nome}
@@ -342,15 +351,15 @@ export function UsuariosPage() {
               <Td>{u.nome || '—'}</Td>
               <Td>{u.email || '—'}</Td>
               <Td>
-                <Badge tone={cargoTone(u.cargo)}>{cargoLabel(u.cargo)}</Badge>
+                <Badge tone={cargoTone(u.cargo)}>{cargoI18n(t, u.cargo)}</Badge>
               </Td>
               <Td>{u.filialNome || '—'}</Td>
               <Td>
                 <div className="flex flex-wrap gap-1">
-                  <Button variant="ghost" className="h-8 px-2" title="Editar" aria-label="Editar" onClick={() => openEdit(u)}>
+                  <Button variant="ghost" className="h-8 px-2" title={t.shell.edit} aria-label={t.shell.edit} onClick={() => openEdit(u)}>
                     <Pencil size={14} />
                   </Button>
-                  <Button variant="ghost" className="h-8 px-2" title="Excluir" aria-label="Excluir" onClick={() => requestDelete(u)}>
+                  <Button variant="ghost" className="h-8 px-2" title={t.shell.delete} aria-label={t.shell.delete} onClick={() => requestDelete(u)}>
                     <Trash2 size={14} />
                   </Button>
                 </div>
@@ -361,37 +370,33 @@ export function UsuariosPage() {
       ) : null}
       <div className="mt-4">
         <Link className="t-label" to="/configuracoes/permissoes">
-          Perfis e permissões
+          {p.profilesPerms}
         </Link>
       </div>
       <Modal
-        title={formMode === 'criar' ? 'Novo usuário' : 'Editar usuário'}
-        subtitle={
-          formMode === 'criar'
-            ? 'Informe os dados de acesso. A senha é a mesma usada no login.'
-            : 'Altere os dados. Deixe a senha em branco para manter a atual.'
-        }
+        title={formMode === 'criar' ? p.newUserTitle : p.editUserTitle}
+        subtitle={formMode === 'criar' ? p.newUserHint : p.editUserHint}
         open={!!formMode}
         onClose={closeForm}
         footer={
           <>
             <Button type="button" variant="secondary" onClick={closeForm}>
-              Cancelar
+              {t.shell.cancel}
             </Button>
             <Button type="submit" form="usuario-form-dialog" disabled={saving}>
-              Salvar
+              {t.shell.save}
             </Button>
           </>
         }
       >
         <form id="usuario-form-dialog" onSubmit={saveForm} className="space-y-4" noValidate>
-          <Field label="Nome">
+          <Field label={p.colName}>
             <Input value={form.nome} onChange={(e) => patchForm('nome', e.target.value)} />
           </Field>
-          <Field label="E-mail">
+          <Field label={p.colEmail}>
             <Input type="email" value={form.email} onChange={(e) => patchForm('email', e.target.value)} />
           </Field>
-          <Field label="Senha">
+          <Field label={t.password}>
             <Input
               type="password"
               value={form.senha}
@@ -400,18 +405,18 @@ export function UsuariosPage() {
               autoComplete={formMode === 'criar' ? 'new-password' : 'off'}
             />
           </Field>
-          <Field label="Cargo">
+          <Field label={p.colRole}>
             <Select value={form.cargo} onChange={(e) => patchForm('cargo', e.target.value)}>
               {CARGOS.map((c) => (
                 <option key={c} value={c}>
-                  {cargoLabel(c)}
+                  {cargoI18n(t, c)}
                 </option>
               ))}
             </Select>
           </Field>
-          <Field label="Filial">
+          <Field label={t.shell.branch}>
             <Select value={form.idFilial} onChange={(e) => patchForm('idFilial', e.target.value)}>
-              <option value="">Selecione a filial</option>
+              <option value="">{p.selectBranch}</option>
               {filiais.map((f) => (
                 <option key={f.id} value={f.id}>
                   {f.nome}
@@ -423,22 +428,22 @@ export function UsuariosPage() {
         </form>
       </Modal>
       <Modal
-        title="Excluir usuário"
+        title={t.shell.delete}
         open={!!pendingDelete}
         onClose={() => setPendingDelete(null)}
         footer={
           <>
             <Button variant="secondary" onClick={() => setPendingDelete(null)}>
-              Cancelar
+              {t.shell.cancel}
             </Button>
             <Button onClick={remove} disabled={saving}>
-              Excluir
+              {t.shell.delete}
             </Button>
           </>
         }
       >
         <p className="t-body text-texto-secundario">
-          Deseja excluir {pendingDelete?.nome ? pendingDelete.nome : 'este usuário'}? A ação não pode ser desfeita.
+          {pendingDelete?.nome || '—'}
         </p>
       </Modal>
       <Toast message={toast} />
@@ -452,24 +457,28 @@ export function UsuarioEditarPage() {
 }
 
 export function PermissoesPage() {
+  const { t } = useI18n()
+  const p = t.pages
   return (
     <div>
       <PageHeader
-        kicker="Configuração"
-        title="Perfis e permissões"
-        subtitle="Matriz ilustrativa pelos cargos do cadastro. Nada é gravado no banco."
+        kicker={t.pages.prefKicker}
+        title={t.pages.profilesPerms}
+        subtitle={t.pages.itemPermDesc}
       />
-      <ConfigCrumbs current="Permissões" />
+      <ConfigCrumbs current={t.shell.permissions} />
       <Banner tone="info" className="mb-4">
-        O acesso real segue o cargo do usuário. Esta tabela não persiste permissão.
+        {t.pages.itemPermDesc}
       </Banner>
-      <Table columns={['Módulo', ...PERMISSION_CARGOS.map(cargoLabel)]}>
-        {PERMISSION_MODULES.map((modulo, i) => (
-          <tr key={modulo}>
-            <Td>{modulo}</Td>
-            {PERMISSION_CARGOS.map((cargo) => (
-              <Td key={cargo}>{permissionLabel(permissionLevel(cargo, i))}</Td>
-            ))}
+      <Table columns={[t.pages.module, ...PERMISSION_CARGOS.map((c) => cargoI18n(t, c))]}>
+        {PERMISSION_MODULES.map((modulo) => (
+          <tr key={modulo.key}>
+            <Td>{modulo.label}</Td>
+            {PERMISSION_CARGOS.map((cargo) => {
+              const level = accessLevel(cargo, modulo.key)
+              const label = level === 'edit' ? p.permEdit : level === 'view' ? p.permView : p.permNone
+              return <Td key={cargo}>{label}</Td>
+            })}
           </tr>
         ))}
       </Table>

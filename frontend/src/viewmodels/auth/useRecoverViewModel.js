@@ -1,11 +1,10 @@
 import { useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
-import { useAuthCopy } from '@/views/layouts/AuthLayout'
+import { useSearchParams } from 'react-router-dom'
+import { useAuthCopy } from '@/lib/i18n'
 import api from '@/models/api/client'
 
 export function useRecoverViewModel() {
   const { t } = useAuthCopy()
-  const navigate = useNavigate()
   const [params] = useSearchParams()
   const update = params.get('acao') === 'atualizar'
   const [email, setEmail] = useState('')
@@ -29,9 +28,8 @@ export function useRecoverViewModel() {
     setOk('')
     api
       .post('/usuarios/recuperar-senha', { email: email.trim() })
-      .then(() => {
-        setOk(t.recoverOk)
-        setTimeout(() => navigate('/verificacao?origem=senha'), 700)
+      .then((resposta) => {
+        setOk(resposta.data?.message || t.recoverOk)
       })
       .catch(() => setError(t.recoverError))
       .finally(() => setLoading(false))

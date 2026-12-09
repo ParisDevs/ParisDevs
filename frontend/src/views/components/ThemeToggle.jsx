@@ -1,8 +1,10 @@
 import { Moon, Sun } from 'lucide-react'
 import { cn } from '@/lib/cn'
+import { useI18n } from '@/lib/i18n'
 import { useAppViewModel } from '@/viewmodels/AppViewModel'
 
 export function ThemeToggle({ className, variant = 'icon' }) {
+  const { t } = useI18n()
   const { config, saveConfig } = useAppViewModel()
   const dark = config.theme === 'dark'
 
@@ -23,7 +25,7 @@ export function ThemeToggle({ className, variant = 'icon' }) {
           aria-pressed={!dark}
         >
           <Sun size={14} />
-          Claro
+          {t.shell.themeLight}
         </button>
         <button
           type="button"
@@ -35,7 +37,7 @@ export function ThemeToggle({ className, variant = 'icon' }) {
           aria-pressed={dark}
         >
           <Moon size={14} />
-          Escuro
+          {t.shell.themeDark}
         </button>
       </div>
     )
@@ -49,8 +51,8 @@ export function ThemeToggle({ className, variant = 'icon' }) {
         className,
       )}
       onClick={() => setTheme(dark ? 'light' : 'dark')}
-      title={dark ? 'Usar tema claro' : 'Usar tema escuro'}
-      aria-label={dark ? 'Usar tema claro' : 'Usar tema escuro'}
+      title={dark ? t.shell.useLight : t.shell.useDark}
+      aria-label={dark ? t.shell.useLight : t.shell.useDark}
     >
       {dark ? <Sun size={16} /> : <Moon size={16} />}
     </button>

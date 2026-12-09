@@ -6,6 +6,8 @@ import { Badge, Banner, Button, Card, Empty, Field, Input, Kpi, Modal, PageHeade
 import { configStatusMeta } from '@/models/domain/configuracao'
 import { TIPOS_CONTA } from '@/models/domain/contaBancaria'
 import { money } from '@/lib/format'
+import { interpolate, useI18n } from '@/lib/i18n'
+import { useAccess } from '@/viewmodels/useAccess'
 import { useAppViewModel } from '@/viewmodels/AppViewModel'
 import { useConfiguracaoViewModel } from '@/viewmodels/configuracao/useConfiguracaoViewModel'
 import { useContasBancariasViewModel } from '@/viewmodels/configuracao/useContasBancariasViewModel'
@@ -112,6 +114,10 @@ export function BancosPage() {
 }
 
 export function ContasBancariasPage() {
+  const { t } = useI18n()
+  const { can } = useAccess()
+  const podeEditar = can('contas', 'edit')
+  const p = t.pages
   const {
     q,
     setQ,
@@ -144,37 +150,37 @@ export function ContasBancariasPage() {
   return (
     <div>
       <PageHeader
-        kicker="Configuração"
-        title="Contas bancárias"
-        subtitle="Cadastro das contas da organização. Saldo vem da API e não é enviado no formulário."
-        actions={<Button onClick={openCreate}>Nova conta</Button>}
+        kicker={p.prefKicker}
+        title={p.contasTitle}
+        subtitle={p.contasSub}
+        actions={podeEditar ? <Button onClick={openCreate}>{p.newAccount}</Button> : null}
       />
-      <ConfigCrumbs current="Contas bancárias" />
+      <ConfigCrumbs current={p.contasTitle} />
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
-        <Kpi label="Total" value={String(kpis.total)} />
-        <Kpi label="Ativas" value={String(kpis.ativas)} />
-        <Kpi label="Inativas" value={String(kpis.inativas)} />
+        <Kpi label={p.total} value={String(kpis.total)} />
+        <Kpi label={p.active} value={String(kpis.ativas)} />
+        <Kpi label={p.inactive} value={String(kpis.inativas)} />
       </div>
       {erro ? <p className="t-body mb-4 text-erro">{erro}</p> : null}
-      {carregando ? <p className="t-body text-texto-secundario">Carregando...</p> : null}
+      {carregando ? <p className="t-body text-texto-secundario">{t.shell.loading}</p> : null}
       {!carregando ? (
         <Table
-          columns={['Banco', 'Agência', 'Conta', 'Tipo', 'Titular', 'Filial', 'Saldo', 'Status', 'Ações']}
+          columns={[p.bank, p.agency, p.account, p.type, p.holder, t.shell.branch, p.colBalance, p.colStatus, ...(podeEditar ? [p.actions] : [])]}
           empty={
             empty || emptyFiltro ? (
-              <Empty action={empty ? <Button onClick={openCreate}>Nova conta</Button> : undefined}>
-                {empty ? 'Nenhuma conta cadastrada neste recorte.' : 'Nenhuma conta neste filtro.'}
+              <Empty action={empty && podeEditar ? <Button onClick={openCreate}>{p.newAccount}</Button> : undefined}>
+                {empty ? p.noAccountsHere : p.noAccountsFilter}
               </Empty>
             ) : null
           }
-          footer={<span>Exibindo {rows.length} contas</span>}
+          footer={<span>{interpolate(p.showingAccounts, { n: rows.length })}</span>}
           toolbar={
             <Input
               className="max-w-md"
-              placeholder="Buscar banco, conta, titular ou filial"
+              placeholder={p.searchAccounts}
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              aria-label="Buscar contas"
+              aria-label={p.searchAccounts}
             />
           }
         >
@@ -194,54 +200,54 @@ export function ContasBancariasPage() {
               <Td>{a.tipoConta || '—'}</Td>
               <Td>{a.nomeTitular || '—'}</Td>
               <Td>{a.filialNome || '—'}</Td>
-              <Td className="num">{a.balanceUnavailable ? 'Indisponível' : money(a.balance)}</Td>
+              <Td className="num">{a.balanceUnavailable ? t.shell.unavailable : money(a.balance)}</Td>
               <Td>
-                <Badge tone={a.ativo ? 'success' : 'neutral'}>{a.ativo ? 'Ativa' : 'Inativa'}</Badge>
+                <Badge tone={a.ativo ? 'success' : 'neutral'}>{a.ativo ? p.accountActive : p.accountInactive}</Badge>
               </Td>
+              {podeEditar ? (
               <Td>
                 <div className="flex flex-wrap gap-1">
-                  <Button variant="ghost" className="h-8 px-2" title="Editar" aria-label="Editar" onClick={() => openEdit(a)}>
+                  <Button variant="ghost" className="h-8 px-2" title={t.shell.edit} aria-label={t.shell.edit} onClick={() => openEdit(a)}>
                     <Pencil size={14} />
                   </Button>
                   <Button
                     variant="ghost"
                     className="h-8 px-2"
-                    title="Excluir"
-                    aria-label="Excluir"
+                    title={t.shell.delete}
+                    aria-label={t.shell.delete}
                     onClick={() => setPendingDelete(a)}
                   >
                     <Trash2 size={14} />
                   </Button>
                 </div>
               </Td>
+              ) : null}
             </tr>
           ))}
         </Table>
       ) : null}
       <Modal
-        title={formMode === 'criar' ? 'Nova conta bancária' : 'Editar conta bancária'}
+        title={formMode === 'criar' ? p.newBankAccount : p.editBankAccount}
         subtitle={
-          formMode === 'criar'
-            ? 'Informe os dados cadastrais. O saldo não é enviado neste formulário.'
-            : 'Altere os dados cadastrais. O saldo continua sendo lido da API.'
+          formMode === 'criar' ? p.formCreateSub : p.formEditSub
         }
         open={!!formMode}
         onClose={closeForm}
         footer={
           <>
             <Button type="button" variant="secondary" onClick={closeForm}>
-              Cancelar
+              {t.shell.cancel}
             </Button>
             <Button type="submit" form="conta-form-dialog" disabled={saving}>
-              Salvar
+              {t.shell.save}
             </Button>
           </>
         }
       >
         <form id="conta-form-dialog" onSubmit={saveForm} className="space-y-4" noValidate>
-          <Field label="Filial">
+          <Field label={t.shell.branch}>
             <Select value={form.fkFilial} onChange={(e) => patchForm('fkFilial', e.target.value)}>
-              <option value="">Selecione a filial</option>
+              <option value="">{p.selectBranch}</option>
               {filiais.map((f) => (
                 <option key={f.id} value={f.id}>
                   {f.nome}
@@ -250,25 +256,25 @@ export function ContasBancariasPage() {
             </Select>
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Código do banco">
+            <Field label={p.bankCode}>
               <Input value={form.codigoBanco} onChange={(e) => patchForm('codigoBanco', e.target.value)} />
             </Field>
-            <Field label="Instituição">
+            <Field label={p.institution}>
               <Input value={form.nomeInstituicao} onChange={(e) => patchForm('nomeInstituicao', e.target.value)} />
             </Field>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Agência">
+            <Field label={p.agency}>
               <Input value={form.agencia} onChange={(e) => patchForm('agencia', e.target.value)} />
             </Field>
-            <Field label="Dígito">
+            <Field label={p.digit}>
               <Input value={form.agenciaDigito} onChange={(e) => patchForm('agenciaDigito', e.target.value)} />
             </Field>
           </div>
-          <Field label="Número da conta">
+          <Field label={p.accountNumber}>
             <Input value={form.numeroConta} onChange={(e) => patchForm('numeroConta', e.target.value)} />
           </Field>
-          <Field label="Tipo">
+          <Field label={p.type}>
             <Select value={form.tipoConta} onChange={(e) => patchForm('tipoConta', e.target.value)}>
               {tipos.map((tipo) => (
                 <option key={tipo} value={tipo}>
@@ -277,38 +283,38 @@ export function ContasBancariasPage() {
               ))}
             </Select>
           </Field>
-          <Field label="CPF/CNPJ do titular">
+          <Field label={p.holderDoc}>
             <Input value={form.cpfCnpjTitular} onChange={(e) => patchForm('cpfCnpjTitular', e.target.value)} />
           </Field>
-          <Field label="Titular">
+          <Field label={p.holder}>
             <Input value={form.nomeTitular} onChange={(e) => patchForm('nomeTitular', e.target.value)} />
           </Field>
-          <Field label="Status">
+          <Field label={p.colStatus}>
             <Select value={form.ativo ? 'true' : 'false'} onChange={(e) => patchForm('ativo', e.target.value === 'true')}>
-              <option value="true">Ativa</option>
-              <option value="false">Inativa</option>
+              <option value="true">{p.accountActive}</option>
+              <option value="false">{p.accountInactive}</option>
             </Select>
           </Field>
           {formErro ? <p className="t-body text-erro">{formErro}</p> : null}
         </form>
       </Modal>
       <Modal
-        title="Excluir conta bancária"
+        title={p.deleteAccount}
         open={!!pendingDelete}
         onClose={() => setPendingDelete(null)}
         footer={
           <>
             <Button variant="secondary" onClick={() => setPendingDelete(null)}>
-              Cancelar
+              {t.shell.cancel}
             </Button>
             <Button onClick={remove} disabled={saving}>
-              Excluir
+              {t.shell.delete}
             </Button>
           </>
         }
       >
         <p className="t-body">
-          Excluir {pendingDelete?.bank} {pendingDelete?.number}? Contas com operações vinculadas não podem ser removidas.
+          {interpolate(p.deleteAccountBody, { bank: pendingDelete?.bank, number: pendingDelete?.number })}
         </p>
       </Modal>
       <Toast message={toast} />
@@ -381,4 +387,4 @@ export function OpenFinancePage() {
       <Toast message={toast} />
     </div>
   )
-}
+} 

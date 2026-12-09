@@ -9,21 +9,16 @@ export function Dropzone({
   error,
   onFile,
   onHover,
-}
-
-
-
-
-
-
-
-) {
+  reading,
+  title,
+}) {
   return (
     <label
       className={cn(
         'block cursor-pointer rounded-[10px] border border-dashed px-5 py-8 text-center transition-colors',
         hover ? 'border-primaria bg-destaque' : 'border-borda-forte bg-superficie-2',
         error && 'border-erro',
+        reading && 'opacity-70',
       )}
       onDragEnter={(e) => { e.preventDefault(); onHover(true) }}
       onDragOver={(e) => { e.preventDefault(); onHover(true) }}
@@ -38,7 +33,9 @@ export function Dropzone({
       <span className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-borda-forte bg-superficie text-primaria">
         <CloudUpload size={18} />
       </span>
-      <p className="text-[14px] font-semibold">{fileName || 'Arraste o arquivo ou clique para escolher'}</p>
+      <p className="text-[14px] font-semibold">
+        {reading ? title || 'Lendo o arquivo…' : fileName || title || 'Arraste o arquivo ou clique para escolher'}
+      </p>
       <p className="t-apoio mt-1 text-texto-secundario">{hint}</p>
       <input
         type="file"

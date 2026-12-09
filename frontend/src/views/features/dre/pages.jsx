@@ -183,6 +183,7 @@ export function DreComparativaPage() {
   return (
     <div>
       <PageHeader kicker="Relatórios" title="DRE comparativa" />
+      <Banner tone="info" className="mb-4">Demonstração: estes dados não vêm da API e não são gravados no servidor.</Banner>
       <Table columns={['Linha', 'ago/26', 'set/26', 'Variação']}>
         {DRE_LINES.map((l) => {
           const va = Number(a[l.key])

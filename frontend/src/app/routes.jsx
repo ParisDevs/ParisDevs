@@ -74,7 +74,12 @@ import {
   UsuarioEditarPage,
   UsuariosPage,
 } from '@/views/pages/conf/ConfigPages'
-import { AuthedOutlet, ProtectedRoute } from './guards'
+import { NotFoundPage } from '@/views/pages/NotFoundPage'
+import { AuthedOutlet, ProtectedRoute, RequireAccess } from './guards'
+
+function gated(accessKey, element, min = 'view') {
+  return <RequireAccess accessKey={accessKey} min={min}>{element}</RequireAccess>
+}
 
 export function AppRoutes() {
   return (
@@ -97,9 +102,9 @@ export function AppRoutes() {
           <Route path="/empresas" element={<EmpCompaniesPage />} />
           <Route path="/comparar-empresas" element={<EmpComparePage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/operacoes" element={<OperacoesPage />} />
-          <Route path="/operacoes/nova" element={<OperacaoFormPage mode="criar" />} />
-          <Route path="/operacoes/:id/editar" element={<OperacaoFormPage mode="editar" />} />
+          <Route path="/operacoes" element={gated('operacoes', <OperacoesPage />)} />
+          <Route path="/operacoes/nova" element={gated('operacoes', <OperacaoFormPage mode="criar" />, 'edit')} />
+          <Route path="/operacoes/:id/editar" element={gated('operacoes', <OperacaoFormPage mode="editar" />, 'edit')} />
           <Route path="/operacoes/:id" element={<OperacaoDetalhePage />} />
           <Route path="/pendencias" element={<PendenciasPage />} />
           {/* Tela de documentos é demonstração, sem API. Dropzone segue em extratos/importar. */}
@@ -107,7 +112,7 @@ export function AppRoutes() {
           <Route path="/documentos/manual" element={<DocumentoFormPage mode="manual" />} />
           <Route path="/documentos/xml" element={<DocumentoFormPage mode="xml" />} />
           <Route path="/documentos/:id" element={<DocumentoDetalhePage />} /> */}
-          <Route path="/conexoes" element={<ConexoesPage />} />
+          <Route path="/conexoes" element={gated('conexoes', <ConexoesPage />)} />
           <Route path="/extratos" element={<ExtratosPage />} />
           <Route path="/extratos/importar" element={<ImportarExtratoPage />} />
           <Route path="/extratos/:id" element={<ExtratoDetalhePage />} />
@@ -120,11 +125,11 @@ export function AppRoutes() {
           <Route path="/conciliacao/:id" element={<ConciliacaoDetalhePage />} />
           <Route path="/equipe" element={<EquipePage />} />
           <Route path="/equipe/:id" element={<EquipePage />} />
-          <Route path="/ia" element={<IaHomePage />} />
-          <Route path="/ia/fila" element={<IaFilaPage />} />
-          <Route path="/ia/revisao/:id" element={<IaRevisaoPage />} />
-          <Route path="/ia/aprendizado" element={<IaAprendizadoPage />} />
-          <Route path="/ia/insights" element={<IaInsightsPage />} />
+          <Route path="/ia" element={gated('ia', <IaHomePage />)} />
+          <Route path="/ia/fila" element={gated('ia', <IaFilaPage />)} />
+          <Route path="/ia/revisao/:id" element={gated('ia', <IaRevisaoPage />)} />
+          <Route path="/ia/aprendizado" element={gated('ia', <IaAprendizadoPage />)} />
+          <Route path="/ia/insights" element={gated('ia', <IaInsightsPage />)} />
           {/* <Route path="/plano-de-contas" element={<PlanoPage />} /> */}
           <Route path="/centros-de-custo" element={<CentrosPage />} />
           <Route path="/regras-classificacao" element={<RegrasClassPage />} />
@@ -148,24 +153,25 @@ export function AppRoutes() {
           <Route path="/configuracoes/perfil" element={<PerfilPage />} />
           <Route path="/configuracoes/preferencias" element={<PreferenciasPage />} />
           <Route path="/configuracoes/seguranca" element={<SegurancaPage />} />
-          <Route path="/configuracoes/usuarios" element={<UsuariosPage />} />
-          <Route path="/configuracoes/usuarios/:id" element={<UsuarioEditarPage />} />
-          <Route path="/configuracoes/permissoes" element={<PermissoesPage />} />
-          <Route path="/configuracoes/organizacao" element={<OrganizacaoPage />} />
+          <Route path="/configuracoes/usuarios" element={gated('usuarios', <UsuariosPage />)} />
+          <Route path="/configuracoes/usuarios/:id" element={gated('usuarios', <UsuarioEditarPage />)} />
+          <Route path="/configuracoes/permissoes" element={gated('permissoes', <PermissoesPage />)} />
+          <Route path="/configuracoes/organizacao" element={gated('organizacao', <OrganizacaoPage />)} />
           <Route path="/configuracoes/cnpjs" element={<CnpjsPage />} />
           <Route path="/configuracoes/cnpjs/novo" element={<CnpjFormPage />} />
           <Route path="/configuracoes/cnpjs/:id" element={<CnpjFormPage />} />
           <Route path="/configuracoes/bancos" element={<BancosPage />} />
-          <Route path="/configuracoes/contas" element={<ContasBancariasPage />} />
-          <Route path="/configuracoes/open-finance" element={<OpenFinancePage />} />
+          <Route path="/configuracoes/contas" element={gated('contas', <ContasBancariasPage />)} />
+          <Route path="/configuracoes/open-finance" element={gated('openFinance', <OpenFinancePage />)} />
           <Route path="/configuracoes/erp" element={<Navigate to="/configuracoes/open-finance" replace />} />
-          <Route path="/configuracoes/credenciais" element={<CredenciaisPage />} />
-          <Route path="/configuracoes/ia" element={<IaConfigPage />} />
+          <Route path="/configuracoes/credenciais" element={gated('openFinance', <CredenciaisPage />)} />
+          <Route path="/configuracoes/ia" element={gated('iaConfig', <IaConfigPage />)} />
           <Route path="/configuracoes/limites" element={<LimitesPage />} />
-          <Route path="/configuracoes/regras" element={<RegrasFinPage />} />
+          <Route path="/configuracoes/regras" element={gated('regras', <RegrasFinPage />)} />
           <Route path="/configuracoes/moeda" element={<MoedaPage />} />
           <Route path="/configuracoes/plano-padrao" element={<PlanoPadraoPage />} />
-          <Route path="/configuracoes/auditoria" element={<AuditoriaPage />} />
+          <Route path="/configuracoes/auditoria" element={gated('auditoria', <AuditoriaPage />)} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Route>
     </Routes>

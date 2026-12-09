@@ -471,7 +471,7 @@ export function ConciliacaoListaPage() {
   const { saidas, categorias, classificar, salvandoId, carregando, erro, toast, setToast } = useConciliacaoViewModel()
   const [params] = useSearchParams()
   const estado = params.get('estado') === 'conciliado' ? 'conciliado' : 'pendente'
-  const titulo = estado === 'conciliado' ? 'Classificados' : 'Sem categoria'
+  const titulo = estado === 'conciliado' ? 'Classificados' : 'Pendências'
   const filtradas = useMemo(() => filtrarSaidas(saidas, { situacao: estado }), [saidas, estado])
 
   return (

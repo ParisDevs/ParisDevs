@@ -2,9 +2,11 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { listarContasBancarias } from '@/models/api/contaBancariaService'
 import { buscarOperacaoPorId, excluirOperacao, listarOperacoes } from '@/models/api/operacaoService'
-import { mapConta, mapOperacao, scopedAccounts } from '@/models/domain/dashboardBanking'
+import { isTransferencia, mapConta, mapOperacao, scopedAccounts } from '@/models/domain/dashboardBanking'
 import { periodRange } from '@/lib/period'
 import { useAppViewModel } from '@/viewmodels/AppViewModel'
+
+const PAGE_SIZE = 50
 
 function mapear(contasDto, opsDto) {
   const contas = (contasDto || []).map(mapConta).filter((a) => a.id)
@@ -14,11 +16,12 @@ function mapear(contasDto, opsDto) {
 }
 
 export function useExtratosViewModel() {
-  const { scope, period } = useAppViewModel()
+  const { scope, period, filiais, setPeriod } = useAppViewModel()
   const [q, setQ] = useState('')
   const [tipo, setTipo] = useState('')
   const [bank, setBank] = useState('')
   const [accountId, setAccountId] = useState('')
+  const [page, setPage] = useState(0)
   const [contas, setContas] = useState([])
   const [operacoes, setOperacoes] = useState([])
   const [carregando, setCarregando] = useState(true)
@@ -91,6 +94,51 @@ export function useExtratosViewModel() {
 
   const contasFiltro = allScoped.filter((a) => !bank || a.bank === bank)
   const noPeriodo = operacoes.some((t) => scopedIds.has(t.accountId) && t.date >= inicio && t.date < fim)
+  const hasFilters = Boolean(q.trim() || tipo || bank || accountId)
+
+  const monthsWithData = useMemo(() => {
+    const set = new Set()
+    operacoes.forEach((t) => {
+      if (scopedIds.has(t.accountId) && t.date) set.add(t.date.slice(0, 7))
+    })
+    return [...set].sort()
+  }, [operacoes, scopedIds])
+
+  const suggestedPeriod = [...monthsWithData].reverse().find((m) => m !== period) || ''
+
+  const totais = useMemo(() => {
+    const transfers = rows.filter((t) => isTransferencia(t))
+    const gerenciais = rows.filter((t) => !isTransferencia(t))
+    const entradas = gerenciais.filter((t) => t.entrada).reduce((s, t) => s + t.amount, 0)
+    const saidas = gerenciais.filter((t) => t.saida).reduce((s, t) => s + t.amount, 0)
+    return {
+      qtd: rows.length,
+      transfers: transfers.length,
+      entradas,
+      saidas,
+      liquido: entradas - saidas,
+    }
+  }, [rows])
+
+  const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE))
+  const pageSafe = Math.min(page, pageCount - 1)
+  const pagedRows = rows.slice(pageSafe * PAGE_SIZE, pageSafe * PAGE_SIZE + PAGE_SIZE)
+
+  useEffect(() => {
+    setPage(0)
+  }, [q, tipo, bank, accountId, period, scope])
+
+  const filialNome =
+    scope === 'grupo'
+      ? ''
+      : String(filiais.find((f) => String(f.idFilial) === String(scope))?.razaoSocial || '')
+
+  function clearFilters() {
+    setQ('')
+    setTipo('')
+    setBank('')
+    setAccountId('')
+  }
 
   async function remove() {
     if (!pendingDelete?.id) return
@@ -120,7 +168,18 @@ export function useExtratosViewModel() {
     setAccountId,
     banks,
     contasFiltro,
-    rows,
+    rows: pagedRows,
+    allRows: rows,
+    page: pageSafe,
+    pageCount,
+    pageSize: PAGE_SIZE,
+    setPage,
+    totais,
+    hasFilters,
+    suggestedPeriod,
+    filialNome,
+    setPeriod,
+    clearFilters,
     carregando,
     erro,
     toast,
@@ -136,8 +195,9 @@ export function useExtratosViewModel() {
 export function useExtratoDetalheViewModel() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const { scope } = useAppViewModel()
+  const { scope, period } = useAppViewModel()
   const [operacao, setOperacao] = useState(null)
+  const [foraRecorte, setForaRecorte] = useState(false)
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
   const [toast, setToast] = useState('')
@@ -155,14 +215,20 @@ export function useExtratoDetalheViewModel() {
         const contas = (contasDto || []).map(mapConta).filter((a) => a.id)
         const byId = Object.fromEntries(contas.map((a) => [a.id, a]))
         const mapped = mapOperacao(dto, byId)
-        if (scope !== 'grupo' && Number(byId[mapped.accountId]?.companyId) !== Number(scope)) {
+        if (!mapped.id) {
           setOperacao(null)
+          setForaRecorte(false)
           return
         }
-        setOperacao(mapped.id ? mapped : null)
+        const outraFilial =
+          scope !== 'grupo' && Number(byId[mapped.accountId]?.companyId) !== Number(scope)
+        const outroMes = Boolean(mapped.competence && period && mapped.competence !== period)
+        setForaRecorte(Boolean(outraFilial || outroMes))
+        setOperacao(mapped)
       } catch (err) {
         if (ativo) {
           setOperacao(null)
+          setForaRecorte(false)
           setErro(err.message || 'Não foi possível consultar o lançamento.')
         }
       } finally {
@@ -173,7 +239,7 @@ export function useExtratoDetalheViewModel() {
     return () => {
       ativo = false
     }
-  }, [id, scope])
+  }, [id, scope, period])
 
   async function remove() {
     setSaving(true)
@@ -201,5 +267,6 @@ export function useExtratoDetalheViewModel() {
     saving,
     remove,
     missing: !carregando && !operacao,
+    foraRecorte,
   }
 }

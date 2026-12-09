@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { listarUsuarios } from '@/models/api/usuarioService'
 import {
   atualizarEventoEquipe,
   atualizarItemChecklistEquipe,
@@ -13,6 +12,7 @@ import {
   listarConversasEquipe,
   listarEventosEquipe,
   listarMensagensEquipe,
+  listarPessoasEquipe,
   marcarLeituraEquipe,
   removerEventoEquipe,
   removerItemChecklistEquipe,
@@ -84,7 +84,7 @@ export function useEquipeViewModel(conversaInicial) {
       try {
         setCarregando(true)
         setErro('')
-        const [lista, pessoas] = await Promise.all([recarregarLista(), listarUsuarios()])
+        const [lista, pessoas] = await Promise.all([recarregarLista(), listarPessoasEquipe()])
         if (cancel) return
         setColegas(Array.isArray(pessoas) ? pessoas : [])
         await recarregarTrilho(periodo.ano, periodo.mes)

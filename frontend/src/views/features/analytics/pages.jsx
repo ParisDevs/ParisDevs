@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom'
 import { BarCard, LineCard } from '@/views/charts'
-import { PageHeader, Table, Td, Tabs } from '@/views/ui'
+import { Banner, PageHeader, Table, Td, Tabs } from '@/views/ui'
 import { MONTHS, companies } from '@/models/fixtures'
 import { lastMonth } from '@/models/domain/finance'
 import { statementFromTransactions } from '@/models/domain/banking'
@@ -18,6 +18,7 @@ export function AnalyticsPage() {
   return (
     <div>
       <PageHeader kicker="Relatórios" title="Analytics" subtitle="Indicadores a partir das movimentações classificadas no extrato." />
+      <Banner tone="info" className="mb-4">Demonstração: estes dados não vêm da API e não são gravados no servidor.</Banner>
       <Tabs value={aba} onChange={(v) => setParams({ aba: v })} items={[{ id: 'evolucao', label: 'Evolução' }, { id: 'empresas', label: 'Empresas' }, { id: 'indicadores', label: 'Indicadores' }, { id: 'periodos', label: 'Períodos' }]} />
       <div className="mt-4">
         {aba === 'evolucao' ? <LineCard title="Evolução mensal" data={series} series={[{ key: 'receita', name: 'Receita', color: '#0B5D4E' }, { key: 'despesa', name: 'Despesa', color: '#8B9B98' }, { key: 'resultado', name: 'Resultado', color: '#0E7C56' }]} /> : null}

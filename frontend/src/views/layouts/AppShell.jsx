@@ -21,33 +21,40 @@ import {
   Store,
   TrendingUp,
   Search,
+  Sparkles,
   Users,
 } from 'lucide-react'
 import { useEffect, useRef, useState, } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { AiChatbot } from '@/views/components/AiChatbot'
 import { BrandMark } from '@/views/components/BrandMark'
-import { GROUP_NAME, companies } from '@/models/fixtures'
+import { GROUP_NAME } from '@/models/fixtures'
 import { monthLong } from '@/lib/format'
 import { fotoSrc } from '@/models/domain/usuario'
 import { UserAvatar } from '@/views/components/UserAvatar'
 import { cn } from '@/lib/cn'
+import { interpolate, useI18n } from '@/lib/i18n'
+import { LanguageSelect } from '@/views/components/LanguageSelect'
+import { ThemeToggle } from '@/views/components/ThemeToggle'
+import { canAccess } from '@/models/domain/configuracao'
 import { useAppViewModel } from '@/viewmodels/AppViewModel'
 import { useEquipeNaoLidas } from '@/viewmodels/equipe/useEquipeNaoLidas'
 import { Button, Input, Modal } from '../ui'
 
-const SETTINGS = [
-  { to: '/configuracoes/perfil', label: 'Meu perfil' },
-  { to: '/configuracoes/preferencias', label: 'Preferências' },
-  { to: '/configuracoes/seguranca', label: 'Segurança' },
-  { to: '/configuracoes/usuarios', label: 'Cadastro de usuários', admin: true },
-  { to: '/configuracoes/permissoes', label: 'Permissões', admin: true },
-  { to: '/configuracoes/organizacao', label: 'Organização', admin: true },
-  { to: '/configuracoes/open-finance', label: 'Open Finance', admin: true },
-  { to: '/configuracoes/ia', label: 'API de IA', admin: true },
-  { to: '/configuracoes/regras', label: 'Regras financeiras', admin: true },
-  { to: '/configuracoes/auditoria', label: 'Auditoria', admin: true },
-]
+function settingsItems(s) {
+  return [
+    { to: '/configuracoes/perfil', label: s.myProfile },
+    { to: '/configuracoes/preferencias', label: s.preferences },
+    { to: '/configuracoes/seguranca', label: s.security },
+    { to: '/configuracoes/usuarios', label: s.users, access: 'usuarios' },
+    { to: '/configuracoes/permissoes', label: s.permissions, access: 'permissoes' },
+    { to: '/configuracoes/organizacao', label: s.organization, access: 'organizacao' },
+    { to: '/configuracoes/open-finance', label: s.openFinance, access: 'openFinance' },
+    { to: '/configuracoes/ia', label: s.aiApi, access: 'iaConfig' },
+    { to: '/configuracoes/regras', label: s.financialRules, access: 'regras' },
+    { to: '/configuracoes/auditoria', label: s.audit, access: 'auditoria' },
+  ]
+}
 
 function TopbarSelect({
   className,
@@ -79,45 +86,59 @@ function TopbarSelect({
 
 
 
-const OPERACAO_ITEMS = [
-  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/operacoes', label: 'Operações', icon: ArrowLeftRight },
-  { to: '/conexoes', label: 'Conexões bancárias', icon: Plug },
-  { to: '/extratos', label: 'Extratos', icon: Landmark },
-  { to: '/conciliacao', label: 'Conciliação', icon: Scale },
-  // { to: '/documentos', label: 'Documentos', icon: FileText, count: 'documentos' },
-]
+function operacaoItems(s, cargo) {
+  const items = [
+    { to: '/dashboard', label: s.dashboard, icon: LayoutDashboard },
+    { to: '/operacoes', label: s.operations, icon: ArrowLeftRight },
+    { to: '/conexoes', label: s.bankConnections, icon: Plug },
+    { to: '/extratos', label: s.statements, icon: Landmark },
+    { to: '/conciliacao', label: s.reconciliation, icon: Scale },
+  ]
+  if (canAccess(cargo, 'ia')) {
+    items.push({ to: '/ia', label: s.classification, icon: Sparkles })
+  }
+  return items
+}
 
-const ANALISE_PRIMARY = { to: '/dre', label: 'Relatórios', icon: PieChart }
-const ANALISE_MORE = [
-  { to: '/fluxo-de-caixa', label: 'Fluxo de caixa', icon: TrendingUp },
-  { to: '/analytics', label: 'Analytics', icon: BarChart3 },
-  { to: '/alertas', label: 'Alertas', icon: Bell },
-]
-const ANALISE_ITEMS = [ANALISE_PRIMARY, ...ANALISE_MORE]
+function analiseItemsOf(s) {
+  return [
+    { to: '/dre', label: s.reports, icon: PieChart },
+    { to: '/dre/historico', label: s.dreHistory, icon: CalendarRange },
+    { to: '/fluxo-de-caixa', label: s.cashFlow, icon: TrendingUp },
+    { to: '/analytics', label: s.analytics, icon: BarChart3 },
+    { to: '/alertas', label: s.alerts, icon: Bell },
+  ]
+}
 
-const MODULES = [
-  { to: '/configuracoes/usuarios', label: 'Cadastro de usuários', icon: Users },
-  { to: '/configuracoes/organizacao', label: 'Cadastro de empresa', icon: Building2 },
-  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-]
+function modulesItems(s) {
+  return [
+    { to: '/configuracoes/usuarios', label: s.users, icon: Users, access: 'usuarios' },
+    { to: '/configuracoes/organizacao', label: s.companyRegister, icon: Building2, access: 'organizacao' },
+    { to: '/dashboard', label: s.dashboard, icon: LayoutDashboard },
+  ]
+}
 
 function navSectionActive(items, pathname) {
   return items.some((item) => (item.to === '/dashboard' ? pathname === '/dashboard' : pathname === item.to || pathname.startsWith(`${item.to}/`)))
 }
 
 export function AppShell() {
+  const { t } = useI18n()
+  const s = t.shell
   const { session, usuario, scope, period, periodMonths, filiais: filiaisApi, setScope, setPeriod, logout, txFilter, setTxFilter } = useAppViewModel()
   const equipeNaoLidas = useEquipeNaoLidas()
   const displayName = usuario?.nome ?? session?.name ?? ''
   const navigate = useNavigate()
   const location = useLocation()
   const onExtratos = location.pathname.startsWith('/extratos')
-  const admin = session?.role === 'administrador'
-  const settingsItems = SETTINGS.filter((item) => !item.admin || admin)
-  const settingsActive = settingsItems.some((item) => location.pathname === item.to || location.pathname.startsWith(`${item.to}/`))
+  const cargo = usuario?.cargo
+  const opItems = operacaoItems(s, cargo)
+  const analiseItems = analiseItemsOf(s)
+  const moduleItems = modulesItems(s).filter((item) => !item.access || canAccess(cargo, item.access))
+  const settingsList = settingsItems(s).filter((item) => !item.access || canAccess(cargo, item.access))
+  const settingsActive = settingsList.some((item) => location.pathname === item.to || location.pathname.startsWith(`${item.to}/`))
   const [confOpen, setConfOpen] = useState(true)
-  const [analiseOpen, setAnaliseOpen] = useState(() => navSectionActive(ANALISE_MORE, location.pathname))
+  const [analiseOpen, setAnaliseOpen] = useState(true)
   const [userMenu, setUserMenu] = useState(false)
   const userMenuRef = useRef(null)
   const [modulesMenu, setModulesMenu] = useState(false)
@@ -174,7 +195,7 @@ export function AppShell() {
   }, [scope, branch])
 
   useEffect(() => {
-    if (navSectionActive(ANALISE_MORE, location.pathname)) setAnaliseOpen(true)
+    if (navSectionActive(analiseItems, location.pathname)) setAnaliseOpen(true)
     if (location.pathname.startsWith('/configuracoes') || location.pathname.startsWith('/plano-de-contas')) setConfOpen(true)
   }, [location.pathname])
 
@@ -258,7 +279,7 @@ export function AppShell() {
         <div className="relative flex h-16 shrink-0 items-center justify-between gap-2 border-b border-white/[0.07] px-4">
           <NavLink to="/dashboard" className="min-w-0 no-underline">
             <BrandMark />
-            <span className="mt-0.5 block text-[10px] font-medium tracking-[0.14em] text-white/32 uppercase">Gestão financeira</span>
+            <span className="mt-0.5 block text-[10px] font-medium tracking-[0.14em] text-white/32 uppercase">{s.financeMgmt}</span>
           </NavLink>
           <button
             type="button"
@@ -267,7 +288,7 @@ export function AppShell() {
               setOpen(false)
               if (window.matchMedia('(min-width: 1024px)').matches) hideSidebar()
             }}
-            aria-label="Ocultar menu"
+            aria-label={s.hideMenu}
           >
             <PanelLeftClose size={16} />
           </button>
@@ -275,24 +296,24 @@ export function AppShell() {
 
         <nav className="nav-scroll relative flex flex-1 flex-col gap-6 px-3 py-5">
           <div>
-            <p className="mb-1.5 px-2.5 text-[10.5px] font-semibold tracking-[0.14em] text-white/32 uppercase">Operação</p>
-            <div className="flex flex-col gap-px">{renderNavLinks(OPERACAO_ITEMS)}</div>
+            <p className="mb-1.5 px-2.5 text-[10.5px] font-semibold tracking-[0.14em] text-white/32 uppercase">{s.operation}</p>
+            <div className="flex flex-col gap-px">{renderNavLinks(opItems)}</div>
           </div>
           {renderNavDropdown(
-            'Análise',
+            s.analysis,
             analiseOpen,
             () => setAnaliseOpen((v) => !v),
-            navSectionActive(ANALISE_ITEMS, location.pathname),
-            analiseOpen ? ANALISE_ITEMS : [ANALISE_PRIMARY],
+            navSectionActive(analiseItems, location.pathname),
+            analiseItems,
           )}
           {renderNavDropdown(
-            'Configuração',
+            s.configuration,
             confOpen,
             () => setConfOpen((v) => !v),
             settingsActive || location.pathname.startsWith('/configuracoes'),
             confOpen
               ? [
-                  { to: '/configuracoes', label: 'Configurações', icon: Settings },
+                  { to: '/configuracoes', label: s.settings, icon: Settings },
                 ]
               : [],
           )}
@@ -307,7 +328,7 @@ export function AppShell() {
             />
             <div className="min-w-0">
               <strong className="block truncate text-[12.5px] font-semibold text-white/90">{GROUP_NAME}</strong>
-              <p className="truncate text-[11px] text-white/38">{companies.length} empresas · Corporativo</p>
+              <p className="truncate text-[11px] text-white/38">{interpolate(s.companiesCount, { n: filiaisApi.length })}</p>
             </div>
           </div>
           <button
@@ -316,7 +337,7 @@ export function AppShell() {
             onClick={() => setConfirmLeave(true)}
           >
             <LogOut size={15} strokeWidth={1.7} />
-            Sair
+            {s.logout}
           </button>
         </div>
       </aside>
@@ -328,7 +349,7 @@ export function AppShell() {
               type="button"
               className={`inline-flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[6px] text-texto-secundario hover:bg-superficie-2 ${collapsed ? '' : 'lg:hidden'}`}
               onClick={showSidebar}
-              aria-label="Mostrar menu"
+              aria-label={s.showMenu}
             >
               <PanelLeft size={16} />
             </button>
@@ -339,31 +360,31 @@ export function AppShell() {
                   <Search size={14} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-faint" />
                   <Input
                     className="h-9 w-full py-0 pl-9 text-[13px] leading-9"
-                    placeholder="Buscar lançamento"
+                    placeholder={s.searchTxn}
                     value={txFilter.search}
                     onChange={(e) => setTxFilter({ search: e.target.value })}
-                    aria-label="Buscar lançamento"
+                    aria-label={s.searchTxn}
                   />
                 </label>
               ) : (
                 <>
-                  <TopbarSelect value={empresa} onChange={(e) => onEmpresa(e.target.value)} className="min-w-[13.75rem]" aria-label="Empresa" icon={<Building2 size={14} />}>
-                    <option value="grupo">Todas as empresas</option>
+                  <TopbarSelect value={empresa} onChange={(e) => onEmpresa(e.target.value)} className="min-w-[13.75rem]" aria-label={s.company} icon={<Building2 size={14} />}>
+                    <option value="grupo">{s.allCompanies}</option>
                     {filiaisApi.map((f) => (
                       <option key={f.idFilial} value={String(f.idFilial)}>
                         {f.razaoSocial}
                       </option>
                     ))}
                   </TopbarSelect>
-                  <TopbarSelect value={branch} onChange={(e) => onFilial(e.target.value)} className="min-w-[13.75rem]" aria-label="Filial" icon={<Store size={14} />}>
-                    <option value="todas">Todas as filiais</option>
+                  <TopbarSelect value={branch} onChange={(e) => onFilial(e.target.value)} className="min-w-[13.75rem]" aria-label={s.branch} icon={<Store size={14} />}>
+                    <option value="todas">{s.allBranches}</option>
                     {filiais.map((f) => (
                       <option key={f.idFilial} value={String(f.idFilial)}>
                         {f.razaoSocial}
                       </option>
                     ))}
                   </TopbarSelect>
-                  <TopbarSelect value={period} onChange={(e) => setPeriod(e.target.value)} className="min-w-[12.5rem]" aria-label="Período" icon={<CalendarRange size={14} />}>
+                  <TopbarSelect value={period} onChange={(e) => setPeriod(e.target.value)} className="min-w-[12.5rem]" aria-label={s.period} icon={<CalendarRange size={14} />}>
                     {(periodMonths || []).map((m) => (
                       <option key={m} value={m}>
                         {monthLong(m)}
@@ -375,13 +396,15 @@ export function AppShell() {
             </div>
 
             <div className="ml-auto flex shrink-0 items-center gap-1.5">
+              <LanguageSelect variant="icon" />
+              <ThemeToggle />
               <div className="relative" ref={modulesMenuRef}>
                 <button
                   type="button"
                   className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-[6px] text-texto-secundario hover:bg-superficie-2"
                   onClick={() => setModulesMenu((v) => !v)}
-                  title="Módulos"
-                  aria-label="Módulos"
+                  title={s.modules}
+                  aria-label={s.modules}
                   aria-expanded={modulesMenu}
                   aria-haspopup="menu"
                 >
@@ -392,7 +415,7 @@ export function AppShell() {
                     role="menu"
                     className="absolute top-[calc(100%+8px)] right-0 z-30 min-w-[220px] rounded-[12px] border border-borda bg-superficie py-1 shadow-[0_8px_24px_rgba(13,31,27,0.12)]"
                   >
-                    {MODULES.map((item) => {
+                    {moduleItems.map((item) => {
                       const Icon = item.icon
                       return (
                         <button
@@ -420,8 +443,8 @@ export function AppShell() {
                   location.pathname.startsWith('/equipe') ? 'bg-superficie-2 text-texto' : 'text-texto-secundario',
                 )}
                 onClick={() => navigate('/equipe')}
-                title="Conversas"
-                aria-label="Conversas"
+                title={s.chats}
+                aria-label={s.chats}
               >
                 <MessagesSquare size={16} />
                 {equipeNaoLidas > 0 ? (
@@ -430,10 +453,10 @@ export function AppShell() {
                   </span>
                 ) : null}
               </button>
-              <button type="button" className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-[6px] text-texto-secundario hover:bg-superficie-2" onClick={() => navigate('/alertas')} aria-label="Notificações">
+              <button type="button" className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-[6px] text-texto-secundario hover:bg-superficie-2" onClick={() => navigate('/alertas')} aria-label={s.notifications}>
                 <Bell size={16} />
               </button>
-              <button type="button" className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-[6px] text-texto-secundario hover:bg-superficie-2" title="Central de ajuda" aria-label="Ajuda">
+              <button type="button" className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-[6px] text-texto-secundario hover:bg-superficie-2" title={s.helpCenter} aria-label={s.help}>
                 <CircleHelp size={16} />
               </button>
               <div className="relative" ref={userMenuRef}>
@@ -450,11 +473,11 @@ export function AppShell() {
                 {userMenu ? (
                   <div role="menu" className="absolute top-[calc(100%+8px)] right-0 z-30 min-w-[180px] rounded-[12px] border border-borda bg-superficie py-1 shadow-[0_8px_24px_rgba(13,31,27,0.12)]">
                     <button type="button" role="menuitem" className="t-body flex w-full px-3 py-2 text-left hover:bg-superficie-2" onClick={() => { setUserMenu(false); navigate('/configuracoes/perfil') }}>
-                      Meu perfil
+                      {s.myProfile}
                     </button>
                     <button type="button" role="menuitem" className="t-body flex w-full items-center gap-2 px-3 py-2 text-left text-texto-secundario hover:bg-superficie-2" onClick={() => { setUserMenu(false); setConfirmLeave(true) }}>
                       <LogOut size={14} />
-                      Sair
+                      {s.logout}
                     </button>
                   </div>
                 ) : null}
@@ -471,19 +494,19 @@ export function AppShell() {
       <AiChatbot />
 
       <Modal
-        title="Sair do sistema"
+        title={s.logoutTitle}
         open={confirmLeave}
         onClose={() => setConfirmLeave(false)}
         footer={
           <>
             <Button variant="secondary" onClick={() => setConfirmLeave(false)}>
-              Cancelar
+              {s.cancel}
             </Button>
-            <Button onClick={confirmLogout}>Sair</Button>
+            <Button onClick={confirmLogout}>{s.logout}</Button>
           </>
         }
       >
-        <p className="t-body text-texto-secundario">Deseja encerrar a sessão? Você precisará entrar novamente para continuar.</p>
+        <p className="t-body text-texto-secundario">{s.logoutBody}</p>
       </Modal>
     </div>
   )

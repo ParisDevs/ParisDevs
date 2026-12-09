@@ -3,10 +3,10 @@ import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Building2 } from 'lucide-react'
 import { Banner, Button, Card, Field, Input } from '@/views/ui'
+import { useI18n } from '@/lib/i18n'
 import { useAppViewModel } from '@/viewmodels/AppViewModel'
 import { useLoginViewModel } from '@/viewmodels/auth/useLoginViewModel'
 import { useRecoverViewModel } from '@/viewmodels/auth/useRecoverViewModel'
-import { useSsoViewModel } from '@/viewmodels/auth/useSsoViewModel'
 
 function AuthCard({
   kicker,
@@ -142,7 +142,7 @@ export function LoginPage() {
           </Link>
 
           <Link className="t-label" to="/">
-            Apresentação
+            {t.presentation}
           </Link>
         </div>
       </form>
@@ -155,7 +155,7 @@ export function RecoverPage() {
 
   return (
     <AuthCard
-      kicker="Acesso"
+      kicker={t.loginKicker}
       title={update ? t.updateTitle : t.recoverTitle}
       subtitle={t.recoverHint}
     >
@@ -190,6 +190,7 @@ export function RecoverPage() {
 }
 
 export function MfaPage() {
+  const { t } = useI18n()
   const { session } = useAppViewModel()
   const navigate = useNavigate()
   const [params] = useSearchParams()
@@ -203,7 +204,7 @@ export function MfaPage() {
     e.preventDefault()
 
     if (code.replace(/\D/g, '').length !== 6) {
-      setError('Código inválido. Tente novamente.')
+      setError(t.codeInvalid)
       return
     }
 
@@ -217,12 +218,12 @@ export function MfaPage() {
 
   return (
     <AuthCard
-      kicker="Verificação"
-      title="Duas etapas"
-      subtitle="Informe o código de 6 dígitos enviado para o canal cadastrado. Neste ambiente o código é de demonstração."
+      kicker={t.verification}
+      title={t.mfaTitle}
+      subtitle={t.mfaSubtitle}
     >
       <form onSubmit={submit} className="space-y-4">
-        <Field label="Código" error={error || undefined}>
+        <Field label={t.code} error={error || undefined}>
           <Input
             inputMode="numeric"
             maxLength={6}
@@ -240,36 +241,30 @@ export function MfaPage() {
             checked={remember}
             onChange={(e) => setRemember(e.target.checked)}
           />
-          Lembrar este dispositivo
+          {t.rememberDevice}
         </label>
 
         {info ? <Banner tone="info">{info}</Banner> : null}
 
         <Button type="submit" className="w-full">
-          Confirmar
+          {t.confirm}
         </Button>
 
         <div className="flex justify-between">
           <button
             type="button"
             className="t-label"
-            onClick={() =>
-              setInfo('Código enviado. Verifique sua caixa de entrada.')
-            }
+            onClick={() => setInfo(t.codeSentInbox)}
           >
-            Reenviar código
+            {t.resendCode}
           </button>
 
           <button
             type="button"
             className="t-label"
-            onClick={() =>
-              setInfo(
-                'Use o aplicativo autenticador ou o código do e-mail.'
-              )
-            }
+            onClick={() => setInfo(t.useAuthenticator)}
           >
-            Trocar método
+            {t.switchMethod}
           </button>
         </div>
       </form>
@@ -278,6 +273,7 @@ export function MfaPage() {
 }
 
 export function AuthenticatorPage() {
+  const { t } = useI18n()
   const navigate = useNavigate()
 
   const [code, setCode] = useState('')
@@ -285,16 +281,16 @@ export function AuthenticatorPage() {
 
   return (
     <AuthCard
-      kicker="Verificação"
-      title="Configurar autenticador"
-      subtitle="Escaneie o QR Code no aplicativo autenticador ou informe a chave manual. O QR desta tela é de demonstração."
+      kicker={t.verification}
+      title={t.authenticatorTitle}
+      subtitle={t.authenticatorSubtitle}
     >
       <div className="mb-4 flex h-40 items-center justify-center rounded-[8px] border border-borda bg-destaque t-apoio">
-        QR Code de demonstração
+        {t.demoQr}
       </div>
 
       <p className="t-apoio mb-4">
-        Chave manual: PARIS6-DEMO-MFA-7K2Q
+        {t.manualKey}
       </p>
 
       <form
@@ -303,14 +299,14 @@ export function AuthenticatorPage() {
           e.preventDefault()
 
           if (code.length !== 6) {
-            setError('Código inválido. Tente novamente.')
+            setError(t.codeInvalid)
             return
           }
 
           navigate('/contexto')
         }}
       >
-        <Field label="Código" error={error || undefined}>
+        <Field label={t.code} error={error || undefined}>
           <Input
             inputMode="numeric"
             maxLength={6}
@@ -323,7 +319,7 @@ export function AuthenticatorPage() {
         </Field>
 
         <Button type="submit" className="w-full">
-          Confirmar dispositivo
+          {t.confirmDevice}
         </Button>
       </form>
     </AuthCard>
@@ -331,75 +327,56 @@ export function AuthenticatorPage() {
 }
 
 export function SsoPage() {
-  const { status, continueDemo, failProvider } = useSsoViewModel()
+  const { t } = useI18n()
 
   return (
     <AuthCard
-      kicker="Acesso"
-      title="Entrar com SSO"
-      subtitle="Não há redirecionamento real neste ambiente."
+      kicker={t.loginKicker}
+      title={t.ssoTitle}
+      subtitle={t.ssoSubtitle}
     >
       <Banner tone="info" className="mb-4">
-        Provedor de identidade não configurado. Esta tela está preparada
-        para OpenID Connect quando as credenciais forem definidas.
+        {t.ssoBanner}
       </Banner>
 
-      {status === 'fail' ? (
-        <Banner tone="error" className="mb-4">
-          Falha simulada do provedor.
-        </Banner>
-      ) : null}
-
-      <div className="flex flex-col gap-2">
-        <Button
-          variant="secondary"
-          onClick={continueDemo}
-        >
-          Continuar com usuário de demonstração
+      <Link to="/login">
+        <Button type="button" className="w-full">
+          {t.ssoContinueDemo}
         </Button>
-
-        <Button
-          variant="ghost"
-          onClick={failProvider}
-        >
-          Simular falha do provedor
-        </Button>
-
-        <Link className="t-label" to="/login">
-          Voltar para login
-        </Link>
-      </div>
+      </Link>
     </AuthCard>
   )
 }
 
 export function PasswordChangedPage() {
+  const { t } = useI18n()
   return (
     <AuthCard
-      kicker="Acesso"
-      title="Senha alterada"
-      subtitle="A senha foi atualizada neste ambiente. Entre com a nova senha."
+      kicker={t.loginKicker}
+      title={t.passwordChangedTitle}
+      subtitle={t.passwordChangedSubtitle}
     >
-      <Banner tone="success">
-        Senha alterada. Entre com a nova senha.
+      <Banner tone="info">
+        {t.passwordChangedOk}
       </Banner>
 
       <Link to="/login" className="mt-6 block">
-        <Button className="w-full">Entrar</Button>
+        <Button className="w-full">{t.enter}</Button>
       </Link>
     </AuthCard>
   )
 }
 
 export function SessionExpiredPage() {
+  const { t } = useI18n()
   return (
     <AuthCard
-      kicker="Acesso"
-      title="Sessão expirada"
-      subtitle="A sessão foi encerrada por inatividade. Entre novamente para continuar."
+      kicker={t.loginKicker}
+      title={t.sessionExpiredTitle}
+      subtitle={t.sessionExpiredSubtitle}
     >
       <Link to="/login?motivo=expirada">
-        <Button className="w-full">Entrar</Button>
+        <Button className="w-full">{t.enter}</Button>
       </Link>
     </AuthCard>
   )

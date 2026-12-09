@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Banner, Button, Card, Drawer, Empty, Kpi, PageHeader, Table, Td } from '@/views/ui'
-import { GROUP_NAME, accounts, companies } from '@/models/fixtures'
-import { money, percent } from '@/lib/format'
-import { lastMonth, statementFor } from '@/models/domain/finance'
+import { Banner, Button, Card, Empty, Kpi, PageHeader, Table, Td } from '@/views/ui'
+import { GROUP_NAME } from '@/models/fixtures'
+import { money } from '@/lib/format'
 import { useAppViewModel, useDashboardNumbers } from '@/viewmodels/AppViewModel'
+import { useI18n } from '@/lib/i18n'
 
 export function EmpSelectPage() {
-  const { setScope } = useAppViewModel()
+  const { setScope, filiais } = useAppViewModel()
   const navigate = useNavigate()
   const [choice, setChoice] = useState('grupo')
 
@@ -20,14 +20,14 @@ export function EmpSelectPage() {
           <input type="radio" name="ctx" checked={choice === 'grupo'} onChange={() => setChoice('grupo')} />
           Todas as empresas
         </label>
-        {companies.map((c) => (
-          <label key={c.id} className="t-body flex items-center gap-2">
-            <input type="radio" name="ctx" checked={choice === c.id} onChange={() => setChoice(c.id)} />
-            {c.name} · {c.cnpj}
-            {c.unit ? <span className="t-apoio text-texto-secundario">Filial / unidade: {c.unit}</span> : null}
+        {filiais.map((f) => (
+          <label key={f.idFilial} className="t-body flex items-center gap-2">
+            <input type="radio" name="ctx" checked={String(choice) === String(f.idFilial)} onChange={() => setChoice(String(f.idFilial))} />
+            {f.razaoSocial} · {f.cnpj}
+            {f.endereco ? <span className="t-apoio text-texto-secundario">{f.endereco}</span> : null}
           </label>
         ))}
-        {!companies.length ? <Empty>Nenhuma empresa vinculada à sua conta.</Empty> : null}
+        {!filiais.length ? <Empty>Nenhuma empresa vinculada à sua conta.</Empty> : null}
         <Button
           onClick={() => {
             setScope(choice)
@@ -42,8 +42,9 @@ export function EmpSelectPage() {
 }
 
 export function EmpGroupPage() {
+  const { filiais } = useAppViewModel()
   const { st, alerts } = useDashboardNumbers()
-  const period = lastMonth()
+  const { t } = useI18n()
   return (
     <div>
       <PageHeader kicker="Contexto" title="Visão do grupo" subtitle="Empresas do grupo e saldos observados nas contas conectadas." />
@@ -55,18 +56,14 @@ export function EmpGroupPage() {
       </div>
       <h2 className="t-h2 mt-6 mb-4">CNPJs</h2>
       <div className="grid gap-4 md:grid-cols-3">
-        {companies.map((c) => {
-          const s = statementFor(period, c.id)
-          return (
-            <Link key={c.id} to={`/empresas`} className="block">
-              <Card>
-                <h3 className="t-h3">{c.fantasy}</h3>
-                <p className="t-apoio text-texto-secundario">{c.cnpj}</p>
-                <p className="t-kpi mt-3">{money(s.resultadoLiquido)}</p>
-              </Card>
-            </Link>
-          )
-        })}
+        {filiais.map((f) => (
+          <Link key={f.idFilial} to="/empresas" className="block">
+            <Card>
+              <h3 className="t-h3">{f.razaoSocial}</h3>
+              <p className="t-apoio text-texto-secundario">{f.cnpj}</p>
+            </Card>
+          </Link>
+        ))}
       </div>
       <h2 className="t-h2 mt-6 mb-4">Alertas</h2>
       <Card>
@@ -75,6 +72,7 @@ export function EmpGroupPage() {
             {a.title}
           </p>
         ))}
+        <Banner className="mt-4" tone="info">{t.pages.demoFixture}</Banner>
         <Link className="t-label mt-3 inline-block" to="/alertas">Alertas</Link>
         <Link className="t-label mt-3 ml-4 inline-block" to="/comparar-empresas">Comparar empresas</Link>
       </Card>
@@ -83,77 +81,55 @@ export function EmpGroupPage() {
 }
 
 export function EmpCompaniesPage() {
-  const { setScope } = useAppViewModel()
+  const { setScope, filiais } = useAppViewModel()
   const navigate = useNavigate()
   const [q, setQ] = useState('')
-  const [drawer, setDrawer] = useState(null)
-  const rows = companies.filter((c) => `${c.name} ${c.cnpj}`.toLowerCase().includes(q.toLowerCase()))
-  const accs = accounts.filter((a) => a.companyId === drawer)
+  const rows = filiais.filter((f) => `${f.razaoSocial} ${f.cnpj}`.toLowerCase().includes(q.toLowerCase()))
 
   return (
     <div>
       <PageHeader kicker="Contexto" title="Empresas" subtitle="CNPJs do grupo e recorte operacional." />
       <input className="mb-4 w-full max-w-sm rounded-[8px] border border-borda bg-superficie px-4 py-3" placeholder="Buscar empresa" value={q} onChange={(e) => setQ(e.target.value)} />
-      <Table columns={['Empresa', 'CNPJ', 'Status', 'Contas', '']} empty={!rows.length ? <Empty>Nenhuma empresa encontrada.</Empty> : null}>
-        {rows.map((c) => (
-          <tr key={c.id}>
-            <Td>{c.fantasy}</Td>
-            <Td nowrap>{c.cnpj}</Td>
-            <Td>{c.status === 'ativo' ? 'Ativo' : 'Inativo'}</Td>
-            <Td>{accounts.filter((a) => a.companyId === c.id).length}</Td>
+      <Table columns={['Empresa', 'CNPJ', '']} empty={!rows.length ? <Empty>Nenhuma empresa encontrada.</Empty> : null}>
+        {rows.map((f) => (
+          <tr key={f.idFilial}>
+            <Td>{f.razaoSocial}</Td>
+            <Td nowrap>{f.cnpj}</Td>
             <Td>
               <Button
                 onClick={() => {
-                  setScope(c.id)
+                  setScope(String(f.idFilial))
                   navigate('/dashboard')
                 }}
               >
                 Selecionar
               </Button>
-              <Button variant="ghost" className="ml-2" onClick={() => setDrawer(c.id)}>
+              <Button variant="ghost" className="ml-2" onClick={() => navigate('/configuracoes/contas')}>
                 Contas
               </Button>
             </Td>
           </tr>
         ))}
       </Table>
-      <Drawer title="Contas bancárias" open={!!drawer} onClose={() => setDrawer(null)}>
-        {accs.length ? (
-          accs.map((a) => (
-            <div key={a.id} className="mb-4 border-b border-borda pb-3">
-              <p className="t-body">{a.bank} · {a.number}</p>
-              <p className="t-apoio text-texto-secundario">{a.status === 'ok' ? 'Sincronizada' : a.status === 'erro' ? 'Erro de conexão' : 'Sincronização atrasada'}</p>
-              <Button className="mt-2" onClick={() => navigate('/extratos')}>Selecionar conta</Button>
-            </div>
-          ))
-        ) : (
-          <Empty>Este CNPJ ainda não tem conta conectada.</Empty>
-        )}
-        <Link className="t-label" to="/conexoes">Conectar banco</Link>
-      </Drawer>
     </div>
   )
 }
 
 export function EmpComparePage() {
-  const period = lastMonth()
-  if (companies.length < 2) return <Empty>Cadastre ao menos dois CNPJs para comparar.</Empty>
+  const { filiais } = useAppViewModel()
+  const { t } = useI18n()
+  if (filiais.length < 2) return <Empty>Cadastre ao menos dois CNPJs para comparar.</Empty>
   return (
     <div>
-      <PageHeader kicker="Contexto" title="Comparar empresas" subtitle="Indicadores lado a lado no mesmo período." />
-      <Table columns={['CNPJ', 'Receita', 'Despesa', 'Resultado', 'Margem']}>
-        {companies.map((c) => {
-          const s = statementFor(period, c.id)
-          return (
-            <tr key={c.id}>
-              <Td>{c.fantasy}</Td>
-              <Td className="num">{money(s.receitaBruta)}</Td>
-              <Td className="num">{money(s.despesasTotais)}</Td>
-              <Td className="num">{money(s.resultadoLiquido)}</Td>
-              <Td className="num">{percent(s.margemLiquida * 100)}</Td>
-            </tr>
-          )
-        })}
+      <PageHeader kicker="Contexto" title="Comparar empresas" subtitle="Empresas cadastradas. O comparativo gerencial fica no dashboard por recorte." />
+      <Banner className="mb-4" tone="info">{t.pages.demoFixture}</Banner>
+      <Table columns={['Empresa', 'CNPJ']}>
+        {filiais.map((f) => (
+          <tr key={f.idFilial}>
+            <Td>{f.razaoSocial}</Td>
+            <Td nowrap>{f.cnpj}</Td>
+          </tr>
+        ))}
       </Table>
       <Banner className="mt-4" tone="info">Transferência entre CNPJs do grupo fica fora da soma.</Banner>
     </div>

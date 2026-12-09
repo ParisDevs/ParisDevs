@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { Badge, Button, Card, Empty, Field, Input, PageHeader, Select, Table, Td, Kv, Toast } from '@/views/ui'
+import { Badge, Banner, Button, Card, Empty, Field, Input, PageHeader, Select, Table, Td, Kv, Toast } from '@/views/ui'
 import { companies } from '@/models/fixtures'
 import { date, money } from '@/lib/format'
 import { useAppViewModel } from '@/viewmodels/AppViewModel'
@@ -127,6 +127,7 @@ export function AgendaPage() {
   return (
     <div>
       <PageHeader kicker="Operação" title="Agenda financeira" subtitle="Vencimentos de contas a pagar e a receber no recorte atual." />
+      <Banner tone="info" className="mb-4">Demonstração: estes dados não vêm da API e não são gravados no servidor.</Banner>
       <Table columns={['Data', 'Tipo', 'Descrição', 'Valor']} empty={!rows.length ? <Empty>Nenhum vencimento neste recorte.</Empty> : null}>
         {rows.map((s) => (
           <tr key={s.id}>

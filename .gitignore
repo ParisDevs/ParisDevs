@@ -23,3 +23,6 @@ desktop.ini
 
 # Backups gerados pelos scripts de split
 **/*.full.tsx
+
+# Front-end
+nome_modules/
